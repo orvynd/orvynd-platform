@@ -1,0 +1,23 @@
+{
+  "name": "@orvynd/admin",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Private Tailscale-only Orvynd admin Next.js application",
+  "scripts": {
+    "build": "next build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "start": "next start -p 3010"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "6.0.3"
+  }
+}

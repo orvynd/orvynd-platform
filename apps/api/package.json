@@ -1,0 +1,26 @@
+{
+  "name": "@orvynd/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NestJS modular monolith with isolated public and admin entrypoints",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "start:public": "node dist/public-main.js",
+    "start:admin": "node dist/admin-main.js"
+  },
+  "dependencies": {
+    "@nestjs/common": "12.6.3",
+    "@nestjs/core": "12.6.3",
+    "@nestjs/platform-express": "12.6.3",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

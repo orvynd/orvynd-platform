@@ -1,0 +1,35 @@
+{
+  "name": "orvynd-platform",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Orvynd Minecraft project, release, documentation and download platform",
+  "packageManager": "pnpm@11.15.0",
+  "engines": {
+    "node": ">=24 <25",
+    "pnpm": ">=11.15 <12"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "eslint . --max-warnings=0",
+    "test": "turbo run test && pnpm test:boundaries && pnpm test:ci",
+    "test:boundaries": "node --test scripts/tests/boundaries.test.mjs",
+    "test:ci": "node scripts/verify-ci-config.mjs && node --test scripts/tests/ci-*.test.mjs",
+    "format:check": "prettier --check .",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "smoke:foundation": "pwsh -NoProfile -File ./scripts/smoke-foundation.ps1",
+    "clean": "node scripts/clean.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "prettier": "3.10.2",
+    "turbo": "2.11.13",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  }
+}

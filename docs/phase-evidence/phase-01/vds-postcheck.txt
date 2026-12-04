@@ -1,0 +1,32 @@
+## containers
+/orvynd-staging-velocity-1|id=fb7c8129c1be5829208406c02a30b60f97c19fbfc1345357fc8551e2e97a402b|image=orvynd-staging-velocity|status=running|started=2026-12-04T20:21:28.717359609Z|restart=unless-stopped|ports={"25577/tcp":[{"HostIp":"127.0.0.1","HostPort":"25577"}]}|mounts=|networks=orvynd-staging_edge;orvynd-staging_runtime;|compose_project=orvynd-staging|compose_service=velocity|working_dir=C:\Users\omurk\Downloads\M-O-D|config_files=C:\Users\omurk\Downloads\M-O-D\deploy\staging\compose.yaml
+/orvynd-staging-minestom-1|id=8c33a24e75d7d82a18327ba767286e8c4c26eb5545950e33f5d34be799a0334e|image=orvynd-staging-minestom|status=running|started=2026-12-04T20:21:28.715352275Z|restart=unless-stopped|ports={}|mounts=|networks=orvynd-staging_runtime;|compose_project=orvynd-staging|compose_service=minestom|working_dir=C:\Users\omurk\Downloads\M-O-D|config_files=C:\Users\omurk\Downloads\M-O-D\deploy\staging\compose.yaml
+/orvynd-staging-web-1|id=2f77ca1ecc36eac43b8824b16f94b93e1a608e6512612b2e3e9ebec7d6bfe32f|image=orvynd-staging-web|status=running|started=2026-12-04T20:21:28.717699447Z|restart=unless-stopped|ports={"3000/tcp":[{"HostIp":"127.0.0.1","HostPort":"3000"}]}|mounts=|networks=orvynd-staging_backend;orvynd-staging_edge;|compose_project=orvynd-staging|compose_service=web|working_dir=C:\Users\omurk\Downloads\M-O-D|config_files=C:\Users\omurk\Downloads\M-O-D\deploy\staging\compose.yaml
+/orvynd-staging-backend-1|id=b1b8220a0d83367b0e6f6776ea0eb49f53e372532f837b1da9cd5952181c7d67|image=orvynd-staging-backend|status=running|started=2026-12-04T20:21:28.716834263Z|restart=unless-stopped|ports={}|mounts=|networks=orvynd-staging_backend;orvynd-staging_data;|compose_project=orvynd-staging|compose_service=backend|working_dir=C:\Users\omurk\Downloads\M-O-D|config_files=C:\Users\omurk\Downloads\M-O-D\deploy\staging\compose.yaml
+/orvynd-staging-postgres-1|id=29ac682372fd730aa1f6db29144ecdecef8ebeef6319029432590f2b7a395154|image=postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71|status=running|started=2026-12-04T20:21:28.714975042Z|restart=unless-stopped|ports={}|mounts=volume,orvynd-staging_postgres-data,/var/lib/docker/volumes/orvynd-staging_postgres-data/_data,/var/lib/postgresql,rw=true;|networks=orvynd-staging_data;|compose_project=orvynd-staging|compose_service=postgres|working_dir=C:\Users\omurk\Downloads\M-O-D|config_files=C:\Users\omurk\Downloads\M-O-D\deploy\staging\compose.yaml
+## volumes
+orvynd-staging_postgres-data|driver=local|mountpoint=/var/lib/docker/volumes/orvynd-staging_postgres-data/_data|labels={"com.docker.compose.config-hash":"7270db8d759be69a091b9245d9cde4b5765e53a5ae63efa3fe0f5747c286f5f7","com.docker.compose.project":"orvynd-staging","com.docker.compose.version":"5.3.0","com.docker.compose.volume":"postgres-data"}
+## networks
+bridge|id=07b74d58e66408a40990406a7928775ec3aa3f22b0b9180d24f5e48902e7ad1b|driver=bridge|scope=local|internal=false|subnets=172.17.0.0/16;|containers=
+host|id=ed59b460725226f320c8520fe53e969116bd1570d1a8d872bcb1459d725b3609|driver=host|scope=local|internal=false|subnets=|containers=
+none|id=18a7f9493dd3258a25ab8fb182cc5b7b5992784a0f217f1c5909be53f827ffdb|driver=null|scope=local|internal=false|subnets=|containers=
+orvynd-staging_backend|id=e9e62135dc19c1a0622e471d05d8fca689e350177ce92b0387b6169fa1b14a45|driver=bridge|scope=local|internal=true|subnets=172.18.0.0/16;|containers=orvynd-staging-web-1;orvynd-staging-backend-1;
+orvynd-staging_data|id=4f0d32993c32c4e69866b814fa5f98160906005292c5db42859fcfa94e2bb4a0|driver=bridge|scope=local|internal=true|subnets=172.19.0.0/16;|containers=orvynd-staging-postgres-1;orvynd-staging-backend-1;
+orvynd-staging_edge|id=c795634f2c04c75a94d3668f499cc10be865a3de5238449feea82ad17f4be100|driver=bridge|scope=local|internal=false|subnets=172.21.0.0/16;|containers=orvynd-staging-web-1;orvynd-staging-velocity-1;
+orvynd-staging_runtime|id=d92c89f9d48690d79c7022b96242039e0c3413548302be5f8f7b5e80c4963ea6|driver=bridge|scope=local|internal=true|subnets=172.20.0.0/16;|containers=orvynd-staging-minestom-1;orvynd-staging-velocity-1;
+## images
+orvynd-staging-backend:latest|sha256:dd364e6fd7d55c5486e8a3564783bdbe37130efc4912625ce6698698effe1d64
+orvynd-staging-minestom:latest|sha256:b7b74cfd611aacbe2146afb0b688b1d59fc947eb73872d99b87321be07ca0d6f
+orvynd-staging-velocity:latest|sha256:c8593c46588efc315b7a449b3bb5a3064d8f8eeed6bd13c9e79001e0dcbf9e2d
+orvynd-staging-web:latest|sha256:ec8a7d8c8d3a81c10cee6dbd8dabb7a43426d57c821409ca898442e37a813707
+postgres:<none>|sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
+## listeners
+0.0.0.0:22
+127.0.0.1:25577
+127.0.0.1:3000
+127.0.0.53%lo:53
+127.0.0.54:53
+[::]:22
+## firewall
+Status: inactive
+## postcheck-complete

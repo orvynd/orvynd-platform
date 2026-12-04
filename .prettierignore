@@ -1,0 +1,16 @@
+node_modules/
+.pnpm-store/
+.next/
+.turbo/
+dist/
+coverage/
+*.tsbuildinfo
+apps/*/next-env.d.ts
+pnpm-lock.yaml
+
+# Baselines and review sources must remain byte-identical.
+docs/plan/
+docs/reviews/
+docs/phase-evidence/
+gemini.txt
+opus.txt

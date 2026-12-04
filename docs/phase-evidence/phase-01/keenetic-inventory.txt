@@ -1,0 +1,182 @@
+
+## identity-and-firmware
+2026-12-04T21:12:48Z
+Linux Keenetic-8387 4.9-ndm-5 #0 SMP Mon Nov 16 15:44:33 2026 aarch64 GNU/Linux
+ndmc_show_version_begin
+[K
+          release: 5.01.C.9.0-3
+          sandbox: stable
+            title: 5.1.9
+             arch: aarch64
+
+              ndm: 
+                exact: 0-4e67534
+                cdate: 13 Nov 2026
+
+              bsp: 
+                exact: 0-096518d63e
+                cdate: 16 Nov 2026
+
+              ndw: 
+             features: dual_image,usb_3_conf,single_usb_port,
+                       led_control,wifi_button,wifi5ghz,vht2ghz,mimo2ghz,
+                       mimo5ghz,atf2ghz,atf5ghz,wifi6,wifi_ft,wpa3,hwnat,
+                       hwnat_mib,link_agg
+           components: acl,base,cloudcontrol,corewireless,dhcpd,dns-
+                       filter,dns-https,dns-tls,dot1x,easyconfig,exfat,ext,ext-
+                       utils,fat,hfsplus,igmp,ip6,lang-en,lang-tr,mdns,
+                       miniupnpd,mws,nathelper-ftp,nathelper-h323,nathelper-
+                       pptp,nathelper-rtsp,nathelper-sip,ndmp,ndns,ntce,ntfs,
+                       opkg,opkg-kmod-netfilter,opkg-kmod-tc,pingcheck,ppe,
+                       pppoe,sftp,ssh,storage,trafficcontrol,tsmb,usb,webdav,
+                       wireguard,wireguard-server
+
+             ndw3: 
+              version: 5.1.17.2
+
+             ndw4: 
+              version: 5.1.C.9.0
+
+     manufacturer: Keenetic Ltd.
+           vendor: Keenetic
+           series: KN
+            model: Hopper (KN-3811)
+       hw_version: 11388000
+          hw_type: router
+            hw_id: KN-3811
+           device: Hopper
+          consent: TR
+           region: TR
+      description: Keenetic Hopper (KN-3811)
+
+[Kndmc_show_version_end
+
+## storage-and-usb
+mounts_begin
+/dev/root / squashfs ro,relatime 0 0
+tmpfs /dev tmpfs rw,nosuid,noexec,relatime 0 0
+none /dev/pts devpts rw,nosuid,noexec,relatime,mode=600,ptmxmode=000 0 0
+proc /proc proc rw,nosuid,nodev,noexec,relatime 0 0
+sysfs /sys sysfs rw,nosuid,nodev,noexec,relatime 0 0
+tmpfs /tmp tmpfs rw,nosuid,nodev,relatime 0 0
+none /sys/kernel/debug debugfs rw,nosuid,noexec,relatime 0 0
+/dev/ubi0_0 /storage ubifs rw,nosuid,nodev,noexec,relatime,compr=zlib 0 0
+/dev/sda2 /tmp/mnt/927facef-3ef4-45c4-96d8-d6bb90607df1 ext4 rw,noatime,data=ordered 0 0
+/dev/sda2 /opt ext4 rw,noatime,data=ordered 0 0
+mounts_end
+Filesystem           1K-blocks      Used Available Use% Mounted on
+/dev/root                19968     19968         0 100% /
+tmpfs                   248840         4    248836   0% /dev
+tmpfs                   248840       856    247984   0% /tmp
+/dev/ubi0_0             100576        24     95716   0% /storage
+/dev/sda2             28629156    163616  28449156   1% /tmp/mnt/927facef-3ef4-45c4-96d8-d6bb90607df1
+/dev/sda2             28629156    163616  28449156   1% /opt
+drwxr-xr-x   17 root     root          4096 Oct 29 14:55 /opt
+drwxrwxrwt   14 root     root          1160 Dec  5 00:12 /tmp
+
+## transport-and-crypto-tools
+ssh=/opt/bin/ssh
+scp=/opt/bin/scp
+sftp=not_found
+dbclient=/opt/bin/dbclient
+rsync=not_found
+tar=/opt/usr/bin/tar
+gzip=/opt/usr/bin/gzip
+curl=/opt/bin/curl
+wget=/opt/usr/bin/wget
+openssl=not_found
+sha256sum=/opt/bin/sha256sum
+sha1sum=/opt/bin/sha1sum
+md5sum=/opt/bin/md5sum
+cksum=not_found
+timeout=not_found
+ssh_version_begin
+Dropbear v2026.94
+ssh_version_end
+scp_version_begin
+usage: scp [-1246BCpqrv] [-c cipher] [-F ssh_config] [-i identity_file]
+           [-l limit] [-P port] [-S program]
+           [[user@]host1:]file1 [...] [[user@]host2:]file2
+scp_version_end
+dbclient_version_begin
+Dropbear v2026.94
+dbclient_version_end
+curl_version_begin
+curl 8.23.0 (aarch64-openwrt-linux-gnu) libcurl/8.23.0 OpenSSL/3.5.9 zlib/1.3.1.zlib-ng nghttp2/1.70.0
+Release-Date: 2026-10-14
+curl_version_end
+wget_version_begin
+wget: unrecognized option '--version'
+BusyBox v1.38.0 (2026-05-13 02:19:59 UTC) multi-call binary.
+wget_version_end
+
+## ca-certificates
+/etc/ssl/certs/ca-certificates.crt|readable=no
+/etc/ssl/cert.pem|readable=no
+/opt/etc/ssl/certs/ca-certificates.crt|readable=yes|bytes=180744
+/opt/etc/ssl/cert.pem|readable=yes|bytes=180744
+
+## tailscale
+/opt/bin/tailscale
+/opt/bin/tailscaled
+1.104
+  tailscale commit: 27047635
+  long version: 1.104.4
+  go version: go1.27.3
+tailscale_connected=yes
+tailscale_self_hostname=keenetic-8387
+tailscale_self_os=linux
+tailscale_self_state=idle;
+-rwxr-xr-x    1 root     root           268 Oct 28 01:46 /opt/etc/init.d/S06tailscaled
+
+## scheduler
+crond=/opt/sbin/crond
+crontab=/opt/bin/crontab
+cru=not_found
+fcrontab=not_found
+cron_processes_begin
+  758 root      5084 S    cron -s
+cron_processes_end
+active_cron_entries=3
+scheduler_directory=/opt/etc/cron.d|present=yes
+scheduler_directory=/opt/etc/cron.daily|present=yes
+scheduler_directory=/opt/var/spool/cron|present=yes
+
+## ssh-client-noninteractive-options
+Dropbear SSH client v2026.94 https://matt.ucc.asn.au/dropbear/dropbear.html
+Usage: ssh [options] [user@]host[/port] [command]
+-p <remoteport>
+-l <username>
+-t    Allocate a pty
+-T    Don't allocate a pty
+-N    Don't run a remote command
+-f    Run in background after auth
+-q    quiet, don't show remote banner
+-y    Always accept remote host key if unknown
+-y -y Don't perform any remote host key checking (caution)
+-s    Request a subsystem (use by external sftp)
+-o option     Set option in OpenSSH-like format ('-o help' to list options)
+-i <identityfile>   (multiple allowed, default ~/.ssh/id_dropbear)
+-A    Enable agent auth forwarding
+-L <[listenaddress:]listenport:remotehost:remoteport> Local port forwarding
+-g    Allow remote hosts to connect to forwarded ports
+-R <[listenaddress:]listenport:remotehost:remoteport> Remote port forwarding
+-W <receive_window_buffer> (default 262144, larger may be faster, max 10MB)
+-K <keepalive>  (0 is never, default 0)
+-I <idle_timeout>  (0 is never, default 0)
+-M <max_duration>  (0 is off, default 0, in seconds)
+-z    disable QoS
+-J <proxy_program> Use program pipe rather than TCP connection
+-c <cipher list> Specify preferred ciphers ('-c help' to list options)
+-m <MAC list> Specify preferred MACs for packet verification (or '-m help')
+-b    [bind_address][:bind_port]
+-Q    <algo>   Print supported algorithms, or -Q help
+-V    Version
+
+ssh: Exited: Remote host needs to be provided.
+
+## https-ca-connectivity
+curl_example_exit=0
+http_code=200 ssl_verify_result=0
+
+## capability-inventory-complete

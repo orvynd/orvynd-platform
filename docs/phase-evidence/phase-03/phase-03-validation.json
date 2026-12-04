@@ -1,0 +1,273 @@
+{
+  "status": "PASS_LOCAL",
+  "timestampUtc": "2026-12-04T21:38:53.059Z",
+  "cleanInstall": true,
+  "runtime": {
+    "node": "v24.18.0"
+  },
+  "steps": [
+    {
+      "name": "clean workspace",
+      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent clean",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 4249
+    },
+    {
+      "name": "clean frozen-lockfile install",
+      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm install --frozen-lockfile",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 6275
+    },
+    {
+      "name": "workspace boundaries",
+      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent check:boundaries",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 873
+    },
+    {
+      "name": "CI configuration and negative gates",
+      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent test:ci",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 6013
+    },
+    {
+      "name": "format check",
+      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent format:check",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 1385
+    },
+    {
+      "name": "lint",
+      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent lint",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 8593
+    },
+    {
+      "name": "typecheck",
+      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent typecheck",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 15707
+    },
+    {
+      "name": "all unit and boundary tests",
+      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent test",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 13580
+    },
+    {
+      "name": "production build",
+      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent build",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 971
+    },
+    {
+      "name": "runtime smoke",
+      "command": "pwsh -NoProfile -File scripts/smoke-foundation.ps1 -OutputDirectory C:\\Users\\omurk\\Downloads\\OrvyndWEB\\docs\\phase-evidence\\phase-03\\smoke",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 3147
+    },
+    {
+      "name": "dependency vulnerability audit",
+      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm audit --audit-level high --json",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 1343
+    },
+    {
+      "name": "workflow syntax validation",
+      "command": "docker run --rm -v C:\\Users\\omurk\\Downloads\\OrvyndWEB:/repo -w /repo rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 -color",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 633
+    },
+    {
+      "name": "plan and documentation regression",
+      "command": "pwsh -NoProfile -File scripts/validate-plan-baseline.ps1 -JsonPath C:\\Users\\omurk\\Downloads\\OrvyndWEB\\docs\\phase-evidence\\phase-03\\plan-baseline-validation.json",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 2383
+    }
+  ],
+  "ciConfiguration": {
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "CI configuration contract",
+        "status": "PASS",
+        "requiredQualityCommands": 10,
+        "requiredStatusChecks": 4,
+        "pinnedActionReferences": 11
+      }
+    ],
+    "violations": []
+  },
+  "secretScan": {
+    "status": "PASS",
+    "filesScanned": 134,
+    "skipped": [],
+    "findings": []
+  },
+  "cache": {
+    "status": "PASS",
+    "cacheScope": "pnpm content-addressable store only; node_modules is rebuilt",
+    "coldInstall": {
+      "status": "PASS",
+      "exitCode": 0,
+      "purpose": "populate an empty lockfile-keyed store"
+    },
+    "nodeModulesRemovedBeforeWarmInstall": true,
+    "warmOfflineInstall": {
+      "status": "PASS",
+      "exitCode": 0,
+      "purpose": "rebuild node_modules using only the saved store and lockfile"
+    },
+    "lockfile": {
+      "sha256Before": "7767102351f13379f86973d4400958d79a38a787a1909166dfa51b039ac2a7dc",
+      "sha256After": "7767102351f13379f86973d4400958d79a38a787a1909166dfa51b039ac2a7dc",
+      "unchanged": true
+    }
+  },
+  "actionlint": {
+    "status": "PASS",
+    "image": "rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667",
+    "output": ""
+  },
+  "smoke": {
+    "status": "PASS",
+    "processesStopped": true,
+    "webStatus": 200,
+    "adminStatus": 200,
+    "workerRunning": true
+  },
+  "planBaseline": {
+    "Status": "PASS",
+    "TimestampUtc": "2026-12-04T21:38:52Z",
+    "Workspace": "C:\\Users\\omurk\\Downloads\\OrvyndWEB",
+    "PlanFiles": 11,
+    "PlanHashMismatches": "none",
+    "ReviewHashMismatches": "none",
+    "OriginalReviewMismatches": "none",
+    "MarkdownFilesChecked": 21,
+    "BrokenInternalLinks": "none",
+    "OddCodeFences": "none",
+    "PhaseRows": 79,
+    "MissingPhases": "none",
+    "DuplicatePhases": "none",
+    "PhaseClasses": "Launch=62, Optional=15, Stage 2=2",
+    "MissingReviewDispositions": "none",
+    "HighConfidenceSecretPatterns": "none",
+    "Failures": "none"
+  },
+  "audit": {
+    "advisories": {},
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "dependencies": 114,
+      "devDependencies": 161,
+      "optionalDependencies": 83,
+      "totalDependencies": 323
+    }
+  },
+  "lockfile": {
+    "sha256Before": "7767102351f13379f86973d4400958d79a38a787a1909166dfa51b039ac2a7dc",
+    "sha256After": "7767102351f13379f86973d4400958d79a38a787a1909166dfa51b039ac2a7dc",
+    "unchanged": true
+  },
+  "artifactChecks": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "exists": true
+    },
+    {
+      "path": ".github/workflows/codeql.yml",
+      "exists": true
+    },
+    {
+      "path": ".github/branch-protection.json",
+      "exists": true
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "exists": true
+    },
+    {
+      "path": ".prettierrc.json",
+      "exists": true
+    },
+    {
+      "path": ".prettierignore",
+      "exists": true
+    },
+    {
+      "path": "scripts/verify-ci-config.mjs",
+      "exists": true
+    },
+    {
+      "path": "scripts/check-secrets.mjs",
+      "exists": true
+    },
+    {
+      "path": "scripts/verify-pnpm-cache.mjs",
+      "exists": true
+    },
+    {
+      "path": "scripts/apply-branch-protection.ps1",
+      "exists": true
+    },
+    {
+      "path": "scripts/prove-github-ci-gates.ps1",
+      "exists": true
+    },
+    {
+      "path": "apps/web/.next/BUILD_ID",
+      "exists": true
+    },
+    {
+      "path": "apps/admin/.next/BUILD_ID",
+      "exists": true
+    },
+    {
+      "path": "apps/api/dist/public-main.js",
+      "exists": true
+    },
+    {
+      "path": "apps/api/dist/admin-main.js",
+      "exists": true
+    },
+    {
+      "path": "apps/worker/dist/main.js",
+      "exists": true
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "exists": true
+    }
+  ],
+  "remoteVerification": {
+    "status": "PENDING_MANUAL_GITHUB",
+    "reason": "No GitHub remote or authenticated GitHub CLI is available in the local environment.",
+    "requiredAfterSetup": [
+      "Run CI on a pull request with deliberate lint, type and test failures.",
+      "Confirm all three failures block merge through required status checks.",
+      "Confirm the quality job restores the exact lockfile-keyed pnpm cache and installs offline.",
+      "Apply .github/branch-protection.json and verify administrator bypass is disabled."
+    ]
+  },
+  "failures": []
+}

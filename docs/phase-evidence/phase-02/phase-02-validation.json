@@ -1,0 +1,171 @@
+{
+  "status": "PASS",
+  "timestampUtc": "2026-12-04T21:25:41.228Z",
+  "cleanInstall": false,
+  "runtime": {
+    "node": "v24.18.0"
+  },
+  "steps": [
+    {
+      "name": "workspace boundaries",
+      "command": "pnpm --silent check:boundaries",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 938
+    },
+    {
+      "name": "production build",
+      "command": "pnpm --silent build",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 1103
+    },
+    {
+      "name": "lint",
+      "command": "pnpm --silent lint",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 8916
+    },
+    {
+      "name": "typecheck",
+      "command": "pnpm --silent typecheck",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 1104
+    },
+    {
+      "name": "unit and boundary tests",
+      "command": "pnpm --silent test",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 2345
+    },
+    {
+      "name": "runtime smoke",
+      "command": "pnpm --silent smoke:foundation",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 3664
+    },
+    {
+      "name": "dependency audit",
+      "command": "pnpm audit --audit-level high --json",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 1338
+    }
+  ],
+  "workspaceBoundaries": {
+    "status": "PASS",
+    "workspaceCount": 11,
+    "workspaces": [
+      "@orvynd/admin",
+      "@orvynd/api",
+      "@orvynd/config",
+      "@orvynd/content",
+      "@orvynd/contracts",
+      "@orvynd/core",
+      "@orvynd/database",
+      "@orvynd/i18n",
+      "@orvynd/ui",
+      "@orvynd/web",
+      "@orvynd/worker"
+    ],
+    "violations": []
+  },
+  "artifactChecks": [
+    {
+      "path": "apps/web/.next/BUILD_ID",
+      "exists": true
+    },
+    {
+      "path": "apps/admin/.next/BUILD_ID",
+      "exists": true
+    },
+    {
+      "path": "apps/api/dist/public-main.js",
+      "exists": true
+    },
+    {
+      "path": "apps/api/dist/admin-main.js",
+      "exists": true
+    },
+    {
+      "path": "apps/worker/dist/main.js",
+      "exists": true
+    },
+    {
+      "path": "packages/core/dist/index.js",
+      "exists": true
+    },
+    {
+      "path": "packages/database/dist/index.js",
+      "exists": true
+    },
+    {
+      "path": "packages/contracts/dist/index.js",
+      "exists": true
+    },
+    {
+      "path": "packages/ui/dist/index.js",
+      "exists": true
+    },
+    {
+      "path": "packages/content/dist/index.js",
+      "exists": true
+    },
+    {
+      "path": "packages/i18n/dist/index.js",
+      "exists": true
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "exists": true
+    }
+  ],
+  "manifestChecks": [
+    {
+      "workspace": "@orvynd/web",
+      "forbiddenDependenciesFound": []
+    },
+    {
+      "workspace": "@orvynd/admin",
+      "forbiddenDependenciesFound": []
+    },
+    {
+      "workspace": "@orvynd/api",
+      "forbiddenDependenciesFound": []
+    },
+    {
+      "workspace": "@orvynd/worker",
+      "forbiddenDependenciesFound": []
+    }
+  ],
+  "smoke": {
+    "status": "PASS",
+    "processesStopped": true,
+    "webStatus": 200,
+    "adminStatus": 200,
+    "publicApiLog": true,
+    "adminApiLog": true,
+    "workerRunning": true
+  },
+  "audit": {
+    "advisories": {},
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "dependencies": 114,
+      "devDependencies": 159,
+      "optionalDependencies": 83,
+      "totalDependencies": 321
+    }
+  },
+  "failures": []
+}

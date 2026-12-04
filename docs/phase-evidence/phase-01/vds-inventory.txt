@@ -1,0 +1,268 @@
+
+## identity-and-os
+2026-12-04T21:11:10Z
+31-57-187-104
+ Static hostname: 31-57-187-104
+       Icon name: computer-vm
+         Chassis: vm ­şû┤
+      Machine ID: 7ecdb1b69c3043b2bcc13b251d6a440d
+         Boot ID: 574873a3b8534531bb03d7f9bf759491
+  Virtualization: vmware
+Operating System: Ubuntu 24.04 LTS
+          Kernel: Linux 6.8.0-151-generic
+    Architecture: x86-64
+ Hardware Vendor: VMware, Inc.
+  Hardware Model: VMware Virtual Platform
+Firmware Version: 6.00
+   Firmware Date: Thu 2020-11-12
+    Firmware Age: 6y 3w 1d
+kernel=6.8.0-151-generic
+architecture=x86_64
+cpu_count=4
+memory_bytes=8326926336
+root_filesystem=Filesystem     Type   1B-blocks        Used       Avail Use% Mounted on
+/dev/sda2      ext4 63289004032 24909484032 35625037824  42% /
+uptime=up 49 minutes
+
+## network-addresses-and-routes
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens192           UP             31.57.187.104/24 fe80::250:56ff:fe84:a920/64 
+docker0          DOWN           172.17.0.1/16 
+br-4f0d32993c32  UP             172.19.0.1/16 fe80::74b9:2aff:fe5f:9763/64 
+br-c795634f2c04  UP             172.21.0.1/16 fe80::6435:34ff:fe79:20b2/64 
+br-d92c89f9d486  UP             172.20.0.1/16 fe80::f8d4:d3ff:fe0d:d5bf/64 
+br-e9e62135dc19  UP             172.18.0.1/16 fe80::3cd5:40ff:fe40:6197/64 
+veth250b59c@if2  UP             fe80::d84c:4eff:fee4:859b/64 
+vetha165b92@if2  UP             fe80::4c51:6ff:fe64:d6e7/64 
+veth7633aad@if2  UP             fe80::542b:38ff:fea5:30e2/64 
+vethb63b53c@if2  UP             fe80::54f8:1ff:fe9f:a52e/64 
+veth192d7f8@if2  UP             fe80::8812:f2ff:fe73:89d1/64 
+vethd9918d8@if3  UP             fe80::cdc:acff:fe9d:580b/64 
+vethc72732b@if3  UP             fe80::a824:19ff:fe74:eaf6/64 
+vethaf87d68@if3  UP             fe80::ccc9:eeff:feab:987d/64 
+default via 31.57.187.1 dev ens192 proto static 
+31.57.187.0/24 dev ens192 proto kernel scope link src 31.57.187.104 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+172.18.0.0/16 dev br-e9e62135dc19 proto kernel scope link src 172.18.0.1 
+172.19.0.0/16 dev br-4f0d32993c32 proto kernel scope link src 172.19.0.1 
+172.20.0.0/16 dev br-d92c89f9d486 proto kernel scope link src 172.20.0.1 
+172.21.0.0/16 dev br-c795634f2c04 proto kernel scope link src 172.21.0.1 
+
+## listening-sockets
+Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                                
+udp   UNCONN 0      0         127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=638,fd=16))             
+udp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=638,fd=14))             
+tcp   LISTEN 0      4096       127.0.0.1:25577      0.0.0.0:*    users:(("docker-proxy",pid=1943,fd=8))                
+tcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=638,fd=15))             
+tcp   LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=5526,fd=3),("systemd",pid=1,fd=99))
+tcp   LISTEN 0      4096       127.0.0.1:3000       0.0.0.0:*    users:(("docker-proxy",pid=1974,fd=8))                
+tcp   LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=638,fd=17))             
+tcp   LISTEN 0      4096            [::]:22            [::]:*    users:(("sshd",pid=5526,fd=4),("systemd",pid=1,fd=100))
+
+## firewall-status
+Status: inactive
+nftables_ruleset_begin
+table ip nat {
+	chain DOCKER {
+		ip daddr 127.0.0.1 iifname != "br-c795634f2c04" tcp dport 25577 counter packets 0 bytes 0 dnat to 172.21.0.2:25577
+		ip daddr 127.0.0.1 iifname != "br-c795634f2c04" tcp dport 3000 counter packets 0 bytes 0 dnat to 172.21.0.3:3000
+	}
+
+	chain PREROUTING {
+		type nat hook prerouting priority dstnat; policy accept;
+		fib daddr type local counter packets 368 bytes 23918 jump DOCKER
+	}
+
+	chain OUTPUT {
+		type nat hook output priority dstnat; policy accept;
+		ip daddr != 127.0.0.0/8 fib daddr type local counter packets 0 bytes 0 jump DOCKER
+	}
+
+	chain POSTROUTING {
+		type nat hook postrouting priority srcnat; policy accept;
+		ip saddr 172.17.0.0/16 oifname != "docker0" counter packets 0 bytes 0 masquerade
+		ip saddr 172.21.0.0/16 oifname != "br-c795634f2c04" counter packets 3 bytes 180 masquerade
+	}
+}
+table ip filter {
+	chain DOCKER {
+		ip daddr 172.21.0.3 iifname != "br-c795634f2c04" oifname "br-c795634f2c04" tcp dport 3000 counter packets 0 bytes 0 accept
+		ip daddr 172.21.0.2 iifname != "br-c795634f2c04" oifname "br-c795634f2c04" tcp dport 25577 counter packets 0 bytes 0 accept
+		iifname != "br-c795634f2c04" oifname "br-c795634f2c04" counter packets 0 bytes 0 drop
+		iifname != "docker0" oifname "docker0" counter packets 0 bytes 0 drop
+	}
+
+	chain DOCKER-FORWARD {
+		counter packets 66 bytes 20622 jump DOCKER-CT
+		counter packets 33 bytes 9273 jump DOCKER-INTERNAL
+		counter packets 33 bytes 9273 jump DOCKER-BRIDGE
+		iifname "br-4f0d32993c32" oifname "br-4f0d32993c32" counter packets 0 bytes 0 accept
+		iifname "br-c795634f2c04" counter packets 33 bytes 9273 accept
+		iifname "br-d92c89f9d486" oifname "br-d92c89f9d486" counter packets 0 bytes 0 accept
+		iifname "br-e9e62135dc19" oifname "br-e9e62135dc19" counter packets 0 bytes 0 accept
+		iifname "docker0" counter packets 0 bytes 0 accept
+	}
+
+	chain DOCKER-BRIDGE {
+		oifname "br-c795634f2c04" counter packets 0 bytes 0 jump DOCKER
+		oifname "docker0" counter packets 0 bytes 0 jump DOCKER
+	}
+
+	chain DOCKER-CT {
+		oifname "br-c795634f2c04" ct state related,established counter packets 33 bytes 11349 accept
+		oifname "docker0" ct state related,established counter packets 0 bytes 0 accept
+	}
+
+	chain DOCKER-INTERNAL {
+		ip saddr != 172.18.0.0/16 oifname "br-e9e62135dc19" counter packets 0 bytes 0 drop
+		ip daddr != 172.18.0.0/16 iifname "br-e9e62135dc19" counter packets 0 bytes 0 drop
+		ip saddr != 172.20.0.0/16 oifname "br-d92c89f9d486" counter packets 0 bytes 0 drop
+		ip daddr != 172.20.0.0/16 iifname "br-d92c89f9d486" counter packets 0 bytes 0 drop
+		ip saddr != 172.19.0.0/16 oifname "br-4f0d32993c32" counter packets 0 bytes 0 drop
+		ip daddr != 172.19.0.0/16 iifname "br-4f0d32993c32" counter packets 0 bytes 0 drop
+	}
+
+	chain FORWARD {
+		type filter hook forward priority filter; policy drop;
+		counter packets 66 bytes 20622 jump DOCKER-USER
+		counter packets 66 bytes 20622 jump DOCKER-FORWARD
+	}
+
+	chain DOCKER-USER {
+	}
+}
+table ip6 nat {
+	chain DOCKER {
+	}
+
+	chain PREROUTING {
+		type nat hook prerouting priority dstnat; policy accept;
+		fib daddr type local counter packets 0 bytes 0 jump DOCKER
+	}
+
+	chain OUTPUT {
+		type nat hook output priority dstnat; policy accept;
+		ip6 daddr != ::1 fib daddr type local counter packets 0 bytes 0 jump DOCKER
+	}
+}
+table ip6 filter {
+	chain DOCKER {
+	}
+
+	chain DOCKER-FORWARD {
+		counter packets 0 bytes 0 jump DOCKER-CT
+		counter packets 0 bytes 0 jump DOCKER-INTERNAL
+		counter packets 0 bytes 0 jump DOCKER-BRIDGE
+	}
+
+	chain DOCKER-BRIDGE {
+	}
+
+	chain DOCKER-CT {
+	}
+
+	chain DOCKER-INTERNAL {
+	}
+
+	chain FORWARD {
+		type filter hook forward priority filter; policy accept;
+		counter packets 0 bytes 0 jump DOCKER-USER
+		counter packets 0 bytes 0 jump DOCKER-FORWARD
+	}
+
+	chain DOCKER-USER {
+	}
+}
+table ip raw {
+	chain PREROUTING {
+		type filter hook prerouting priority raw; policy accept;
+		ip daddr 172.21.0.2 iifname != "br-c795634f2c04" counter packets 0 bytes 0 drop
+		ip daddr 172.21.0.3 iifname != "br-c795634f2c04" counter packets 0 bytes 0 drop
+		ip daddr 127.0.0.1 iifname != "lo" tcp dport 25577 counter packets 0 bytes 0 drop
+		ip daddr 127.0.0.1 iifname != "lo" tcp dport 3000 counter packets 0 bytes 0 drop
+	}
+}
+nftables_ruleset_end
+
+## effective-ssh-security
+port 22
+addressfamily any
+listenaddress [::]:22
+listenaddress 0.0.0.0:22
+permitrootlogin yes
+pubkeyauthentication yes
+passwordauthentication yes
+kbdinteractiveauthentication no
+x11forwarding yes
+permitemptypasswords no
+authorizedkeysfile .ssh/authorized_keys .ssh/authorized_keys2
+sudo_group=sudo:x:27:
+human_users=
+## tailscale-presence
+tailscale_cli_not_found
+tailscaled_not_found
+not-found
+inactive
+
+## docker-versions-and-info
+server=29.10.1 api=1.57
+Docker Compose version v5.8.1
+storage_driver=overlayfs cgroup_driver=systemd cgroup_version=2 docker_root=/var/lib/docker containers=5 running=5 images=5
+
+## compose-projects
+[{"Name":"orvynd-staging","Status":"running(5)","ConfigFiles":"C:\\Users\\omurk\\Downloads\\M-O-D\\deploy\\staging\\compose.yaml"}]
+
+## containers
+{"Command":"\"/opt/orvynd/entrypoint.sh\"","CreatedAt":"2026-12-04 01:36:55 +0000 UTC","HealthStatus":"healthy","ID":"fb7c8129c1be5829208406c02a30b60f97c19fbfc1345357fc8551e2e97a402b","Image":"orvynd-staging-velocity","Labels":"com.docker.compose.config-hash=d107d42afa042097cbd66a4c6e10ec95577f18f02b13eece0245aba5e32f46b9,com.docker.compose.container-number=1,com.docker.compose.depends_on=minestom:service_healthy:false,com.docker.compose.image=sha256:c8593c46588efc315b7a449b3bb5a3064d8f8eeed6bd13c9e79001e0dcbf9e2d,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\Users\\omurk\\Downloads\\M-O-D\\deploy\\staging\\compose.yaml,com.docker.compose.project.environment_file=C:\\Users\\omurk\\Downloads\\M-O-D\\.tools\\staging\\.env,com.docker.compose.project.working_dir=C:\\Users\\omurk\\Downloads\\M-O-D,com.docker.compose.project=orvynd-staging,com.docker.compose.replace=velocity-1,com.docker.compose.service=velocity,com.docker.compose.version=5.3.0","LocalVolumes":"0","Mounts":"","Names":"orvynd-staging-velocity-1","Networks":"orvynd-staging_edge,orvynd-staging_runtime","Platform":{"architecture":"amd64","os":"linux"},"Ports":"127.0.0.1:25577-\u003e25577/tcp","RunningFor":"20 hours ago","Size":"618kB (virtual 279MB)","State":"running","Status":"Up 49 minutes (healthy)"}
+{"Command":"\"/app/bin/server\"","CreatedAt":"2026-12-04 01:36:54 +0000 UTC","HealthStatus":"healthy","ID":"8c33a24e75d7d82a18327ba767286e8c4c26eb5545950e33f5d34be799a0334e","Image":"orvynd-staging-minestom","Labels":"com.docker.compose.config-hash=f054e4cd65a461d856804a540bdda00eb8b2b2709413212a028c49f8a18766ff,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:b7b74cfd611aacbe2146afb0b688b1d59fc947eb73872d99b87321be07ca0d6f,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\Users\\omurk\\Downloads\\M-O-D\\deploy\\staging\\compose.yaml,com.docker.compose.project.environment_file=C:\\Users\\omurk\\Downloads\\M-O-D\\.tools\\staging\\.env,com.docker.compose.project.working_dir=C:\\Users\\omurk\\Downloads\\M-O-D,com.docker.compose.project=orvynd-staging,com.docker.compose.replace=minestom-1,com.docker.compose.service=minestom,com.docker.compose.version=5.3.0","LocalVolumes":"0","Mounts":"","Names":"orvynd-staging-minestom-1","Networks":"orvynd-staging_runtime","Platform":{"architecture":"amd64","os":"linux"},"Ports":"25565/tcp","RunningFor":"20 hours ago","Size":"61.4kB (virtual 268MB)","State":"running","Status":"Up 49 minutes (healthy)"}
+{"Command":"\"docker-entrypoint.sh node server.js\"","CreatedAt":"2026-12-04 01:36:54 +0000 UTC","HealthStatus":"healthy","ID":"2f77ca1ecc36eac43b8824b16f94b93e1a608e6512612b2e3e9ebec7d6bfe32f","Image":"sha256:e516934e77e415f41f3ddceb5066b16d020709241cf7682ca44f034b9bcdae79","Labels":"com.docker.compose.config-hash=7a1cb90c49ba1d6ca0b86bc8613ec1a228bdc4775e53312b1d91520af009fd44,com.docker.compose.container-number=1,com.docker.compose.depends_on=backend:service_healthy:false,com.docker.compose.image=sha256:e516934e77e415f41f3ddceb5066b16d020709241cf7682ca44f034b9bcdae79,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\Users\\omurk\\Downloads\\M-O-D\\deploy\\staging\\compose.yaml,com.docker.compose.project.environment_file=C:\\Users\\omurk\\Downloads\\M-O-D\\.tools\\staging\\.env,com.docker.compose.project.working_dir=C:\\Users\\omurk\\Downloads\\M-O-D,com.docker.compose.project=orvynd-staging,com.docker.compose.replace=web-1,com.docker.compose.service=web,com.docker.compose.version=5.3.0","LocalVolumes":"0","Mounts":"","Names":"orvynd-staging-web-1","Networks":"orvynd-staging_backend,orvynd-staging_edge","Platform":{"architecture":"amd64","os":"linux"},"Ports":"127.0.0.1:3000-\u003e3000/tcp","RunningFor":"20 hours ago","Size":"81.9kB (virtual 287MB)","State":"running","Status":"Up 49 minutes (healthy)"}
+{"Command":"\"/opt/java/openjdk/bin/java -jar /app/app.jar\"","CreatedAt":"2026-12-04 01:36:54 +0000 UTC","HealthStatus":"healthy","ID":"b1b8220a0d83367b0e6f6776ea0eb49f53e372532f837b1da9cd5952181c7d67","Image":"orvynd-staging-backend","Labels":"com.docker.compose.config-hash=27f528f7392bf2d7144c4c302c0242c45ed4ef2bbe51584ca317b5e305eb58f3,com.docker.compose.container-number=1,com.docker.compose.depends_on=postgres:service_healthy:false,com.docker.compose.image=sha256:dd364e6fd7d55c5486e8a3564783bdbe37130efc4912625ce6698698effe1d64,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\Users\\omurk\\Downloads\\M-O-D\\deploy\\staging\\compose.yaml,com.docker.compose.project.environment_file=C:\\Users\\omurk\\Downloads\\M-O-D\\.tools\\staging\\.env,com.docker.compose.project.working_dir=C:\\Users\\omurk\\Downloads\\M-O-D,com.docker.compose.project=orvynd-staging,com.docker.compose.replace=backend-1,com.docker.compose.service=backend,com.docker.compose.version=5.3.0","LocalVolumes":"0","Mounts":"","Names":"orvynd-staging-backend-1","Networks":"orvynd-staging_backend,orvynd-staging_data","Platform":{"architecture":"amd64","os":"linux"},"Ports":"8080/tcp","RunningFor":"20 hours ago","Size":"98.3kB (virtual 268MB)","State":"running","Status":"Up 49 minutes (healthy)"}
+{"Command":"\"docker-entrypoint.sh postgres\"","CreatedAt":"2026-12-04 00:04:45 +0000 UTC","HealthStatus":"healthy","ID":"29ac682372fd730aa1f6db29144ecdecef8ebeef6319029432590f2b7a395154","Image":"postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71","Labels":"com.docker.compose.config-hash=cfb0f398e78c427849fa8ae5cae3c533a35c777d4d21faed01b4ae9de8db07b3,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\Users\\omurk\\Downloads\\M-O-D\\deploy\\staging\\compose.yaml,com.docker.compose.project.environment_file=C:\\Users\\omurk\\Downloads\\M-O-D\\.tools\\staging\\.env,com.docker.compose.project.working_dir=C:\\Users\\omurk\\Downloads\\M-O-D,com.docker.compose.project=orvynd-staging,com.docker.compose.service=postgres,com.docker.compose.version=5.3.0","LocalVolumes":"1","Mounts":"orvynd-staging_postgres-data","Names":"orvynd-staging-postgres-1","Networks":"orvynd-staging_data","Platform":{"architecture":"amd64","os":"linux"},"Ports":"5432/tcp","RunningFor":"21 hours ago","Size":"20.5kB (virtual 313MB)","State":"running","Status":"Up 49 minutes (healthy)"}
+/orvynd-staging-velocity-1|id=fb7c8129c1be5829208406c02a30b60f97c19fbfc1345357fc8551e2e97a402b|image=orvynd-staging-velocity|status=running|started=2026-12-04T20:21:28.717359609Z|restart=unless-stopped|ports={"25577/tcp":[{"HostIp":"127.0.0.1","HostPort":"25577"}]}|mounts=|networks=orvynd-staging_edge;orvynd-staging_runtime;|compose_project=orvynd-staging|compose_service=velocity|working_dir=C:\Users\omurk\Downloads\M-O-D|config_files=C:\Users\omurk\Downloads\M-O-D\deploy\staging\compose.yaml
+/orvynd-staging-minestom-1|id=8c33a24e75d7d82a18327ba767286e8c4c26eb5545950e33f5d34be799a0334e|image=orvynd-staging-minestom|status=running|started=2026-12-04T20:21:28.715352275Z|restart=unless-stopped|ports={}|mounts=|networks=orvynd-staging_runtime;|compose_project=orvynd-staging|compose_service=minestom|working_dir=C:\Users\omurk\Downloads\M-O-D|config_files=C:\Users\omurk\Downloads\M-O-D\deploy\staging\compose.yaml
+/orvynd-staging-web-1|id=2f77ca1ecc36eac43b8824b16f94b93e1a608e6512612b2e3e9ebec7d6bfe32f|image=orvynd-staging-web|status=running|started=2026-12-04T20:21:28.717699447Z|restart=unless-stopped|ports={"3000/tcp":[{"HostIp":"127.0.0.1","HostPort":"3000"}]}|mounts=|networks=orvynd-staging_backend;orvynd-staging_edge;|compose_project=orvynd-staging|compose_service=web|working_dir=C:\Users\omurk\Downloads\M-O-D|config_files=C:\Users\omurk\Downloads\M-O-D\deploy\staging\compose.yaml
+/orvynd-staging-backend-1|id=b1b8220a0d83367b0e6f6776ea0eb49f53e372532f837b1da9cd5952181c7d67|image=orvynd-staging-backend|status=running|started=2026-12-04T20:21:28.716834263Z|restart=unless-stopped|ports={}|mounts=|networks=orvynd-staging_backend;orvynd-staging_data;|compose_project=orvynd-staging|compose_service=backend|working_dir=C:\Users\omurk\Downloads\M-O-D|config_files=C:\Users\omurk\Downloads\M-O-D\deploy\staging\compose.yaml
+/orvynd-staging-postgres-1|id=29ac682372fd730aa1f6db29144ecdecef8ebeef6319029432590f2b7a395154|image=postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71|status=running|started=2026-12-04T20:21:28.714975042Z|restart=unless-stopped|ports={}|mounts=volume,orvynd-staging_postgres-data,/var/lib/docker/volumes/orvynd-staging_postgres-data/_data,/var/lib/postgresql,rw=true;|networks=orvynd-staging_data;|compose_project=orvynd-staging|compose_service=postgres|working_dir=C:\Users\omurk\Downloads\M-O-D|config_files=C:\Users\omurk\Downloads\M-O-D\deploy\staging\compose.yaml
+
+## volumes
+DRIVER    VOLUME NAME
+local     orvynd-staging_postgres-data
+orvynd-staging_postgres-data|driver=local|mountpoint=/var/lib/docker/volumes/orvynd-staging_postgres-data/_data|labels={"com.docker.compose.config-hash":"7270db8d759be69a091b9245d9cde4b5765e53a5ae63efa3fe0f5747c286f5f7","com.docker.compose.project":"orvynd-staging","com.docker.compose.version":"5.3.0","com.docker.compose.volume":"postgres-data"}
+volume_usage_begin
+orvynd-staging_postgres-data|bytes=65839104
+volume_usage_end
+
+## networks
+NETWORK ID     NAME                     DRIVER    SCOPE
+07b74d58e664   bridge                   bridge    local
+ed59b4607252   host                     host      local
+18a7f9493dd3   none                     null      local
+e9e62135dc19   orvynd-staging_backend   bridge    local
+4f0d32993c32   orvynd-staging_data      bridge    local
+c795634f2c04   orvynd-staging_edge      bridge    local
+d92c89f9d486   orvynd-staging_runtime   bridge    local
+bridge|id=07b74d58e66408a40990406a7928775ec3aa3f22b0b9180d24f5e48902e7ad1b|driver=bridge|scope=local|internal=false|subnets=172.17.0.0/16;|containers=
+host|id=ed59b460725226f320c8520fe53e969116bd1570d1a8d872bcb1459d725b3609|driver=host|scope=local|internal=false|subnets=|containers=
+none|id=18a7f9493dd3258a25ab8fb182cc5b7b5992784a0f217f1c5909be53f827ffdb|driver=null|scope=local|internal=false|subnets=|containers=
+orvynd-staging_backend|id=e9e62135dc19c1a0622e471d05d8fca689e350177ce92b0387b6169fa1b14a45|driver=bridge|scope=local|internal=true|subnets=172.18.0.0/16;|containers=orvynd-staging-web-1;orvynd-staging-backend-1;
+orvynd-staging_data|id=4f0d32993c32c4e69866b814fa5f98160906005292c5db42859fcfa94e2bb4a0|driver=bridge|scope=local|internal=true|subnets=172.19.0.0/16;|containers=orvynd-staging-postgres-1;orvynd-staging-backend-1;
+orvynd-staging_edge|id=c795634f2c04c75a94d3668f499cc10be865a3de5238449feea82ad17f4be100|driver=bridge|scope=local|internal=false|subnets=172.21.0.0/16;|containers=orvynd-staging-web-1;orvynd-staging-velocity-1;
+orvynd-staging_runtime|id=d92c89f9d48690d79c7022b96242039e0c3413548302be5f8f7b5e80c4963ea6|driver=bridge|scope=local|internal=true|subnets=172.20.0.0/16;|containers=orvynd-staging-minestom-1;orvynd-staging-velocity-1;
+
+## images
+{"Containers":"0","CreatedAt":"2026-12-04 01:37:58 +0000 UTC","CreatedSince":"20 hours ago","Digest":"\u003cnone\u003e","ID":"sha256:ec8a7d8c8d3a81c10cee6dbd8dabb7a43426d57c821409ca898442e37a813707","Repository":"orvynd-staging-web","SharedSize":"N/A","Size":"379MB","Tag":"latest","UniqueSize":"N/A"}
+{"Containers":"1","CreatedAt":"2026-12-04 01:36:50 +0000 UTC","CreatedSince":"20 hours ago","Digest":"\u003cnone\u003e","ID":"sha256:dd364e6fd7d55c5486e8a3564783bdbe37130efc4912625ce6698698effe1d64","Repository":"orvynd-staging-backend","SharedSize":"N/A","Size":"374MB","Tag":"latest","UniqueSize":"N/A"}
+{"Containers":"1","CreatedAt":"2026-12-04 01:36:40 +0000 UTC","CreatedSince":"20 hours ago","Digest":"\u003cnone\u003e","ID":"sha256:b7b74cfd611aacbe2146afb0b688b1d59fc947eb73872d99b87321be07ca0d6f","Repository":"orvynd-staging-minestom","SharedSize":"N/A","Size":"375MB","Tag":"latest","UniqueSize":"N/A"}
+{"Containers":"1","CreatedAt":"2026-12-04 01:36:39 +0000 UTC","CreatedSince":"20 hours ago","Digest":"\u003cnone\u003e","ID":"sha256:c8593c46588efc315b7a449b3bb5a3064d8f8eeed6bd13c9e79001e0dcbf9e2d","Repository":"orvynd-staging-velocity","SharedSize":"N/A","Size":"395MB","Tag":"latest","UniqueSize":"N/A"}
+{"Containers":"1","CreatedAt":"2026-11-18 21:31:26 +0000 UTC","CreatedSince":"2 weeks ago","Digest":"","ID":"sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71","Repository":"postgres","SharedSize":"N/A","Size":"434MB","Tag":"\u003cnone\u003e","UniqueSize":"N/A"}
+
+## docker-disk-usage
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          5         4         1.316GB   379.5MB (28%)
+Containers      5         5         880.6kB   0B (0%)
+Local Volumes   1         1         65.65MB   0B (0%)
+Build Cache     117       0         16.95GB   16.07GB
+
+## compose-file-metadata-only
+
+## inventory-complete

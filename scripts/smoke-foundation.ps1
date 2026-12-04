@@ -1,0 +1,154 @@
+param(
+    [int]$WebPort = 43120,
+    [int]$AdminPort = 43121,
+    [int]$PublicApiPort = 43122,
+    [int]$AdminApiPort = 43123,
+    [string]$OutputDirectory
+)
+
+$ErrorActionPreference = 'Stop'
+$workspace = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+if (-not $OutputDirectory) {
+    $OutputDirectory = Join-Path $workspace 'docs\phase-evidence\phase-02\smoke'
+}
+New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
+
+$processes = @()
+$results = [ordered]@{}
+
+function Assert-PortFree {
+    param([int]$Port)
+    $listener = Get-NetTCPConnection -State Listen -LocalPort $Port -ErrorAction SilentlyContinue
+    if ($listener) {
+        throw "Smoke port $Port is already in use"
+    }
+}
+
+function Start-LoggedProcess {
+    param(
+        [string]$Name,
+        [string]$WorkingDirectory,
+        [string[]]$Arguments
+    )
+
+    $stdout = Join-Path $OutputDirectory "$Name.stdout.log"
+    $stderr = Join-Path $OutputDirectory "$Name.stderr.log"
+    $process = Start-Process -FilePath 'node' -ArgumentList $Arguments -WorkingDirectory $WorkingDirectory -WindowStyle Hidden -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+    $script:processes += $process
+    return $process
+}
+
+function Wait-HttpStatus {
+    param(
+        [string]$Uri,
+        [int]$ExpectedStatus,
+        [int]$TimeoutSeconds = 45
+    )
+
+    $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
+    do {
+        try {
+            $response = Invoke-WebRequest -Uri $Uri -UseBasicParsing -SkipHttpErrorCheck -TimeoutSec 3
+            if ([int]$response.StatusCode -eq $ExpectedStatus) {
+                return $response
+            }
+        } catch {
+            # Process may still be starting.
+        }
+        Start-Sleep -Milliseconds 500
+    } while ((Get-Date) -lt $deadline)
+
+    throw "Timed out waiting for $Uri to return HTTP $ExpectedStatus"
+}
+
+function Wait-LogText {
+    param(
+        [string]$Path,
+        [string]$Pattern,
+        [int]$TimeoutSeconds = 30
+    )
+
+    $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
+    do {
+        if (Test-Path -LiteralPath $Path) {
+            $text = Get-Content -LiteralPath $Path -Raw -ErrorAction SilentlyContinue
+            if ($text -match $Pattern) {
+                return $text
+            }
+        }
+        Start-Sleep -Milliseconds 500
+    } while ((Get-Date) -lt $deadline)
+
+    throw "Timed out waiting for log pattern '$Pattern' in $Path"
+}
+
+try {
+    foreach ($port in @($WebPort, $AdminPort, $PublicApiPort, $AdminApiPort)) {
+        Assert-PortFree $port
+    }
+
+    $web = Start-LoggedProcess -Name 'web' -WorkingDirectory (Join-Path $workspace 'apps\web') -Arguments @('node_modules/next/dist/bin/next', 'start', '-p', "$WebPort")
+    $admin = Start-LoggedProcess -Name 'admin' -WorkingDirectory (Join-Path $workspace 'apps\admin') -Arguments @('node_modules/next/dist/bin/next', 'start', '-p', "$AdminPort")
+
+    $env:ORVYND_API_HOST = '127.0.0.1'
+    $env:ORVYND_PUBLIC_API_PORT = "$PublicApiPort"
+    $publicApi = Start-LoggedProcess -Name 'api-public' -WorkingDirectory (Join-Path $workspace 'apps\api') -Arguments @('dist/public-main.js')
+
+    $env:ORVYND_ADMIN_API_PORT = "$AdminApiPort"
+    $adminApi = Start-LoggedProcess -Name 'api-admin' -WorkingDirectory (Join-Path $workspace 'apps\api') -Arguments @('dist/admin-main.js')
+
+    $worker = Start-LoggedProcess -Name 'worker' -WorkingDirectory (Join-Path $workspace 'apps\worker') -Arguments @('dist/main.js')
+
+    $webResponse = Wait-HttpStatus -Uri "http://127.0.0.1:$WebPort/" -ExpectedStatus 200
+    $adminResponse = Wait-HttpStatus -Uri "http://127.0.0.1:$AdminPort/" -ExpectedStatus 200
+    Wait-HttpStatus -Uri "http://127.0.0.1:$PublicApiPort/api/v1/foundation-smoke" -ExpectedStatus 404 | Out-Null
+    Wait-HttpStatus -Uri "http://127.0.0.1:$AdminApiPort/api/v1/foundation-smoke" -ExpectedStatus 404 | Out-Null
+
+    $publicLog = Wait-LogText -Path (Join-Path $OutputDirectory 'api-public.stdout.log') -Pattern 'Public API listening'
+    $adminLog = Wait-LogText -Path (Join-Path $OutputDirectory 'api-admin.stdout.log') -Pattern 'Admin API listening'
+    $workerLog = Wait-LogText -Path (Join-Path $OutputDirectory 'worker.stdout.log') -Pattern 'Worker runtime ready'
+
+    if ($webResponse.Content -notmatch 'Orvynd') {
+        throw 'Public web smoke content did not contain Orvynd'
+    }
+    if ($adminResponse.Content -notmatch 'Orvynd Admin') {
+        throw 'Admin smoke content did not contain Orvynd Admin'
+    }
+    if ($adminResponse.Content -notmatch 'noindex' -or $adminResponse.Content -notmatch 'nofollow') {
+        throw 'Admin smoke response did not contain noindex/nofollow robots metadata'
+    }
+    if ($worker.HasExited) {
+        throw 'Worker exited instead of remaining ready'
+    }
+
+    $results.web = [ordered]@{ status = [int]$webResponse.StatusCode; url = "http://127.0.0.1:$WebPort/"; pid = $web.Id }
+    $results.admin = [ordered]@{ status = [int]$adminResponse.StatusCode; url = "http://127.0.0.1:$AdminPort/"; robots = 'noindex,nofollow'; pid = $admin.Id }
+    $results.publicApi = [ordered]@{ status = 404; expectedRoute = 'unimplemented smoke route'; log = $publicLog.Trim(); pid = $publicApi.Id }
+    $results.adminApi = [ordered]@{ status = 404; expectedRoute = 'unimplemented smoke route'; log = $adminLog.Trim(); pid = $adminApi.Id }
+    $results.worker = [ordered]@{ running = -not $worker.HasExited; log = $workerLog.Trim(); pid = $worker.Id }
+    $results.status = 'PASS'
+} catch {
+    $results.status = 'FAIL'
+    $results.error = $_.Exception.Message
+    throw
+} finally {
+    foreach ($process in $processes) {
+        if ($process -and -not $process.HasExited) {
+            Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
+            try {
+                $process.WaitForExit(5000) | Out-Null
+            } catch {
+                # Best-effort cleanup.
+            }
+        }
+    }
+
+    $results.processesStopped = @($processes | ForEach-Object { $_.HasExited }) -notcontains $false
+    $results | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $OutputDirectory 'smoke-result.json') -Encoding utf8
+}
+
+if ($results.status -ne 'PASS') {
+    exit 1
+}
+
+$results | ConvertTo-Json -Depth 6
