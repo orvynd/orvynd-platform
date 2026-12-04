@@ -1,0 +1,127 @@
+{
+  "status": "PASS",
+  "timestampUtc": "2026-12-04T23:02:06Z",
+  "scope": "Faz 05 Tailscale, non-root SSH and host firewall production acceptance",
+  "host": {
+    "publicAddress": "31.57.187.104",
+    "tailscaleHostname": "orvynd-vds",
+    "tailscaleIpv4": "100.77.39.120",
+    "provider": "Keyubu"
+  },
+  "tailscale": {
+    "version": "1.106.4",
+    "backendState": "Running",
+    "online": true,
+    "tags": ["tag:orvynd-vds"],
+    "runSsh": false,
+    "acceptRoutes": false,
+    "bootstrap": {
+      "method": "short-lived interactive browser login",
+      "tagAppliedBy": "owner via Tailscale Machines console",
+      "authKeyFileRemaining": false,
+      "note": "Tailscale auth-key UI validation failed; no auth key was accepted or persisted. The VDS was registered with a short-lived interactive login and then tagged by the owner."
+    }
+  },
+  "adminAccess": {
+    "user": "orvynd",
+    "publicKeyFingerprint": "SHA256:jQHWan2tzvE4iiyKNMRrEgPjsr/s6yEELpksJuad4YA",
+    "privateKeyLocation": "owner Windows .ssh/orvynd_prod_admin; private content not read or recorded",
+    "tailscaleSsh": "PASS",
+    "passwordlessSudo": "PASS",
+    "rootFilesystemWriteDenied": "PASS",
+    "publicSsh": "BLOCKED"
+  },
+  "sshEffective": {
+    "permitrootlogin": "no",
+    "passwordauthentication": "no",
+    "kbdinteractiveauthentication": "no",
+    "pubkeyauthentication": "yes",
+    "authenticationMethods": "publickey",
+    "x11forwarding": "no",
+    "allowagentforwarding": "no",
+    "allowtcpforwarding": "no",
+    "permittunnel": "no",
+    "maxauthtries": "3",
+    "logingracetime": "30",
+    "allowusers": "orvynd"
+  },
+  "firewall": {
+    "status": "active",
+    "defaultIncoming": "deny",
+    "defaultOutgoing": "allow",
+    "defaultRouted": "deny",
+    "rules": [
+      "allow in on tailscale0 to any port 22 proto tcp",
+      "allow 41641/udp for Tailscale direct path"
+    ],
+    "publicAdminHttpFallback": false
+  },
+  "negativeTests": {
+    "rootOverTailscale": "BLOCKED",
+    "passwordOnlyAuthentication": "BLOCKED",
+    "publicTcp22": "BLOCKED",
+    "publicTcp80": "BLOCKED",
+    "publicTcp443": "BLOCKED",
+    "publicTcp25577": "BLOCKED"
+  },
+  "reboot": {
+    "performed": true,
+    "tailscaleSshAfterReboot": "PASS",
+    "sudoAfterReboot": "PASS",
+    "tailscaledEnabledAndActive": true,
+    "sshSocketEnabledAndActive": true,
+    "tailscaleIdentityPreserved": true,
+    "ufwActiveAfterReboot": true,
+    "publicPortsBlockedAfterReboot": true,
+    "oldWorkloadContainers": [
+      {
+        "name": "orvynd-staging-velocity-1",
+        "restartPolicy": "unless-stopped",
+        "postRebootHealth": "healthy"
+      },
+      {
+        "name": "orvynd-staging-minestom-1",
+        "restartPolicy": "unless-stopped",
+        "postRebootHealth": "healthy"
+      },
+      {
+        "name": "orvynd-staging-web-1",
+        "restartPolicy": "unless-stopped",
+        "postRebootHealth": "healthy"
+      },
+      {
+        "name": "orvynd-staging-backend-1",
+        "restartPolicy": "unless-stopped",
+        "postRebootHealth": "healthy"
+      },
+      {
+        "name": "orvynd-staging-postgres-1",
+        "restartPolicy": "unless-stopped",
+        "postRebootHealth": "healthy"
+      }
+    ]
+  },
+  "providerConsole": {
+    "status": "PASS",
+    "method": "Keyubu VNC console root login",
+    "verifiedBy": "owner",
+    "credentialRecorded": false
+  },
+  "oldWorkload": {
+    "mutated": false,
+    "decommissioned": false,
+    "containersRemoved": false,
+    "volumesRemoved": false,
+    "networksRemoved": false,
+    "imagesRemoved": false,
+    "dockerSystemPruneUsed": false
+  },
+  "secrets": {
+    "persistentApplicationSecretAdded": false,
+    "cloudflareDnsTokenAdded": false,
+    "privateKeyMaterialRecorded": false,
+    "authKeyMaterialRecorded": false,
+    "rootPasswordRecorded": false
+  },
+  "failures": []
+}
