@@ -1,6 +1,6 @@
 {
   "status": "PASS_LOCAL",
-  "timestampUtc": "2026-12-04T21:44:03.305Z",
+  "timestampUtc": "2026-12-04T21:49:53.295Z",
   "cleanInstall": true,
   "runtime": {
     "node": "v24.18.0"
@@ -11,91 +11,91 @@
       "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent clean",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 3958
+      "durationMs": 2962
     },
     {
       "name": "clean frozen-lockfile install",
       "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm install --frozen-lockfile",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 5520
+      "durationMs": 5637
     },
     {
       "name": "workspace boundaries",
       "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent check:boundaries",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 826
+      "durationMs": 815
     },
     {
       "name": "CI configuration and negative gates",
       "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent test:ci",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 5811
+      "durationMs": 5596
     },
     {
       "name": "format check",
       "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent format:check",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 1598
+      "durationMs": 1314
     },
     {
       "name": "lint",
       "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent lint",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 7923
+      "durationMs": 7730
     },
     {
       "name": "typecheck",
       "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent typecheck",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 14303
+      "durationMs": 13759
     },
     {
       "name": "all unit and boundary tests",
       "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent test",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 8208
+      "durationMs": 8275
     },
     {
       "name": "production build",
       "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent build",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 637
+      "durationMs": 652
     },
     {
       "name": "runtime smoke",
       "command": "pwsh -NoProfile -File scripts/smoke-foundation.ps1 -OutputDirectory C:\\Users\\omurk\\Downloads\\OrvyndWEB\\docs\\phase-evidence\\phase-03\\smoke",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 2916
+      "durationMs": 2782
     },
     {
       "name": "dependency vulnerability audit",
       "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm audit --audit-level high --json",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 1270
+      "durationMs": 1352
     },
     {
       "name": "workflow syntax validation",
       "command": "docker run --rm -v C:\\Users\\omurk\\Downloads\\OrvyndWEB:/repo -w /repo rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 -color",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 596
+      "durationMs": 635
     },
     {
       "name": "plan and documentation regression",
       "command": "pwsh -NoProfile -File scripts/validate-plan-baseline.ps1 -JsonPath C:\\Users\\omurk\\Downloads\\OrvyndWEB\\docs\\phase-evidence\\phase-03\\plan-baseline-validation.json",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 2199
+      "durationMs": 2280
     }
   ],
   "ciConfiguration": {
@@ -113,7 +113,7 @@
   },
   "secretScan": {
     "status": "PASS",
-    "filesScanned": 135,
+    "filesScanned": 136,
     "skipped": [],
     "findings": []
   },
@@ -151,7 +151,7 @@
   },
   "planBaseline": {
     "Status": "PASS",
-    "TimestampUtc": "2026-12-04T21:44:03Z",
+    "TimestampUtc": "2026-12-04T21:49:53Z",
     "Workspace": "C:\\Users\\omurk\\Downloads\\OrvyndWEB",
     "PlanFiles": 11,
     "PlanHashMismatches": "none",

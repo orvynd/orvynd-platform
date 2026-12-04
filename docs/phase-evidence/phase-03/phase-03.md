@@ -2,7 +2,7 @@
 
 **Durum:** Yerel implementation ve testler **PASS**. GitHub üzerinde gerçek PR merge-block provası ve branch protection uygulaması owner GitHub yetkilendirmesi bekliyor.  
 **Kapsam:** GitHub Actions kalite kapıları, lockfile/pnpm store cache doğrulaması, secret/dependency/SAST taramaları, negatif kalite testleri ve branch protection contract'ı  
-**Yerel baseline commit:** `353eb39`  
+**Doğrulanan implementation baseline:** `8c82bba`<br>
 **Production etkisi:** Yok. VDS, Keenetic, DNS, Docker production workload'u ve production secret'larına dokunulmadı.
 
 ## Kabul kriterleri
@@ -76,6 +76,7 @@ Hiçbir job/step `continue-on-error` kullanmaz; bütün job'larda `timeout-minut
 - Offline cache veya lockfile drift kontrolü kaldırılırsa tespit edilir.
 - Zorunlu kalite komutu çıkarılırsa tespit edilir.
 - Admin bypass ve mutable CodeQL ref'i reddedilir.
+- Job adı ile branch protection required-check context'i birbirinden saparsa tespit edilir.
 
 [ci-secret-scan.test.mjs](../../../scripts/tests/ci-secret-scan.test.mjs):
 
@@ -100,7 +101,7 @@ Bu, cache'in `node_modules` kopyasına değil, lockfile'daki bütün paketleri i
 - CI config contract: **PASS**, 10 zorunlu kalite komutu, 4 required status check, 11 pinli action referansı.
 - Secret scan: **PASS**, 0 bulgu; taranan dosya sayısı validation JSON'da.
 - Dependency audit: **PASS**, 0 info/low/moderate/high/critical.
-- Faz 00 plan/doküman regresyonu: **PASS**, 11 plan dosyası, 20 Markdown, 79 faz, broken link/fence yok.
+- Faz 00 plan/doküman regresyonu: **PASS**, 11 plan dosyası, 21 Markdown, 79 faz, broken link/fence yok.
 - Runtime smoke: public/admin HTTP 200, API entrypoint'leri hazır, worker ayakta, bütün smoke process'leri temizlendi.
 
 ## Test ve build sonucu
@@ -120,7 +121,7 @@ Bu, cache'in `node_modules` kopyasına değil, lockfile'daki bütün paketleri i
 | Cache round-trip | PASS |
 | Lockfile değişmezliği | PASS |
 
-Toplam CI negatif/config/secret testleri: **15**. Ayrıntılı sonuç: [phase-03-validation.json](./phase-03-validation.json).
+Toplam CI negatif/config/secret testleri: **15**. Ayrıntılı sonuç: [phase-03-validation.json](./phase-03-validation.json). Artifact SHA-256 kayıtları: [phase-03-artifacts-sha256.txt](./phase-03-artifacts-sha256.txt); manifest kendisi hariç tracked dosyaların Git blob SHA-256 değerlerini taşır.
 
 Tam doğrulama:
 
