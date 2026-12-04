@@ -8,8 +8,11 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $workspace = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$isWindowsPlatform = [System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform(
+    [System.Runtime.InteropServices.OSPlatform]::Windows
+)
 if (-not $OutputDirectory) {
-    $OutputDirectory = Join-Path $workspace 'docs\phase-evidence\phase-02\smoke'
+    $OutputDirectory = Join-Path $workspace 'docs/phase-evidence/phase-02/smoke'
 }
 New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
 
@@ -18,8 +21,9 @@ $results = [ordered]@{}
 
 function Assert-PortFree {
     param([int]$Port)
-    $listener = Get-NetTCPConnection -State Listen -LocalPort $Port -ErrorAction SilentlyContinue
-    if ($listener) {
+    $listeners = [System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()
+    $inUse = @($listeners | Where-Object { $_.Port -eq $Port }).Count -gt 0
+    if ($inUse) {
         throw "Smoke port $Port is already in use"
     }
 }
@@ -33,7 +37,18 @@ function Start-LoggedProcess {
 
     $stdout = Join-Path $OutputDirectory "$Name.stdout.log"
     $stderr = Join-Path $OutputDirectory "$Name.stderr.log"
-    $process = Start-Process -FilePath 'node' -ArgumentList $Arguments -WorkingDirectory $WorkingDirectory -WindowStyle Hidden -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+    $startOptions = @{
+        FilePath = 'node'
+        ArgumentList = $Arguments
+        WorkingDirectory = $WorkingDirectory
+        PassThru = $true
+        RedirectStandardOutput = $stdout
+        RedirectStandardError = $stderr
+    }
+    if ($isWindowsPlatform) {
+        $startOptions.WindowStyle = 'Hidden'
+    }
+    $process = Start-Process @startOptions
     $script:processes += $process
     return $process
 }
@@ -87,17 +102,17 @@ try {
         Assert-PortFree $port
     }
 
-    $web = Start-LoggedProcess -Name 'web' -WorkingDirectory (Join-Path $workspace 'apps\web') -Arguments @('node_modules/next/dist/bin/next', 'start', '-p', "$WebPort")
-    $admin = Start-LoggedProcess -Name 'admin' -WorkingDirectory (Join-Path $workspace 'apps\admin') -Arguments @('node_modules/next/dist/bin/next', 'start', '-p', "$AdminPort")
+    $web = Start-LoggedProcess -Name 'web' -WorkingDirectory (Join-Path $workspace 'apps/web') -Arguments @('node_modules/next/dist/bin/next', 'start', '-p', "$WebPort")
+    $admin = Start-LoggedProcess -Name 'admin' -WorkingDirectory (Join-Path $workspace 'apps/admin') -Arguments @('node_modules/next/dist/bin/next', 'start', '-p', "$AdminPort")
 
     $env:ORVYND_API_HOST = '127.0.0.1'
     $env:ORVYND_PUBLIC_API_PORT = "$PublicApiPort"
-    $publicApi = Start-LoggedProcess -Name 'api-public' -WorkingDirectory (Join-Path $workspace 'apps\api') -Arguments @('dist/public-main.js')
+    $publicApi = Start-LoggedProcess -Name 'api-public' -WorkingDirectory (Join-Path $workspace 'apps/api') -Arguments @('dist/public-main.js')
 
     $env:ORVYND_ADMIN_API_PORT = "$AdminApiPort"
-    $adminApi = Start-LoggedProcess -Name 'api-admin' -WorkingDirectory (Join-Path $workspace 'apps\api') -Arguments @('dist/admin-main.js')
+    $adminApi = Start-LoggedProcess -Name 'api-admin' -WorkingDirectory (Join-Path $workspace 'apps/api') -Arguments @('dist/admin-main.js')
 
-    $worker = Start-LoggedProcess -Name 'worker' -WorkingDirectory (Join-Path $workspace 'apps\worker') -Arguments @('dist/main.js')
+    $worker = Start-LoggedProcess -Name 'worker' -WorkingDirectory (Join-Path $workspace 'apps/worker') -Arguments @('dist/main.js')
 
     $webResponse = Wait-HttpStatus -Uri "http://127.0.0.1:$WebPort/" -ExpectedStatus 200
     $adminResponse = Wait-HttpStatus -Uri "http://127.0.0.1:$AdminPort/" -ExpectedStatus 200
