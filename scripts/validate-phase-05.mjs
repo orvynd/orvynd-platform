@@ -72,13 +72,14 @@ if (security.status !== 'PASS') failures.push('security architecture validation 
 const secretScan = await scanWorkspace(root);
 if (secretScan.status !== 'PASS') failures.push('workspace secret scan failed');
 
-const planValidationPath = path.join(evidenceDirectory, 'plan-baseline-validation.json');
+const planValidationRelativePath = 'docs/phase-evidence/phase-05/plan-baseline-validation.json';
+const planValidationPath = path.join(root, planValidationRelativePath);
 run('plan and documentation regression', 'pwsh', [
   '-NoProfile',
   '-File',
   'scripts/validate-plan-baseline.ps1',
   '-JsonPath',
-  planValidationPath,
+  planValidationRelativePath,
 ]);
 let planBaseline = null;
 try {
