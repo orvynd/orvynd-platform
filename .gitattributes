@@ -13,3 +13,9 @@
 *.gz binary
 *.tar binary
 *.age binary
+
+# These baseline sources were captured with their original CRLF bytes.
+/gemini.txt text eol=crlf
+/opus.txt text eol=crlf
+/docs/reviews/*.txt text eol=crlf
+/docs/phase-evidence/phase-00-*-sha256.txt text eol=crlf
