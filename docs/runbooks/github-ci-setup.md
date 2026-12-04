@@ -1,11 +1,14 @@
 # GitHub repository, CI ve branch protection kurulumu
 
 **Kapsam:** Faz 03 CI kalite kapıları  
+**Durum:** `orvynd/orvynd-platform` üzerinde uygulandı ve doğrulandı  
 **Production etkisi:** Yok. VDS, DNS, Docker workload ve secret'lara dokunmaz.
 
-## Neden manuel adım gerekir?
+## Yetkilendirme ve mevcut kurulum
 
-GitHub repository oluşturma/push ve branch protection, owner GitHub hesabında yetkilendirme gerektirir. Local ortamda `gh` ve tanımlı bir GitHub remote bulunmadığından bu işlem owner tarafından bir kez yapılır. Token veya parola sohbete yapıştırılmaz; GitHub CLI'ın kendi tarayıcı/device login akışı kullanılır.
+GitHub repository oluşturma/push ve branch protection, owner GitHub hesabında yetkilendirme gerektirir. Faz 03 kurulumu public `orvynd/orvynd-platform` repository'si, `main` varsayılan dalı ve authenticated GitHub CLI ile tamamlandı. Token veya parola sohbete yapıştırılmaz; GitHub CLI'ın kendi tarayıcı/device login akışı kullanılır.
+
+Repository için Dependency Graph, secret scanning, push protection ve Dependabot security update ayarları etkindir. Dependency Graph kapalıyken Dependency Review compare API'si `403 Forbidden` döndürür; `gh api --method PUT repos/<owner>/<repo>/vulnerability-alerts` çağrısı alerts ile Dependency Graph'ı etkinleştirir.
 
 ## 1. Repository ve push
 

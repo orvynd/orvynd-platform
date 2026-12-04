@@ -68,6 +68,14 @@ function parseJson(result, label) {
   }
 }
 
+async function readJsonEvidence(relativePath) {
+  try {
+    return JSON.parse(await readFile(path.join(root, relativePath), 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
 const lockfilePath = path.join(root, 'pnpm-lock.yaml');
 const lockfileHashBefore = sha256(await readFile(lockfilePath, 'utf8'));
 
@@ -186,6 +194,10 @@ const requiredArtifacts = [
   'apps/api/dist/admin-main.js',
   'apps/worker/dist/main.js',
   'pnpm-lock.yaml',
+  'docs/phase-evidence/phase-03/remote-pr-negative.json',
+  'docs/phase-evidence/phase-03/remote-main-acceptance.json',
+  'docs/phase-evidence/phase-03/branch-protection.json',
+  'docs/phase-evidence/phase-03/repository-settings.json',
 ];
 const artifactChecks = [];
 for (const relative of requiredArtifacts) {
@@ -198,8 +210,133 @@ for (const relative of requiredArtifacts) {
   }
 }
 
+const remoteNegative = await readJsonEvidence('docs/phase-evidence/phase-03/remote-pr-negative.json');
+const remoteMain = await readJsonEvidence('docs/phase-evidence/phase-03/remote-main-acceptance.json');
+const branchProtection = await readJsonEvidence('docs/phase-evidence/phase-03/branch-protection.json');
+const repositorySettings = await readJsonEvidence('docs/phase-evidence/phase-03/repository-settings.json');
+const remoteFailures = [];
+const requiredChecks = ['Lockfile and pnpm store', 'Quality gates', 'Dependency review', 'CodeQL SAST'];
+const actualChecks = branchProtection?.required_status_checks?.contexts;
+const missingChecks = requiredChecks.filter((check) => !Array.isArray(actualChecks) || !actualChecks.includes(check));
+const branchProtectionPass =
+  missingChecks.length === 0 &&
+  branchProtection?.required_status_checks?.strict === true &&
+  branchProtection?.enforce_admins?.enabled === true &&
+  branchProtection?.allow_force_pushes?.enabled === false &&
+  branchProtection?.allow_deletions?.enabled === false &&
+  branchProtection?.required_linear_history?.enabled === true &&
+  branchProtection?.required_conversation_resolution?.enabled === true;
+if (!branchProtectionPass) {
+  remoteFailures.push(`branch protection evidence is invalid or missing checks: ${missingChecks.join(', ') || 'none'}`);
+}
+
+const expectedNegativeCases = [
+  { defect: 'lint', expectedStep: 'Lint' },
+  { defect: 'type', expectedStep: 'Typecheck' },
+  { defect: 'test', expectedStep: 'Unit and boundary tests' },
+];
+const negativeCases = expectedNegativeCases.map(({ defect, expectedStep }) => {
+  const evidence = Array.isArray(remoteNegative?.cases)
+    ? remoteNegative.cases.find((candidate) => candidate.defect === defect)
+    : null;
+  const pass =
+    evidence?.status === 'PASS' &&
+    evidence?.mergeStateStatus === 'BLOCKED' &&
+    evidence?.qualityConclusion === 'failure' &&
+    evidence?.expectedFailedStep === expectedStep &&
+    evidence?.exactCacheHit === true &&
+    evidence?.offlineCacheInstall === 'success' &&
+    typeof evidence?.runUrl === 'string' &&
+    evidence.runUrl.startsWith('https://github.com/orvynd/orvynd-platform/actions/runs/');
+  if (!pass) {
+    remoteFailures.push(`${defect} negative PR did not prove its merge block`);
+  }
+  return {
+    defect,
+    status: pass ? 'PASS' : 'FAIL',
+    mergeStateStatus: evidence?.mergeStateStatus ?? null,
+    expectedFailedStep: expectedStep,
+    exactCacheHit: evidence?.exactCacheHit === true,
+    offlineCacheInstall: evidence?.offlineCacheInstall ?? null,
+    runUrl: evidence?.runUrl ?? null,
+  };
+});
+if (
+  remoteNegative?.status !== 'PASS' ||
+  !Array.isArray(remoteNegative?.failures) ||
+  remoteNegative.failures.length !== 0
+) {
+  remoteFailures.push('remote negative PR evidence is not PASS');
+}
+
+const mainCiJobs = remoteMain?.mergedMain?.ci?.jobs;
+const mainQuality = Array.isArray(mainCiJobs) ? mainCiJobs.find((job) => job.name === 'Quality gates') : null;
+const mainCacheGate = mainQuality?.steps?.find((step) => step.name === 'Require an exact lockfile cache hit');
+const mainOfflineInstall = mainQuality?.steps?.find((step) => step.name === 'Install offline from the verified cache');
+const mainSmoke = mainQuality?.steps?.find((step) => step.name === 'Runtime smoke');
+const mainAcceptancePass =
+  remoteMain?.status === 'PASS' &&
+  remoteMain?.forwardFixPullRequest?.state === 'MERGED' &&
+  remoteMain?.forwardFixPullRequest?.mergeCommit?.oid === remoteMain?.mergedMain?.headSha &&
+  remoteMain?.pullRequestChecks?.ci?.conclusion === 'success' &&
+  remoteMain?.pullRequestChecks?.codeql?.conclusion === 'success' &&
+  remoteMain?.mergedMain?.ci?.conclusion === 'success' &&
+  remoteMain?.mergedMain?.codeql?.conclusion === 'success' &&
+  mainQuality?.conclusion === 'success' &&
+  mainCacheGate?.conclusion === 'skipped' &&
+  mainOfflineInstall?.conclusion === 'success' &&
+  mainSmoke?.conclusion === 'success';
+if (!mainAcceptancePass) {
+  remoteFailures.push('merged main CI/CodeQL or runtime smoke evidence is not PASS');
+}
+
+const nativeSecurityPass =
+  repositorySettings?.visibility === 'public' &&
+  repositorySettings?.default_branch === 'main' &&
+  repositorySettings?.security_and_analysis?.secret_scanning?.status === 'enabled' &&
+  repositorySettings?.security_and_analysis?.secret_scanning_push_protection?.status === 'enabled' &&
+  repositorySettings?.security_and_analysis?.dependabot_security_updates?.status === 'enabled';
+if (!nativeSecurityPass) {
+  remoteFailures.push('GitHub native secret scanning/push protection settings are not enabled');
+}
+failures.push(...remoteFailures);
+
+const remoteVerification = {
+  status: remoteFailures.length === 0 ? 'PASS' : 'FAIL',
+  repository: 'orvynd/orvynd-platform',
+  forwardFixPullRequest: remoteMain?.forwardFixPullRequest ?? null,
+  branchProtection: {
+    status: branchProtectionPass ? 'PASS' : 'FAIL',
+    requiredChecks: actualChecks ?? [],
+    upToDateRequired: branchProtection?.required_status_checks?.strict === true,
+    enforceAdmins: branchProtection?.enforce_admins?.enabled === true,
+    forcePushesAllowed: branchProtection?.allow_force_pushes?.enabled === true,
+    deletionsAllowed: branchProtection?.allow_deletions?.enabled === true,
+  },
+  negativePullRequests: {
+    status: negativeCases.every((testCase) => testCase.status === 'PASS') ? 'PASS' : 'FAIL',
+    cases: negativeCases,
+  },
+  mergedMain: {
+    status: mainAcceptancePass ? 'PASS' : 'FAIL',
+    headSha: remoteMain?.mergedMain?.headSha ?? null,
+    ciRunUrl: remoteMain?.mergedMain?.ci?.url ?? null,
+    codeqlRunUrl: remoteMain?.mergedMain?.codeql?.url ?? null,
+    exactCacheHit: mainCacheGate?.conclusion === 'skipped',
+    offlineCacheInstall: mainOfflineInstall?.conclusion ?? null,
+    runtimeSmoke: mainSmoke?.conclusion ?? null,
+  },
+  nativeSecurity: {
+    status: nativeSecurityPass ? 'PASS' : 'FAIL',
+    secretScanning: repositorySettings?.security_and_analysis?.secret_scanning?.status ?? null,
+    pushProtection: repositorySettings?.security_and_analysis?.secret_scanning_push_protection?.status ?? null,
+    dependabotSecurityUpdates: repositorySettings?.security_and_analysis?.dependabot_security_updates?.status ?? null,
+  },
+  failures: remoteFailures,
+};
+
 const result = {
-  status: failures.length === 0 ? 'PASS_LOCAL' : 'FAIL',
+  status: failures.length === 0 ? 'PASS' : 'FAIL',
   timestampUtc: new Date().toISOString(),
   cleanInstall,
   runtime: {
@@ -227,16 +364,7 @@ const result = {
     unchanged: lockfileHashBefore === lockfileHashAfter,
   },
   artifactChecks,
-  remoteVerification: {
-    status: 'PENDING_MANUAL_GITHUB',
-    reason: 'No GitHub remote or authenticated GitHub CLI is available in the local environment.',
-    requiredAfterSetup: [
-      'Run CI on a pull request with deliberate lint, type and test failures.',
-      'Confirm all three failures block merge through required status checks.',
-      'Confirm the quality job restores the exact lockfile-keyed pnpm cache and installs offline.',
-      'Apply .github/branch-protection.json and verify administrator bypass is disabled.',
-    ],
-  },
+  remoteVerification,
   failures,
 };
 

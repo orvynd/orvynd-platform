@@ -2,7 +2,7 @@
 
 Orvynd.com; Minecraft plugin/mod projeleri, sürümleri, dokümantasyonu, changelog'u ve indirme kaynakları için geliştirilecek platformdur.
 
-**Implementation durumu:** Faz 03 yerel implementation ve testleri tamamlandı; gerçek GitHub PR/branch-protection provası için owner kurulumu bekleniyor  
+**Implementation durumu:** Faz 03 **PASS**; yerel kalite kapıları, GitHub PR merge-block provası, branch protection ve merged `main` CI/CodeQL doğrulaması tamamlandı  
 **Production etkisi:** Faz 00–03 boyunca production VDS, DNS, firewall, container, volume veya secret değişikliği yapılmadı.
 
 ## Kaynak dokümanlar
@@ -32,9 +32,9 @@ Node.js `24.x` ve pnpm `11.15.0` kullanılır. Dependency boundary kontrolü iç
 
 ## CI kalite kapıları
 
-Pull request'ler lockfile/pnpm store doğrulaması, workspace boundary, secret/dependency/SAST taraması, lint, typecheck, unit/boundary testleri, production build ve runtime smoke kapılarından geçer. Workflow action'ları full commit SHA ile pinlidir; `main` için required check ve branch protection contract'ı `.github/branch-protection.json` içindedir.
+Pull request'ler lockfile/pnpm store doğrulaması, workspace boundary, secret/dependency/SAST taraması, lint, typecheck, unit/boundary testleri, production build ve runtime smoke kapılarından geçer. Workflow action'ları full commit SHA ile pinlidir. `main` üzerindeki branch protection dört required check'i ve admin bypass yasağını uygular; gerçek lint/type/test PR'larının üçü de `BLOCKED` ile doğrulanmıştır.
 
-GitHub repository/auth owner kurulumu ve gerçek PR merge-block provası için: [GitHub CI kurulum runbook'u](./docs/runbooks/github-ci-setup.md).
+GitHub CI kurulumu ve negatif prova yordamı: [GitHub CI kurulum runbook'u](./docs/runbooks/github-ci-setup.md).
 
 ## Değişmez implementation ilkeleri
 
@@ -50,5 +50,5 @@ GitHub repository/auth owner kurulumu ve gerçek PR merge-block provası için: 
 - [Faz 00 — Doküman ve review baseline'ı](./docs/phase-evidence/phase-00.md): PASS
 - [Faz 01 — VDS/eski workload envanteri ve decommission planı](./docs/phase-evidence/phase-01/phase-01.md): PASS
 - [Faz 02 — Monorepo ve package boundaries](./docs/phase-evidence/phase-02/phase-02.md): PASS
-- [Faz 03 — CI kalite kapıları](./docs/phase-evidence/phase-03/phase-03.md): yerel PASS; GitHub PR/branch-protection provası owner kurulumu bekliyor
+- [Faz 03 — CI kalite kapıları](./docs/phase-evidence/phase-03/phase-03.md): PASS — GitHub negatif PR/branch-protection ve merged `main` CI/CodeQL kanıtları dahil
 - [Eski workload decommission runbook'u](./docs/runbooks/old-workload-decommission.md): planlandı, Faz 07'ye kadar çalıştırılmaz

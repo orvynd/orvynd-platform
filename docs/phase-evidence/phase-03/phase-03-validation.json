@@ -1,6 +1,6 @@
 {
-  "status": "PASS_LOCAL",
-  "timestampUtc": "2026-12-04T21:49:53.295Z",
+  "status": "PASS",
+  "timestampUtc": "2026-12-04T22:13:22.888Z",
   "cleanInstall": true,
   "runtime": {
     "node": "v24.18.0"
@@ -11,91 +11,91 @@
       "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent clean",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 2962
+      "durationMs": 3625
     },
     {
       "name": "clean frozen-lockfile install",
       "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm install --frozen-lockfile",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 5637
+      "durationMs": 5476
     },
     {
       "name": "workspace boundaries",
       "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent check:boundaries",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 815
+      "durationMs": 805
     },
     {
       "name": "CI configuration and negative gates",
       "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent test:ci",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 5596
+      "durationMs": 5462
     },
     {
       "name": "format check",
       "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent format:check",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 1314
+      "durationMs": 1277
     },
     {
       "name": "lint",
       "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent lint",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 7730
+      "durationMs": 7552
     },
     {
       "name": "typecheck",
       "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent typecheck",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 13759
+      "durationMs": 13595
     },
     {
       "name": "all unit and boundary tests",
       "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent test",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 8275
+      "durationMs": 8163
     },
     {
       "name": "production build",
       "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent build",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 652
+      "durationMs": 661
     },
     {
       "name": "runtime smoke",
       "command": "pwsh -NoProfile -File scripts/smoke-foundation.ps1 -OutputDirectory C:\\Users\\omurk\\Downloads\\OrvyndWEB\\docs\\phase-evidence\\phase-03\\smoke",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 2782
+      "durationMs": 2119
     },
     {
       "name": "dependency vulnerability audit",
       "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm audit --audit-level high --json",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 1352
+      "durationMs": 1260
     },
     {
       "name": "workflow syntax validation",
       "command": "docker run --rm -v C:\\Users\\omurk\\Downloads\\OrvyndWEB:/repo -w /repo rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 -color",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 635
+      "durationMs": 573
     },
     {
       "name": "plan and documentation regression",
       "command": "pwsh -NoProfile -File scripts/validate-plan-baseline.ps1 -JsonPath C:\\Users\\omurk\\Downloads\\OrvyndWEB\\docs\\phase-evidence\\phase-03\\plan-baseline-validation.json",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 2280
+      "durationMs": 2289
     }
   ],
   "ciConfiguration": {
@@ -113,7 +113,7 @@
   },
   "secretScan": {
     "status": "PASS",
-    "filesScanned": 136,
+    "filesScanned": 140,
     "skipped": [],
     "findings": []
   },
@@ -151,7 +151,7 @@
   },
   "planBaseline": {
     "Status": "PASS",
-    "TimestampUtc": "2026-12-04T21:49:53Z",
+    "TimestampUtc": "2026-12-04T22:13:22Z",
     "Workspace": "C:\\Users\\omurk\\Downloads\\OrvyndWEB",
     "PlanFiles": 11,
     "PlanHashMismatches": "none",
@@ -257,17 +257,100 @@
     {
       "path": "pnpm-lock.yaml",
       "exists": true
+    },
+    {
+      "path": "docs/phase-evidence/phase-03/remote-pr-negative.json",
+      "exists": true
+    },
+    {
+      "path": "docs/phase-evidence/phase-03/remote-main-acceptance.json",
+      "exists": true
+    },
+    {
+      "path": "docs/phase-evidence/phase-03/branch-protection.json",
+      "exists": true
+    },
+    {
+      "path": "docs/phase-evidence/phase-03/repository-settings.json",
+      "exists": true
     }
   ],
   "remoteVerification": {
-    "status": "PENDING_MANUAL_GITHUB",
-    "reason": "No GitHub remote or authenticated GitHub CLI is available in the local environment.",
-    "requiredAfterSetup": [
-      "Run CI on a pull request with deliberate lint, type and test failures.",
-      "Confirm all three failures block merge through required status checks.",
-      "Confirm the quality job restores the exact lockfile-keyed pnpm cache and installs offline.",
-      "Apply .github/branch-protection.json and verify administrator bypass is disabled."
-    ]
+    "status": "PASS",
+    "repository": "orvynd/orvynd-platform",
+    "forwardFixPullRequest": {
+      "baseRefOid": "5693829639b359ff3001996d98fb6dbe10b8c47c",
+      "headRefOid": "9ba240e76c4e3459081268d34a852434e52e71e6",
+      "mergeCommit": {
+        "oid": "5029d6f96d6528a10fe301c3b6e8cb0855bb62ca"
+      },
+      "mergedAt": "2026-12-04T21:59:59Z",
+      "number": 3,
+      "state": "MERGED",
+      "title": "fix(ci): make foundation smoke cross-platform",
+      "url": "https://github.com/orvynd/orvynd-platform/pull/3"
+    },
+    "branchProtection": {
+      "status": "PASS",
+      "requiredChecks": [
+        "Lockfile and pnpm store",
+        "Quality gates",
+        "Dependency review",
+        "CodeQL SAST"
+      ],
+      "upToDateRequired": true,
+      "enforceAdmins": true,
+      "forcePushesAllowed": false,
+      "deletionsAllowed": false
+    },
+    "negativePullRequests": {
+      "status": "PASS",
+      "cases": [
+        {
+          "defect": "lint",
+          "status": "PASS",
+          "mergeStateStatus": "BLOCKED",
+          "expectedFailedStep": "Lint",
+          "exactCacheHit": true,
+          "offlineCacheInstall": "success",
+          "runUrl": "https://github.com/orvynd/orvynd-platform/actions/runs/47434356553"
+        },
+        {
+          "defect": "type",
+          "status": "PASS",
+          "mergeStateStatus": "BLOCKED",
+          "expectedFailedStep": "Typecheck",
+          "exactCacheHit": true,
+          "offlineCacheInstall": "success",
+          "runUrl": "https://github.com/orvynd/orvynd-platform/actions/runs/47434654269"
+        },
+        {
+          "defect": "test",
+          "status": "PASS",
+          "mergeStateStatus": "BLOCKED",
+          "expectedFailedStep": "Unit and boundary tests",
+          "exactCacheHit": true,
+          "offlineCacheInstall": "success",
+          "runUrl": "https://github.com/orvynd/orvynd-platform/actions/runs/47434918666"
+        }
+      ]
+    },
+    "mergedMain": {
+      "status": "PASS",
+      "headSha": "5029d6f96d6528a10fe301c3b6e8cb0855bb62ca",
+      "ciRunUrl": "https://github.com/orvynd/orvynd-platform/actions/runs/47433951699",
+      "codeqlRunUrl": "https://github.com/orvynd/orvynd-platform/actions/runs/47433951742",
+      "exactCacheHit": true,
+      "offlineCacheInstall": "success",
+      "runtimeSmoke": "success"
+    },
+    "nativeSecurity": {
+      "status": "PASS",
+      "secretScanning": "enabled",
+      "pushProtection": "enabled",
+      "dependabotSecurityUpdates": "enabled"
+    },
+    "failures": []
   },
   "failures": []
 }

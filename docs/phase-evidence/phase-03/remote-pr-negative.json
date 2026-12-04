@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "timestampUtc": "2026-12-04T22:07:50Z",
+  "repository": "orvynd/orvynd-platform",
+  "baseBranch": "main",
+  "cases": [
+    {
+      "defect": "lint",
+      "branch": "ci-negative-lint-20261205010217",
+      "pullRequestState": "OPEN",
+      "mergeStateStatus": "BLOCKED",
+      "qualityConclusion": "failure",
+      "expectedFailedStep": "Lint",
+      "exactCacheHit": true,
+      "offlineCacheInstall": "success",
+      "runUrl": "https://github.com/orvynd/orvynd-platform/actions/runs/47434356553",
+      "status": "PASS"
+    },
+    {
+      "defect": "type",
+      "branch": "ci-negative-type-20261205010217",
+      "pullRequestState": "OPEN",
+      "mergeStateStatus": "BLOCKED",
+      "qualityConclusion": "failure",
+      "expectedFailedStep": "Typecheck",
+      "exactCacheHit": true,
+      "offlineCacheInstall": "success",
+      "runUrl": "https://github.com/orvynd/orvynd-platform/actions/runs/47434654269",
+      "status": "PASS"
+    },
+    {
+      "defect": "test",
+      "branch": "ci-negative-test-20261205010217",
+      "pullRequestState": "OPEN",
+      "mergeStateStatus": "BLOCKED",
+      "qualityConclusion": "failure",
+      "expectedFailedStep": "Unit and boundary tests",
+      "exactCacheHit": true,
+      "offlineCacheInstall": "success",
+      "runUrl": "https://github.com/orvynd/orvynd-platform/actions/runs/47434918666",
+      "status": "PASS"
+    }
+  ],
+  "failures": []
+}
