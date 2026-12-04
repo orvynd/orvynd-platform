@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "timestampUtc": "2026-12-04T23:08:07.743Z",
+  "timestampUtc": "2026-12-04T23:11:18.617Z",
   "scope": "Faz 05 Tailscale, non-root SSH, baseline host firewall and reboot acceptance",
   "productionImpact": "controlled Tailscale/SSH/UFW hardening; old workload preserved",
   "steps": [
@@ -9,63 +9,63 @@
       "command": "cmd.exe /d /s /c pnpm --silent check:boundaries",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 1579
+      "durationMs": 1767
     },
     {
       "name": "security architecture and host-hardening tests",
       "command": "cmd.exe /d /s /c pnpm --silent test:security",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 722
+      "durationMs": 780
     },
     {
       "name": "CI configuration and security regression",
       "command": "cmd.exe /d /s /c pnpm --silent test:ci",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 5813
+      "durationMs": 6282
     },
     {
       "name": "format check",
       "command": "cmd.exe /d /s /c pnpm --silent format:check",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 1559
+      "durationMs": 1573
     },
     {
       "name": "lint",
       "command": "cmd.exe /d /s /c pnpm --silent lint",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 7956
+      "durationMs": 7798
     },
     {
       "name": "typecheck",
       "command": "cmd.exe /d /s /c pnpm --silent typecheck",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 698
+      "durationMs": 743
     },
     {
       "name": "all unit and boundary tests",
       "command": "cmd.exe /d /s /c pnpm --silent test",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 8057
+      "durationMs": 8066
     },
     {
       "name": "production build",
       "command": "cmd.exe /d /s /c pnpm --silent build",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 761
+      "durationMs": 717
     },
     {
       "name": "plan and documentation regression",
-      "command": "pwsh -NoProfile -File scripts/validate-plan-baseline.ps1 -JsonPath C:\\Users\\omurk\\Downloads\\OrvyndWEB\\docs\\phase-evidence\\phase-05\\plan-baseline-validation.json",
+      "command": "pwsh -NoProfile -File scripts/validate-plan-baseline.ps1 -JsonPath docs/phase-evidence/phase-05/plan-baseline-validation.json",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 2449
+      "durationMs": 2410
     }
   ],
   "security": {
@@ -87,7 +87,7 @@
   },
   "planBaseline": {
     "Status": "PASS",
-    "TimestampUtc": "2026-12-04T23:08:07Z",
+    "TimestampUtc": "2026-12-04T23:11:18Z",
     "Workspace": "C:\\Users\\omurk\\Downloads\\OrvyndWEB",
     "PlanFiles": 11,
     "PlanHashMismatches": "none",
