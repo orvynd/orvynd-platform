@@ -2,30 +2,30 @@
   "web": {
     "status": 200,
     "url": "http://127.0.0.1:43120/",
-    "pid": 21460
+    "pid": 36424
   },
   "admin": {
     "status": 200,
     "url": "http://127.0.0.1:43121/",
     "robots": "noindex,nofollow",
-    "pid": 35348
+    "pid": 36632
   },
   "publicApi": {
     "status": 404,
     "expectedRoute": "unimplemented smoke route",
-    "log": "\u001b[32m[Nest] 26076  - \u001b[39m05.12.2026 00:49:05 \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[NestFactory] \u001b[39m\u001b[32mStarting Nest application...\u001b[39m\n\u001b[32m[Nest] 26076  - \u001b[39m05.12.2026 00:49:05 \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[InstanceLoader] \u001b[39m\u001b[32mPublicAppModule dependencies initialized\u001b[39m\u001b[38;5;3m +8ms\u001b[39m\n\u001b[32m[Nest] 26076  - \u001b[39m05.12.2026 00:49:05 \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[NestApplication] \u001b[39m\u001b[32mNest application successfully started\u001b[39m\u001b[38;5;3m +12ms\u001b[39m\n\u001b[32m[Nest] 26076  - \u001b[39m05.12.2026 00:49:05 \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[Bootstrap] \u001b[39m\u001b[32mPublic API listening on http://127.0.0.1:43122/api/v1\u001b[39m",
-    "pid": 26076
+    "log": "\u001b[32m[Nest] 35676  - \u001b[39m05.12.2026 01:12:35 \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[NestFactory] \u001b[39m\u001b[32mStarting Nest application...\u001b[39m\n\u001b[32m[Nest] 35676  - \u001b[39m05.12.2026 01:12:35 \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[InstanceLoader] \u001b[39m\u001b[32mPublicAppModule dependencies initialized\u001b[39m\u001b[38;5;3m +8ms\u001b[39m\n\u001b[32m[Nest] 35676  - \u001b[39m05.12.2026 01:12:35 \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[NestApplication] \u001b[39m\u001b[32mNest application successfully started\u001b[39m\u001b[38;5;3m +12ms\u001b[39m\n\u001b[32m[Nest] 35676  - \u001b[39m05.12.2026 01:12:35 \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[Bootstrap] \u001b[39m\u001b[32mPublic API listening on http://127.0.0.1:43122/api/v1\u001b[39m",
+    "pid": 35676
   },
   "adminApi": {
     "status": 404,
     "expectedRoute": "unimplemented smoke route",
-    "log": "\u001b[32m[Nest] 31304  - \u001b[39m05.12.2026 00:49:05 \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[NestFactory] \u001b[39m\u001b[32mStarting Nest application...\u001b[39m\n\u001b[32m[Nest] 31304  - \u001b[39m05.12.2026 00:49:05 \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[InstanceLoader] \u001b[39m\u001b[32mAdminAppModule dependencies initialized\u001b[39m\u001b[38;5;3m +6ms\u001b[39m\n\u001b[32m[Nest] 31304  - \u001b[39m05.12.2026 00:49:05 \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[NestApplication] \u001b[39m\u001b[32mNest application successfully started\u001b[39m\u001b[38;5;3m +12ms\u001b[39m\n\u001b[32m[Nest] 31304  - \u001b[39m05.12.2026 00:49:05 \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[Bootstrap] \u001b[39m\u001b[32mAdmin API listening on http://127.0.0.1:43123/api/v1\u001b[39m",
-    "pid": 31304
+    "log": "\u001b[32m[Nest] 35984  - \u001b[39m05.12.2026 01:12:35 \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[NestFactory] \u001b[39m\u001b[32mStarting Nest application...\u001b[39m\n\u001b[32m[Nest] 35984  - \u001b[39m05.12.2026 01:12:35 \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[InstanceLoader] \u001b[39m\u001b[32mAdminAppModule dependencies initialized\u001b[39m\u001b[38;5;3m +8ms\u001b[39m\n\u001b[32m[Nest] 35984  - \u001b[39m05.12.2026 01:12:35 \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[NestApplication] \u001b[39m\u001b[32mNest application successfully started\u001b[39m\u001b[38;5;3m +11ms\u001b[39m\n\u001b[32m[Nest] 35984  - \u001b[39m05.12.2026 01:12:35 \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[Bootstrap] \u001b[39m\u001b[32mAdmin API listening on http://127.0.0.1:43123/api/v1\u001b[39m",
+    "pid": 35984
   },
   "worker": {
     "running": true,
-    "log": "\u001b[32m[Nest] 24228  - \u001b[39m05.12.2026 00:49:04 \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[NestFactory] \u001b[39m\u001b[32mStarting Nest application...\u001b[39m\n\u001b[32m[Nest] 24228  - \u001b[39m05.12.2026 00:49:04 \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[InstanceLoader] \u001b[39m\u001b[32mWorkerModule dependencies initialized\u001b[39m\u001b[38;5;3m +7ms\u001b[39m\n\u001b[32m[Nest] 24228  - \u001b[39m05.12.2026 00:49:04 \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[Bootstrap] \u001b[39m\u001b[32mWorker runtime ready; no public HTTP listener is configured.\u001b[39m",
-    "pid": 24228
+    "log": "\u001b[32m[Nest] 28864  - \u001b[39m05.12.2026 01:12:34 \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[NestFactory] \u001b[39m\u001b[32mStarting Nest application...\u001b[39m\n\u001b[32m[Nest] 28864  - \u001b[39m05.12.2026 01:12:34 \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[InstanceLoader] \u001b[39m\u001b[32mWorkerModule dependencies initialized\u001b[39m\u001b[38;5;3m +10ms\u001b[39m\n\u001b[32m[Nest] 28864  - \u001b[39m05.12.2026 01:12:34 \u001b[32m    LOG\u001b[39m \u001b[38;5;3m[Bootstrap] \u001b[39m\u001b[32mWorker runtime ready; no public HTTP listener is configured.\u001b[39m",
+    "pid": 28864
   },
   "status": "PASS",
   "processesStopped": true

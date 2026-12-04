@@ -1,8 +1,9 @@
 # Faz 03 — CI kalite kapıları
 
-**Durum:** Yerel implementation ve testler **PASS**. GitHub üzerinde gerçek PR merge-block provası ve branch protection uygulaması owner GitHub yetkilendirmesi bekliyor.  
+**Durum:** **PASS** — yerel kalite kapıları, GitHub PR/branch-protection negatif provası ve merged `main` CI/CodeQL doğrulaması tamamlandı.  
 **Kapsam:** GitHub Actions kalite kapıları, lockfile/pnpm store cache doğrulaması, secret/dependency/SAST taramaları, negatif kalite testleri ve branch protection contract'ı  
-**Doğrulanan implementation baseline:** `8c82bba`<br>
+**Doğrulanan implementation baseline:** `5029d6f`<br>
+**Repository:** public [`orvynd/orvynd-platform`](https://github.com/orvynd/orvynd-platform), varsayılan dal `main`<br>
 **Production etkisi:** Yok. VDS, Keenetic, DNS, Docker production workload'u ve production secret'larına dokunulmadı.
 
 ## Kabul kriterleri
@@ -15,9 +16,10 @@
 | Bozuk test PR'ı bloklar | Gerçek Vitest komutu geçici failing test ile non-zero döndü | PASS (komut) |
 | Lockfile drift'i bloklar | Manifest değiştirilmiş geçici workspace `ERR_PNPM_OUTDATED_LOCKFILE` ile reddedildi | PASS |
 | pnpm cache doğrulaması | Boş store'a kurulum → bütün `node_modules` silme → yalnız store/lockfile ile offline kurulum | PASS |
-| GitHub'da required-check/merge block | Gerçek PR ve branch protection gerekiyor | **Manuel owner adımı** |
+| GitHub'da required-check/merge block | Gerçek lint/type/test PR'larının üçü de `Quality gates` failure ve `mergeStateStatus=BLOCKED` üretti | PASS |
+| Ubuntu runtime smoke | İlk CI'daki Windows-only TCP/process API'leri cross-platform .NET API'leriyle değiştirildi; PR ve `main` üzerinde geçti | PASS |
 
-Yani kalite komutlarının hataları gerçekten yakaladığı yerel olarak kanıtlandı; GitHub'ın bu check'leri zorunlu kılması owner repository/auth kurulumundan sonra ayrıca provayla doğrulanacak.
+Kalite komutlarının hataları gerçekten yakaladığı hem yerel hem GitHub Actions üzerinde kanıtlandı; branch protection bu check'leri zorunlu kıldığı için bozuk PR'lar merge edilemedi.
 
 ## CI akışı
 
@@ -95,6 +97,34 @@ Hiçbir job/step `continue-on-error` kullanmaz; bütün job'larda `timeout-minut
 
 Bu, cache'in `node_modules` kopyasına değil, lockfile'daki bütün paketleri içeren pnpm store'a dayandığını doğrular.
 
+## GitHub remote acceptance
+
+### Forward-fix ve merged `main`
+
+İlk Ubuntu CI run'ı [`47433054834`](https://github.com/orvynd/orvynd-platform/actions/runs/47433054834), cache/offline/format/lint/typecheck/test/build kapılarını geçti; yalnız runtime smoke Windows-only `Get-NetTCPConnection` nedeniyle başarısız oldu. [PR #3](https://github.com/orvynd/orvynd-platform/pull/3), smoke kontrolünü .NET `IPGlobalProperties`, koşullu Windows process ayarı ve platformdan bağımsız path kullanımına taşıdı.
+
+- PR CI: [`47433473568`](https://github.com/orvynd/orvynd-platform/actions/runs/47433473568) — `Lockfile and pnpm store`, `Quality gates`, `Dependency review` PASS; exact cache hit, offline install ve Ubuntu `Runtime smoke` PASS.
+- PR CodeQL: [`47433473616`](https://github.com/orvynd/orvynd-platform/actions/runs/47433473616) — `CodeQL SAST` PASS.
+- Squash merge: `5029d6f96d6528a10fe301c3b6e8cb0855bb62ca`.
+- Merged `main` CI: [`47433951699`](https://github.com/orvynd/orvynd-platform/actions/runs/47433951699) — quality/runtime/cache kapıları PASS. Yalnız PR'da çalışan `Dependency review` push event'inde beklendiği gibi atlandı.
+- Merged `main` CodeQL: [`47433951742`](https://github.com/orvynd/orvynd-platform/actions/runs/47433951742) — PASS.
+
+Ayrıntılı machine-readable kayıt: [remote-main-acceptance.json](./remote-main-acceptance.json).
+
+### Gerçek bozuk PR provası
+
+[prove-github-ci-gates.ps1](../../../scripts/prove-github-ci-gates.ps1) üç disposable branch/PR oluşturdu. Her birinde `Quality gates` beklenen step'te fail oldu, exact lockfile cache hit gözlendi, offline install geçti ve branch protection sonucu `mergeStateStatus=BLOCKED` oldu.
+
+| PR | Kasıtlı hata | Başarısız step | Merge durumu | CI run |
+|---|---|---|---|---|
+| [#4](https://github.com/orvynd/orvynd-platform/pull/4) | Lint | `Lint` | `BLOCKED` | [`47434356553`](https://github.com/orvynd/orvynd-platform/actions/runs/47434356553) |
+| [#5](https://github.com/orvynd/orvynd-platform/pull/5) | Type | `Typecheck` | `BLOCKED` | [`47434654269`](https://github.com/orvynd/orvynd-platform/actions/runs/47434654269) |
+| [#6](https://github.com/orvynd/orvynd-platform/pull/6) | Test | `Unit and boundary tests` | `BLOCKED` | [`47434918666`](https://github.com/orvynd/orvynd-platform/actions/runs/47434918666) |
+
+Üç PR da merge edilmeden kapatıldı ve disposable branch'leri silindi. Kanıt: [remote-pr-negative.json](./remote-pr-negative.json).
+
+Dependency review ilk PR'da repository Dependency Graph kapalı olduğu için `403 Forbidden` verdi. `vulnerability-alerts` API'si ile Dependency Graph etkinleştirildikten sonra compare API `200 OK` döndü ve aynı required check PASS oldu. Ayrıca public repository için GitHub secret scanning, push protection ve Dependabot security update ayarları etkinleştirildi: [repository-settings.json](./repository-settings.json).
+
 ## Workflow ve doküman doğrulaması
 
 - `actionlint` (digest pinli container): **PASS**, çıktı yok.
@@ -120,6 +150,10 @@ Bu, cache'in `node_modules` kopyasına değil, lockfile'daki bütün paketleri i
 | Actionlint | PASS |
 | Cache round-trip | PASS |
 | Lockfile değişmezliği | PASS |
+| GitHub forward-fix PR CI/CodeQL | PASS |
+| Merged `main` CI/CodeQL + Ubuntu runtime smoke | PASS |
+| Gerçek bozuk lint/type/test PR merge-block provası | PASS — 3/3 `BLOCKED` |
+| Branch protection API doğrulaması | PASS — admin bypass kapalı |
 
 Toplam CI negatif/config/secret testleri: **15**. Ayrıntılı sonuç: [phase-03-validation.json](./phase-03-validation.json). Artifact SHA-256 kayıtları: [phase-03-artifacts-sha256.txt](./phase-03-artifacts-sha256.txt); manifest kendisi hariç tracked dosyaların Git blob SHA-256 değerlerini taşır.
 
@@ -131,7 +165,7 @@ node .\scripts\validate-phase-03.mjs --clean-install
 
 ## Branch protection
 
-Hazır contract: [.github/branch-protection.json](../../../.github/branch-protection.json).
+Contract: [.github/branch-protection.json](../../../.github/branch-protection.json). [apply-branch-protection.ps1](../../../scripts/apply-branch-protection.ps1) ile `orvynd/orvynd-platform` üzerinde `main` dalına uygulandı ve GitHub API cevabıyla doğrulandı: [branch-protection.json](./branch-protection.json).
 
 Zorunlu check'ler:
 
@@ -140,9 +174,7 @@ Zorunlu check'ler:
 - `Dependency review`
 - `CodeQL SAST`
 
-Ayrıca strict/up-to-date branch, admin bypass kapalı, force-push ve branch deletion kapalı, conversation resolution ve linear history açık.
-
-Uygulama script'i: [apply-branch-protection.ps1](../../../scripts/apply-branch-protection.ps1). Owner runbook'u: [github-ci-setup.md](../../runbooks/github-ci-setup.md).
+Aktif korumalar: strict/up-to-date branch, admin bypass kapalı, force-push ve branch deletion kapalı, conversation resolution ve linear history açık. Owner runbook'u: [github-ci-setup.md](../../runbooks/github-ci-setup.md).
 
 ## Güvenlik notları
 
@@ -152,16 +184,17 @@ Uygulama script'i: [apply-branch-protection.ps1](../../../scripts/apply-branch-p
 - CodeQL workflow'u PR/main/weekly çalışır. Repository private seçilirse code scanning lisans gereksinimi owner tarafından kontrol edilmelidir.
 - Dependency review yalnız PR'da çalışır ve high+ severity'de bloklar.
 
-## Kalan manuel adım
+## Yeniden doğrulama
 
-Bu ortamda GitHub remote ve authenticated `gh` yok. Owner şunları bir kez yapmalı:
+GitHub remote acceptance'ı tekrarlamak için authenticated `gh` ile:
 
-1. GitHub'da repository oluşturup `main` dalını push etmek.
-2. `gh auth login` ile CLI'ı yetkilendirmek.
-3. `scripts/apply-branch-protection.ps1 -Repository <owner>/<repo>` çalıştırmak.
-4. `scripts/prove-github-ci-gates.ps1 -Repository <owner>/<repo>` ile üç disposable PR'ın da merge'ünün engellendiğini ve exact cache hit/offline install davranışını otomatik doğrulamak.
+```powershell
+.\scripts\apply-branch-protection.ps1 -Repository orvynd/orvynd-platform
+.\scripts\prove-github-ci-gates.ps1 -Repository orvynd/orvynd-platform
+node .\scripts\validate-phase-03.mjs --clean-install
+```
 
-Token/parola asistana veya sohbete verilmez. Ayrıntılar: [github-ci-setup.md](../../runbooks/github-ci-setup.md).
+İlk iki komut owner GitHub yetkisi gerektirir; token/parola sohbete verilmez. Son komut local kalite kapılarıyla birlikte commitlenmiş remote acceptance kanıtlarını da doğrular. Ayrıntılar: [github-ci-setup.md](../../runbooks/github-ci-setup.md).
 
 ## Rollback / forward-fix
 

@@ -1,0 +1,130 @@
+{
+  "status": "PASS",
+  "timestampUtc": "2026-12-04T22:08:36Z",
+  "repository": "orvynd/orvynd-platform",
+  "forwardFixPullRequest": {
+    "baseRefOid": "5693829639b359ff3001996d98fb6dbe10b8c47c",
+    "headRefOid": "9ba240e76c4e3459081268d34a852434e52e71e6",
+    "mergeCommit": {
+      "oid": "5029d6f96d6528a10fe301c3b6e8cb0855bb62ca"
+    },
+    "mergedAt": "2026-12-04T21:59:59Z",
+    "number": 3,
+    "state": "MERGED",
+    "title": "fix(ci): make foundation smoke cross-platform",
+    "url": "https://github.com/orvynd/orvynd-platform/pull/3"
+  },
+  "pullRequestChecks": {
+    "ci": {
+      "conclusion": "success",
+      "databaseId": 47433473568,
+      "event": "pull_request",
+      "headSha": "9ba240e76c4e3459081268d34a852434e52e71e6",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "Dependency review",
+          "steps": []
+        },
+        {
+          "conclusion": "success",
+          "name": "Lockfile and pnpm store",
+          "steps": []
+        },
+        {
+          "conclusion": "success",
+          "name": "Quality gates",
+          "steps": [
+            {
+              "conclusion": "skipped",
+              "name": "Require an exact lockfile cache hit"
+            },
+            {
+              "conclusion": "success",
+              "name": "Install offline from the verified cache"
+            },
+            {
+              "conclusion": "success",
+              "name": "Runtime smoke"
+            }
+          ]
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/orvynd/orvynd-platform/actions/runs/47433473568",
+      "workflowName": "CI"
+    },
+    "codeql": {
+      "conclusion": "success",
+      "databaseId": 47433473616,
+      "event": "pull_request",
+      "headSha": "9ba240e76c4e3459081268d34a852434e52e71e6",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "CodeQL SAST"
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/orvynd/orvynd-platform/actions/runs/47433473616",
+      "workflowName": "CodeQL"
+    }
+  },
+  "mergedMain": {
+    "headSha": "5029d6f96d6528a10fe301c3b6e8cb0855bb62ca",
+    "ci": {
+      "conclusion": "success",
+      "databaseId": 47433951699,
+      "event": "push",
+      "headSha": "5029d6f96d6528a10fe301c3b6e8cb0855bb62ca",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "Lockfile and pnpm store",
+          "steps": []
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Dependency review",
+          "steps": []
+        },
+        {
+          "conclusion": "success",
+          "name": "Quality gates",
+          "steps": [
+            {
+              "conclusion": "skipped",
+              "name": "Require an exact lockfile cache hit"
+            },
+            {
+              "conclusion": "success",
+              "name": "Install offline from the verified cache"
+            },
+            {
+              "conclusion": "success",
+              "name": "Runtime smoke"
+            }
+          ]
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/orvynd/orvynd-platform/actions/runs/47433951699",
+      "workflowName": "CI"
+    },
+    "codeql": {
+      "conclusion": "success",
+      "databaseId": 47433951742,
+      "event": "push",
+      "headSha": "5029d6f96d6528a10fe301c3b6e8cb0855bb62ca",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "CodeQL SAST"
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/orvynd/orvynd-platform/actions/runs/47433951742",
+      "workflowName": "CodeQL"
+    }
+  }
+}
