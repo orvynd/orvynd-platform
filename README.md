@@ -2,8 +2,8 @@
 
 Orvynd.com; Minecraft plugin/mod projeleri, sürümleri, dokümantasyonu, changelog'u ve indirme kaynakları için geliştirilecek platformdur.
 
-**Implementation durumu:** Faz 04 **PASS**; threat model, güvenlik ADR'leri, 11 güven sınırı ve attack-security negatif testleri tamamlandı  
-**Production etkisi:** Faz 00–04 boyunca production VDS, DNS, firewall, container, volume veya secret değişikliği yapılmadı.
+**Implementation durumu:** Faz 05 **PASS**; Tailscale tagged server, non-root SSH/sudo, baseline host firewall ve reboot doğrulaması tamamlandı  
+**Production etkisi:** Faz 00–04 yalnız tasarım/CI; Faz 05'te kontrollü Tailscale/SSH/UFW hardening yapıldı, eski workload korundu ve DNS/uygulama secret'ı eklenmedi.
 
 ## Kaynak dokümanlar
 
@@ -53,4 +53,6 @@ GitHub CI kurulumu ve negatif prova yordamı: [GitHub CI kurulum runbook'u](./do
 - [Faz 02 — Monorepo ve package boundaries](./docs/phase-evidence/phase-02/phase-02.md): PASS
 - [Faz 03 — CI kalite kapıları](./docs/phase-evidence/phase-03/phase-03.md): PASS — GitHub negatif PR/branch-protection ve merged `main` CI/CodeQL kanıtları dahil
 - [Faz 04 — Threat model ve güvenlik ADR'leri](./docs/phase-evidence/phase-04/phase-04.md): PASS — 11 güven sınırı, 15 tehdit, 6 ADR ve 20 negatif test
+- [Faz 05 — Tailscale ve baseline SSH/host firewall](./docs/phase-evidence/phase-05/phase-05.md): PASS — root/password SSH kapalı, Tailscale-only SSH, provider console ve reboot provası
+- [Faz 05 hardening runbook'u](./docs/runbooks/phase05-host-hardening.md): uygulanmış SSH/firewall cutover ve recovery adımları
 - [Eski workload decommission runbook'u](./docs/runbooks/old-workload-decommission.md): planlandı, Faz 07'ye kadar çalıştırılmaz

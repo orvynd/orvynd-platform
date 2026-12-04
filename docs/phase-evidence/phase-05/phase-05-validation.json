@@ -1,0 +1,151 @@
+{
+  "status": "PASS",
+  "timestampUtc": "2026-12-04T23:03:31.808Z",
+  "scope": "Faz 05 Tailscale, non-root SSH, baseline host firewall and reboot acceptance",
+  "productionImpact": "controlled Tailscale/SSH/UFW hardening; old workload preserved",
+  "steps": [
+    {
+      "name": "workspace boundaries",
+      "command": "cmd.exe /d /s /c pnpm --silent check:boundaries",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 1724
+    },
+    {
+      "name": "security architecture and host-hardening tests",
+      "command": "cmd.exe /d /s /c pnpm --silent test:security",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 770
+    },
+    {
+      "name": "CI configuration and security regression",
+      "command": "cmd.exe /d /s /c pnpm --silent test:ci",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 6337
+    },
+    {
+      "name": "format check",
+      "command": "cmd.exe /d /s /c pnpm --silent format:check",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 1625
+    },
+    {
+      "name": "lint",
+      "command": "cmd.exe /d /s /c pnpm --silent lint",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 7903
+    },
+    {
+      "name": "typecheck",
+      "command": "cmd.exe /d /s /c pnpm --silent typecheck",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 706
+    },
+    {
+      "name": "all unit and boundary tests",
+      "command": "cmd.exe /d /s /c pnpm --silent test",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 7796
+    },
+    {
+      "name": "production build",
+      "command": "cmd.exe /d /s /c pnpm --silent build",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 684
+    },
+    {
+      "name": "plan and documentation regression",
+      "command": "pwsh -NoProfile -File scripts/validate-plan-baseline.ps1 -JsonPath C:\\Users\\omurk\\Downloads\\OrvyndWEB\\docs\\phase-evidence\\phase-05\\plan-baseline-validation.json",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 2410
+    }
+  ],
+  "security": {
+    "status": "PASS",
+    "counts": {
+      "adrs": 6,
+      "trustBoundaries": 11,
+      "threats": 15,
+      "risks": 10,
+      "strideCategories": 6
+    },
+    "checks": 160,
+    "violations": []
+  },
+  "secretScan": {
+    "status": "PASS",
+    "filesScanned": 163,
+    "findings": []
+  },
+  "planBaseline": {
+    "Status": "PASS",
+    "TimestampUtc": "2026-12-04T23:03:31Z",
+    "Workspace": "C:\\Users\\omurk\\Downloads\\OrvyndWEB",
+    "PlanFiles": 11,
+    "PlanHashMismatches": "none",
+    "ReviewHashMismatches": "none",
+    "OriginalReviewMismatches": "none",
+    "MarkdownFilesChecked": 32,
+    "BrokenInternalLinks": "none",
+    "OddCodeFences": "none",
+    "PhaseRows": 79,
+    "MissingPhases": "none",
+    "DuplicatePhases": "none",
+    "PhaseClasses": "Launch=62, Optional=15, Stage 2=2",
+    "MissingReviewDispositions": "none",
+    "HighConfidenceSecretPatterns": "none",
+    "Failures": "none"
+  },
+  "remoteAcceptance": {
+    "status": "PASS",
+    "tailscale": "Running",
+    "tags": [
+      "tag:orvynd-vds"
+    ],
+    "runSsh": false,
+    "publicSsh": "BLOCKED",
+    "firewall": "active",
+    "providerConsole": "PASS",
+    "reboot": true,
+    "oldWorkloadContainers": 5
+  },
+  "artifactChecks": [
+    {
+      "path": ".prettierignore",
+      "exists": true
+    },
+    {
+      "path": "infra/scripts/phase05-hardening.sh",
+      "exists": true
+    },
+    {
+      "path": "infra/scripts/vds-phase05-preflight.sh",
+      "exists": true
+    },
+    {
+      "path": "scripts/tests/phase05-hardening.test.mjs",
+      "exists": true
+    },
+    {
+      "path": "docs/runbooks/phase05-host-hardening.md",
+      "exists": true
+    },
+    {
+      "path": "docs/phase-evidence/phase-05/phase-05.md",
+      "exists": true
+    },
+    {
+      "path": "docs/phase-evidence/phase-05/remote-acceptance.json",
+      "exists": true
+    }
+  ],
+  "failures": []
+}
