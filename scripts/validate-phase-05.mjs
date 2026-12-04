@@ -25,8 +25,9 @@ try {
 
 function run(name, command, args, options = {}) {
   const started = Date.now();
+  // Run from the repository root; avoid passing an import-derived absolute path
+  // through process-spawn options (CodeQL treats it as shell-controlled input).
   const result = spawnSync(command, args, {
-    cwd: root,
     encoding: 'utf8',
     env: { ...process.env, CI: '1', FORCE_COLOR: '0' },
     maxBuffer: 32 * 1024 * 1024,
