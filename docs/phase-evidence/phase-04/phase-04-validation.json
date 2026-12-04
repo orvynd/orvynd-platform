@@ -1,71 +1,71 @@
 {
   "status": "PASS",
-  "timestampUtc": "2026-12-04T22:19:25.564Z",
+  "timestampUtc": "2026-12-04T22:23:31.631Z",
   "scope": "Faz 04 threat model, security ADRs and architecture regression checks",
   "productionImpact": "none",
   "steps": [
     {
       "name": "workspace boundaries",
-      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent check:boundaries",
+      "command": "cmd.exe /d /s /c pnpm --silent check:boundaries",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 1645
+      "durationMs": 824
     },
     {
       "name": "security architecture and negative tests",
-      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent test:security",
+      "command": "cmd.exe /d /s /c pnpm --silent test:security",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 749
+      "durationMs": 761
     },
     {
       "name": "CI configuration and security regression",
-      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent test:ci",
+      "command": "cmd.exe /d /s /c pnpm --silent test:ci",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 6039
+      "durationMs": 6276
     },
     {
       "name": "format check",
-      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent format:check",
+      "command": "cmd.exe /d /s /c pnpm --silent format:check",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 1462
+      "durationMs": 1461
     },
     {
       "name": "lint",
-      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent lint",
+      "command": "cmd.exe /d /s /c pnpm --silent lint",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 7531
+      "durationMs": 7479
     },
     {
       "name": "typecheck",
-      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent typecheck",
+      "command": "cmd.exe /d /s /c pnpm --silent typecheck",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 671
+      "durationMs": 706
     },
     {
       "name": "all unit and boundary tests",
-      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent test",
+      "command": "cmd.exe /d /s /c pnpm --silent test",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 7568
+      "durationMs": 7917
     },
     {
       "name": "production build",
-      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent build",
+      "command": "cmd.exe /d /s /c pnpm --silent build",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 680
+      "durationMs": 717
     },
     {
       "name": "plan and documentation regression",
       "command": "pwsh -NoProfile -File scripts/validate-plan-baseline.ps1 -JsonPath C:\\Users\\omurk\\Downloads\\OrvyndWEB\\docs\\phase-evidence\\phase-04\\plan-baseline-validation.json",
       "status": "PASS",
       "exitCode": 0,
-      "durationMs": 2324
+      "durationMs": 2395
     }
   ],
   "security": {
@@ -87,7 +87,7 @@
   },
   "planBaseline": {
     "Status": "PASS",
-    "TimestampUtc": "2026-12-04T22:19:25Z",
+    "TimestampUtc": "2026-12-04T22:23:31Z",
     "Workspace": "C:\\Users\\omurk\\Downloads\\OrvyndWEB",
     "PlanFiles": 11,
     "PlanHashMismatches": "none",

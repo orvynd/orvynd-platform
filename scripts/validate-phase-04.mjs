@@ -47,12 +47,8 @@ function run(name, command, args, options = {}) {
 }
 
 function runPnpm(name, args) {
-  const pnpmScript = process.env.npm_execpath;
-  if (pnpmScript && /pnpm/i.test(pnpmScript)) {
-    return run(name, process.execPath, [pnpmScript, ...args]);
-  }
   if (windows) {
-    return run(name, process.env.ComSpec ?? 'cmd.exe', ['/d', '/s', '/c', 'pnpm', ...args]);
+    return run(name, 'cmd.exe', ['/d', '/s', '/c', 'pnpm', ...args]);
   }
   return run(name, 'pnpm', args);
 }
