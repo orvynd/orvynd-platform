@@ -2,6 +2,7 @@
 
 **Durum:** Yerel implementation ve testler **PASS**. GitHub üzerinde gerçek PR merge-block provası ve branch protection uygulaması owner GitHub yetkilendirmesi bekliyor.  
 **Kapsam:** GitHub Actions kalite kapıları, lockfile/pnpm store cache doğrulaması, secret/dependency/SAST taramaları, negatif kalite testleri ve branch protection contract'ı  
+**Yerel baseline commit:** `353eb39`  
 **Production etkisi:** Yok. VDS, Keenetic, DNS, Docker production workload'u ve production secret'larına dokunulmadı.
 
 ## Kabul kriterleri
@@ -20,7 +21,7 @@ Yani kalite komutlarının hataları gerçekten yakaladığı yerel olarak kanı
 
 ## CI akışı
 
-### 1. `CI / Lockfile and pnpm store`
+### 1. `Lockfile and pnpm store`
 
 - `actions/checkout`, `pnpm/action-setup` ve `actions/setup-node` full commit SHA ile pinlendi.
 - Runner `ubuntu-24.04`, Node `.nvmrc` (`24.18.0`), pnpm `11.15.0`.
@@ -32,7 +33,7 @@ Yani kalite komutlarının hataları gerçekten yakaladığı yerel olarak kanı
   3. `pnpm install --offline --frozen-lockfile`
 - İlk çalıştırmada store soğuk olabilir; bu iş cache'i doldurur. Sonraki işlerde exact cache hit aranır.
 
-### 2. `CI / Quality gates`
+### 2. `Quality gates`
 
 `dependencies` işine bağımlıdır:
 
@@ -111,7 +112,7 @@ Bu, cache'in `node_modules` kopyasına değil, lockfile'daki bütün paketleri i
 | `pnpm lint` | PASS |
 | `pnpm typecheck` | PASS |
 | `pnpm test` | PASS |
-| `pnpm test:ci` | PASS — 14 test |
+| `pnpm test:ci` | PASS — 15 test |
 | `pnpm build` | PASS |
 | Runtime smoke + cleanup | PASS |
 | `pnpm audit --audit-level high` | PASS — 0 zafiyet |
@@ -119,7 +120,7 @@ Bu, cache'in `node_modules` kopyasına değil, lockfile'daki bütün paketleri i
 | Cache round-trip | PASS |
 | Lockfile değişmezliği | PASS |
 
-Toplam CI negatif/config/secret testleri: **14**. Ayrıntılı sonuç: [phase-03-validation.json](./phase-03-validation.json).
+Toplam CI negatif/config/secret testleri: **15**. Ayrıntılı sonuç: [phase-03-validation.json](./phase-03-validation.json).
 
 Tam doğrulama:
 
@@ -133,10 +134,10 @@ Hazır contract: [.github/branch-protection.json](../../../.github/branch-protec
 
 Zorunlu check'ler:
 
-- `CI / Lockfile and pnpm store`
-- `CI / Quality gates`
-- `CI / Dependency review`
-- `CodeQL / CodeQL SAST`
+- `Lockfile and pnpm store`
+- `Quality gates`
+- `Dependency review`
+- `CodeQL SAST`
 
 Ayrıca strict/up-to-date branch, admin bypass kapalı, force-push ve branch deletion kapalı, conversation resolution ve linear history açık.
 

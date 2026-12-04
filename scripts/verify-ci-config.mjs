@@ -6,12 +6,7 @@ import { parse as parseYaml } from 'yaml';
 
 const defaultRoot = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const fullCommit = /^[0-9a-f]{40}$/;
-const expectedChecks = [
-  'CI / Lockfile and pnpm store',
-  'CI / Quality gates',
-  'CI / Dependency review',
-  'CodeQL / CodeQL SAST',
-];
+const expectedChecks = ['Lockfile and pnpm store', 'Quality gates', 'Dependency review', 'CodeQL SAST'];
 const requiredQualityCommands = [
   'pnpm check:boundaries',
   'pnpm test:ci',
@@ -121,6 +116,18 @@ export function verifyCiConfiguration({ ci, codeql, dependabot, branchProtection
   const dependencies = ciJobs.dependencies;
   const quality = ciJobs.quality;
   check(dependencies && quality, 'missing-ci-jobs');
+  const expectedJobNames = {
+    dependencies: 'Lockfile and pnpm store',
+    quality: 'Quality gates',
+    'dependency-review': 'Dependency review',
+  };
+  for (const [jobId, expectedName] of Object.entries(expectedJobNames)) {
+    check(ciJobs[jobId]?.name === expectedName, 'job-status-check-name-drift', {
+      job: jobId,
+      expected: expectedName,
+      actual: ciJobs[jobId]?.name,
+    });
+  }
   check(
     ci?.permissions?.contents === 'read' && Object.keys(ci.permissions).length === 1,
     'ci-permissions-not-read-only',
@@ -190,6 +197,7 @@ export function verifyCiConfiguration({ ci, codeql, dependabot, branchProtection
 
   const codeqlJobs = codeql?.jobs ?? {};
   const analyze = codeqlJobs.analyze;
+  check(analyze?.name === 'CodeQL SAST', 'codeql-status-check-name-drift', { actual: analyze?.name });
   check(
     codeql?.permissions?.contents === 'read' && Object.keys(codeql.permissions).length === 1,
     'codeql-permissions-invalid',

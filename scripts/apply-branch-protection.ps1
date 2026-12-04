@@ -22,10 +22,10 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 $expectedChecks = @(
-    'CI / Lockfile and pnpm store',
-    'CI / Quality gates',
-    'CI / Dependency review',
-    'CodeQL / CodeQL SAST'
+    'Lockfile and pnpm store',
+    'Quality gates',
+    'Dependency review',
+    'CodeQL SAST'
 )
 
 Get-Content -LiteralPath $configPath -Raw | gh api --method PUT "repos/$Repository/branches/$Branch/protection" --input -

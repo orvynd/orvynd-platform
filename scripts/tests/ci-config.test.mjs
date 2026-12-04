@@ -107,3 +107,16 @@ test('admin bypass and mutable CodeQL references are rejected', () => {
     true,
   );
 });
+
+test('branch protection cannot drift from the actual job check names', () => {
+  const input = clone(validInputs);
+  input.ci.jobs.quality.name = 'CI / Quality gates';
+  const result = verifyCiConfiguration(input);
+  assert.equal(result.status, 'FAIL');
+  assert.equal(
+    result.violations.some(
+      (violation) => violation.code === 'job-status-check-name-drift' && violation.job === 'quality',
+    ),
+    true,
+  );
+});

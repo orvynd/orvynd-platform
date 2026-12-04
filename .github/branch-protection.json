@@ -1,7 +1,7 @@
 {
   "required_status_checks": {
     "strict": true,
-    "contexts": ["CI / Lockfile and pnpm store", "CI / Quality gates", "CI / Dependency review", "CodeQL / CodeQL SAST"]
+    "contexts": ["Lockfile and pnpm store", "Quality gates", "Dependency review", "CodeQL SAST"]
   },
   "enforce_admins": true,
   "required_pull_request_reviews": {
