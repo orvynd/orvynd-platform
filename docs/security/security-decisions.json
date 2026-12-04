@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "status": "reviewed",
+  "reviewDate": "2026-12-04",
+  "requiredDecisionAreas": [
+    "runtime-isolation",
+    "private-admin-tls",
+    "safe-runtime-content",
+    "ephemeral-staging",
+    "secret-lifecycle",
+    "incident-response"
+  ],
+  "adrs": [
+    {
+      "id": "ADR-002",
+      "area": "runtime-isolation",
+      "path": "docs/security/adr/ADR-002-runtime-isolation.md"
+    },
+    {
+      "id": "ADR-004",
+      "area": "private-admin-tls",
+      "path": "docs/security/adr/ADR-004-private-admin-tls.md"
+    },
+    {
+      "id": "ADR-009",
+      "area": "safe-runtime-content",
+      "path": "docs/security/adr/ADR-009-safe-runtime-content.md"
+    },
+    {
+      "id": "ADR-013",
+      "area": "ephemeral-staging",
+      "path": "docs/security/adr/ADR-013-ephemeral-test-environments.md"
+    },
+    {
+      "id": "ADR-015",
+      "area": "secret-lifecycle",
+      "path": "docs/security/adr/ADR-015-secret-lifecycle.md"
+    },
+    {
+      "id": "ADR-016",
+      "area": "incident-response",
+      "path": "docs/security/adr/ADR-016-incident-response.md"
+    }
+  ],
+  "runtime": {
+    "public": {
+      "name": "api-public",
+      "adminModules": false,
+      "adminNetwork": false,
+      "secrets": ["github-webhook-hmac"]
+    },
+    "admin": {
+      "name": "api-admin",
+      "publicListener": false,
+      "publicCaddyNetwork": false,
+      "secrets": ["admin-session", "mfa-master-key"],
+      "publicWebhookSecret": false,
+      "githubAppPrivateKey": false
+    },
+    "worker": {
+      "publicHttp": false,
+      "secrets": ["github-app-private-key", "mail-provider-key"],
+      "jobPayloadSchemaValidation": true,
+      "jobPayloadAllowlist": true
+    },
+    "database": {
+      "roles": ["migration", "api_public", "api_admin", "worker", "backup"],
+      "auditRuntimeUpdate": false,
+      "auditRuntimeDelete": false
+    }
+  },
+  "network": {
+    "adminUrl": "https://admin.orvynd.com",
+    "webauthnRpId": "admin.orvynd.com",
+    "dnsChallenge": "dns-01",
+    "tailscaleSsh": false,
+    "publicEmergencyAdminHttp": false,
+    "publicBinding": {
+      "ipv4": "<public-ipv4>",
+      "ipv6": "<public-ipv6>",
+      "wildcard": false
+    },
+    "adminBinding": {
+      "address": "<tailscale-ip>",
+      "port": 443,
+      "wildcard": false,
+      "missingAddressFallback": "none"
+    },
+    "simultaneousCaddyBootTest": true,
+    "cloudflareTokenGate": [
+      "phase-05-baseline-hardening",
+      "phase-06-docker-private-bind",
+      "phase-06-old-workload-isolation"
+    ]
+  },
+  "content": {
+    "runtimeMdx": false,
+    "rawHtml": false,
+    "allowlistedDirectives": true,
+    "sanitizer": "strict",
+    "executableCodeBlocks": false
+  },
+  "environments": {
+    "persistentProductionStaging": false,
+    "productionSecretsInTest": false,
+    "productionDataInTest": false,
+    "destructiveTestsInProduction": false,
+    "testEnvironments": ["local", "ephemeral-ci"]
+  },
+  "secrets": {
+    "repositorySecrets": false,
+    "vdsGithubWriteCredential": false,
+    "offlineOwnerDecryption": true,
+    "outOfBandOwnerUpload": true,
+    "heartbeatFreshness": "creation_time + 26h",
+    "backupHeartbeatEscrowCredentialsSeparated": true,
+    "cloudflareDnsTokenScope": "zone:dns:edit"
+  },
+  "incident": {
+    "publicHttpFallback": false,
+    "emergencyCli": {
+      "localOnly": true,
+      "audit": true,
+      "offlineJournal": true,
+      "commands": ["release yank", "module maintenance", "session revoke", "source disable"]
+    },
+    "criticalFindingLaunchAccepted": false,
+    "artifactDigestChange": "disable-yank-review",
+    "locatorOnlySameDigest": "disable-owner-recovery-rebind"
+  },
+  "threats": [
+    {
+      "id": "THR-01",
+      "title": "Origin/header spoofing",
+      "stride": ["S", "T"],
+      "controls": ["Cloudflare-only origin", "Caddy normalizes forwarding headers", "Nest trusts only Caddy"],
+      "verification": ["phase-06"]
+    },
+    {
+      "id": "THR-02",
+      "title": "Public admin/direct-origin exposure",
+      "stride": ["I", "E"],
+      "controls": ["Tailscale-only explicit bind", "No public admin route", "No wildcard fallback"],
+      "verification": ["phase-06", "phase-13"]
+    },
+    {
+      "id": "THR-03",
+      "title": "Public runtime lateral movement",
+      "stride": ["I", "E"],
+      "controls": ["Separate entrypoint/container/env/network", "Per-runtime DB roles", "Worker payload allowlist"],
+      "verification": ["phase-09", "phase-10"]
+    },
+    {
+      "id": "THR-04",
+      "title": "TLS/WebAuthn misbinding",
+      "stride": ["S", "T"],
+      "controls": ["Private DNS-01", "Fixed RP ID/origin", "Tailscale-ready boot dependency"],
+      "verification": ["phase-06"]
+    },
+    {
+      "id": "THR-05",
+      "title": "Runtime content XSS or code execution",
+      "stride": ["T", "E"],
+      "controls": ["No runtime MDX", "Strict sanitization", "Allowlist directives", "Inert code blocks"],
+      "verification": ["phase-39", "phase-62"]
+    },
+    {
+      "id": "THR-06",
+      "title": "Secret or CI/CD supply-chain exfiltration",
+      "stride": ["I", "E"],
+      "controls": ["Secret scan", "SHA-pinned actions", "Least privilege tokens", "Runtime secret separation"],
+      "verification": ["phase-03", "phase-09", "phase-57"]
+    },
+    {
+      "id": "THR-07",
+      "title": "SSRF through provider/redirect fetch",
+      "stride": ["I", "E"],
+      "controls": ["Provider allowlist", "Redirect-hop/IP validation", "Egress limits"],
+      "verification": ["phase-34", "phase-51", "phase-72"]
+    },
+    {
+      "id": "THR-08",
+      "title": "Webhook forgery or replay",
+      "stride": ["S", "T", "R"],
+      "controls": ["Raw-body HMAC", "Delivery dedupe", "Provider-state reconciliation"],
+      "verification": ["phase-49", "phase-50"]
+    },
+    {
+      "id": "THR-09",
+      "title": "Artifact substitution or recovery abuse",
+      "stride": ["T", "R"],
+      "controls": ["Immutable identity", "Quarantine validation", "Exact-digest rebind", "Yank on digest change"],
+      "verification": ["phase-51", "phase-54"]
+    },
+    {
+      "id": "THR-10",
+      "title": "Malicious media/archive upload",
+      "stride": ["T", "D", "E"],
+      "controls": ["Magic/structure validation", "Sharp re-encode", "Archive limits", "No execute"],
+      "verification": ["phase-27", "phase-51"]
+    },
+    {
+      "id": "THR-11",
+      "title": "Backup/heartbeat replay or stale freshness",
+      "stride": ["T", "R", "D"],
+      "controls": ["Run/manifest binding", "Creation-time deadline", "Separate credentials", "Restore verification"],
+      "verification": ["phase-24", "phase-61"]
+    },
+    {
+      "id": "THR-12",
+      "title": "Admin session or privilege abuse",
+      "stride": ["S", "R", "E"],
+      "controls": ["Mandatory MFA", "Object-level RBAC", "Re-authentication", "Append-only audit"],
+      "verification": ["phase-17", "phase-18", "phase-19"]
+    },
+    {
+      "id": "THR-13",
+      "title": "Module/cache private-data leakage",
+      "stride": ["I"],
+      "controls": [
+        "Module-state consumers",
+        "Locale/publish filters",
+        "Private cache separation",
+        "No-store downloads"
+      ],
+      "verification": ["phase-20", "phase-37", "phase-42"]
+    },
+    {
+      "id": "THR-14",
+      "title": "Incident response or emergency-control failure",
+      "stride": ["R", "D"],
+      "controls": ["Local audited emergency CLI", "Offline journal", "Severity-driven runbooks", "External dead-man"],
+      "verification": ["phase-04", "phase-22", "phase-61"]
+    },
+    {
+      "id": "THR-15",
+      "title": "Test/staging contaminates production",
+      "stride": ["I", "D"],
+      "controls": ["Ephemeral environments", "No production secrets/data", "Production-safe smoke only"],
+      "verification": ["phase-04", "phase-57"]
+    }
+  ],
+  "trustBoundaries": [
+    {
+      "id": "TB-01",
+      "name": "Internet to Cloudflare/caddy-public",
+      "threats": ["THR-01", "THR-02", "THR-13", "THR-14"]
+    },
+    {
+      "id": "TB-02",
+      "name": "Cloudflare/Caddy to public web/api-public",
+      "threats": ["THR-01", "THR-03", "THR-05", "THR-13"]
+    },
+    {
+      "id": "TB-03",
+      "name": "api-public to PostgreSQL public role/Redis limited keys",
+      "threats": ["THR-03", "THR-13"]
+    },
+    {
+      "id": "TB-04",
+      "name": "api-public to worker job queue",
+      "threats": ["THR-03", "THR-06", "THR-07", "THR-08"]
+    },
+    {
+      "id": "TB-05",
+      "name": "Worker to external providers",
+      "threats": ["THR-06", "THR-07", "THR-08", "THR-09"]
+    },
+    {
+      "id": "TB-06",
+      "name": "GitHub webhook to api-public signature boundary",
+      "threats": ["THR-08"]
+    },
+    {
+      "id": "TB-07",
+      "name": "Tailscale to caddy-admin/admin/api-admin/SSH",
+      "threats": ["THR-02", "THR-04", "THR-12", "THR-14"]
+    },
+    {
+      "id": "TB-08",
+      "name": "api-admin to privileged DB/job operations",
+      "threats": ["THR-03", "THR-12", "THR-14"]
+    },
+    {
+      "id": "TB-09",
+      "name": "Worker to quarantine/media/public cache",
+      "threats": ["THR-09", "THR-10", "THR-13"]
+    },
+    {
+      "id": "TB-10",
+      "name": "Modem to VDS read-only backup/escrow export and restricted heartbeat/escrow-ack",
+      "threats": ["THR-11", "THR-14"]
+    },
+    {
+      "id": "TB-11",
+      "name": "CI/CD to registry and deployment",
+      "threats": ["THR-06", "THR-15"]
+    }
+  ],
+  "risks": [
+    {
+      "id": "RISK-01",
+      "title": "Public RCE leads to private admin compromise",
+      "inherent": { "likelihood": 4, "impact": 5 },
+      "residual": { "likelihood": 1, "impact": 5 },
+      "status": "controlled",
+      "controls": ["ADR-002", "ADR-015"]
+    },
+    {
+      "id": "RISK-02",
+      "title": "Private admin becomes publicly reachable",
+      "inherent": { "likelihood": 4, "impact": 5 },
+      "residual": { "likelihood": 1, "impact": 5 },
+      "status": "controlled",
+      "controls": ["ADR-004", "ADR-016"]
+    },
+    {
+      "id": "RISK-03",
+      "title": "Untrusted content executes script/server expression",
+      "inherent": { "likelihood": 4, "impact": 4 },
+      "residual": { "likelihood": 1, "impact": 4 },
+      "status": "controlled",
+      "controls": ["ADR-009"]
+    },
+    {
+      "id": "RISK-04",
+      "title": "GitHub direct upstream changes bytes between reconciliations",
+      "inherent": { "likelihood": 3, "impact": 5 },
+      "residual": { "likelihood": 1, "impact": 5 },
+      "status": "accepted-detection-window",
+      "controls": ["ADR-015", "ADR-016"]
+    },
+    {
+      "id": "RISK-05",
+      "title": "Secret or recovery credential exfiltration",
+      "inherent": { "likelihood": 4, "impact": 5 },
+      "residual": { "likelihood": 1, "impact": 5 },
+      "status": "controlled",
+      "controls": ["ADR-002", "ADR-015"]
+    },
+    {
+      "id": "RISK-06",
+      "title": "Tailscale outage removes normal admin path",
+      "inherent": { "likelihood": 3, "impact": 4 },
+      "residual": { "likelihood": 2, "impact": 4 },
+      "status": "controlled",
+      "controls": ["ADR-004", "ADR-016"]
+    },
+    {
+      "id": "RISK-07",
+      "title": "Single VDS/power/network loss",
+      "inherent": { "likelihood": 3, "impact": 5 },
+      "residual": { "likelihood": 1, "impact": 5 },
+      "status": "controlled",
+      "controls": ["ADR-013", "ADR-016"]
+    },
+    {
+      "id": "RISK-08",
+      "title": "Malicious release/media payload reaches users",
+      "inherent": { "likelihood": 4, "impact": 5 },
+      "residual": { "likelihood": 1, "impact": 5 },
+      "status": "controlled",
+      "controls": ["ADR-009", "ADR-015", "ADR-016"]
+    },
+    {
+      "id": "RISK-09",
+      "title": "Compromised CI action/dependency reaches deployment",
+      "inherent": { "likelihood": 3, "impact": 5 },
+      "residual": { "likelihood": 1, "impact": 5 },
+      "status": "controlled",
+      "controls": ["ADR-013", "ADR-015"]
+    },
+    {
+      "id": "RISK-10",
+      "title": "Telemetry/logs leak personal or secret data",
+      "inherent": { "likelihood": 3, "impact": 4 },
+      "residual": { "likelihood": 1, "impact": 4 },
+      "status": "controlled",
+      "controls": ["ADR-015", "ADR-016"]
+    }
+  ]
+}

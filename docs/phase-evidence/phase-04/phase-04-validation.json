@@ -1,0 +1,154 @@
+{
+  "status": "PASS",
+  "timestampUtc": "2026-12-04T22:19:25.564Z",
+  "scope": "Faz 04 threat model, security ADRs and architecture regression checks",
+  "productionImpact": "none",
+  "steps": [
+    {
+      "name": "workspace boundaries",
+      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent check:boundaries",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 1645
+    },
+    {
+      "name": "security architecture and negative tests",
+      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent test:security",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 749
+    },
+    {
+      "name": "CI configuration and security regression",
+      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent test:ci",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 6039
+    },
+    {
+      "name": "format check",
+      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent format:check",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 1462
+    },
+    {
+      "name": "lint",
+      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent lint",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 7531
+    },
+    {
+      "name": "typecheck",
+      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent typecheck",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 671
+    },
+    {
+      "name": "all unit and boundary tests",
+      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent test",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 7568
+    },
+    {
+      "name": "production build",
+      "command": "C:\\WINDOWS\\system32\\cmd.exe /d /s /c pnpm --silent build",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 680
+    },
+    {
+      "name": "plan and documentation regression",
+      "command": "pwsh -NoProfile -File scripts/validate-plan-baseline.ps1 -JsonPath C:\\Users\\omurk\\Downloads\\OrvyndWEB\\docs\\phase-evidence\\phase-04\\plan-baseline-validation.json",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 2324
+    }
+  ],
+  "security": {
+    "status": "PASS",
+    "counts": {
+      "adrs": 6,
+      "trustBoundaries": 11,
+      "threats": 15,
+      "risks": 10,
+      "strideCategories": 6
+    },
+    "checks": 160,
+    "violations": []
+  },
+  "secretScan": {
+    "status": "PASS",
+    "filesScanned": 155,
+    "findings": []
+  },
+  "planBaseline": {
+    "Status": "PASS",
+    "TimestampUtc": "2026-12-04T22:19:25Z",
+    "Workspace": "C:\\Users\\omurk\\Downloads\\OrvyndWEB",
+    "PlanFiles": 11,
+    "PlanHashMismatches": "none",
+    "ReviewHashMismatches": "none",
+    "OriginalReviewMismatches": "none",
+    "MarkdownFilesChecked": 30,
+    "BrokenInternalLinks": "none",
+    "OddCodeFences": "none",
+    "PhaseRows": 79,
+    "MissingPhases": "none",
+    "DuplicatePhases": "none",
+    "PhaseClasses": "Launch=62, Optional=15, Stage 2=2",
+    "MissingReviewDispositions": "none",
+    "HighConfidenceSecretPatterns": "none",
+    "Failures": "none"
+  },
+  "artifactChecks": [
+    {
+      "path": "docs/security/threat-model.md",
+      "exists": true
+    },
+    {
+      "path": "docs/security/security-decisions.json",
+      "exists": true
+    },
+    {
+      "path": "docs/security/adr/README.md",
+      "exists": true
+    },
+    {
+      "path": "docs/security/adr/ADR-002-runtime-isolation.md",
+      "exists": true
+    },
+    {
+      "path": "docs/security/adr/ADR-004-private-admin-tls.md",
+      "exists": true
+    },
+    {
+      "path": "docs/security/adr/ADR-009-safe-runtime-content.md",
+      "exists": true
+    },
+    {
+      "path": "docs/security/adr/ADR-013-ephemeral-test-environments.md",
+      "exists": true
+    },
+    {
+      "path": "docs/security/adr/ADR-015-secret-lifecycle.md",
+      "exists": true
+    },
+    {
+      "path": "docs/security/adr/ADR-016-incident-response.md",
+      "exists": true
+    },
+    {
+      "path": "scripts/verify-security-architecture.mjs",
+      "exists": true
+    },
+    {
+      "path": "scripts/tests/security-architecture.test.mjs",
+      "exists": true
+    }
+  ],
+  "failures": []
+}

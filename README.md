@@ -2,14 +2,15 @@
 
 Orvynd.com; Minecraft plugin/mod projeleri, sürümleri, dokümantasyonu, changelog'u ve indirme kaynakları için geliştirilecek platformdur.
 
-**Implementation durumu:** Faz 03 **PASS**; yerel kalite kapıları, GitHub PR merge-block provası, branch protection ve merged `main` CI/CodeQL doğrulaması tamamlandı  
-**Production etkisi:** Faz 00–03 boyunca production VDS, DNS, firewall, container, volume veya secret değişikliği yapılmadı.
+**Implementation durumu:** Faz 04 **PASS**; threat model, güvenlik ADR'leri, 11 güven sınırı ve attack-security negatif testleri tamamlandı  
+**Production etkisi:** Faz 00–04 boyunca production VDS, DNS, firewall, container, volume veya secret değişikliği yapılmadı.
 
 ## Kaynak dokümanlar
 
 - [Ana plan ve ürün kararları](./docs/plan/README.md)
 - [Faz yol haritası](./docs/plan/08-roadmap.md)
 - [Test ve güvenlik stratejisi](./docs/plan/07-test-strategy.md)
+- [Threat model ve güvenlik ADR'leri](./docs/security/threat-model.md)
 - [Review karar kaydı](./docs/plan/10-review-decisions.md)
 - [Review kaynakları](./docs/reviews/README.md)
 - [Faz kanıt kayıtları](./docs/phase-evidence/)
@@ -51,4 +52,5 @@ GitHub CI kurulumu ve negatif prova yordamı: [GitHub CI kurulum runbook'u](./do
 - [Faz 01 — VDS/eski workload envanteri ve decommission planı](./docs/phase-evidence/phase-01/phase-01.md): PASS
 - [Faz 02 — Monorepo ve package boundaries](./docs/phase-evidence/phase-02/phase-02.md): PASS
 - [Faz 03 — CI kalite kapıları](./docs/phase-evidence/phase-03/phase-03.md): PASS — GitHub negatif PR/branch-protection ve merged `main` CI/CodeQL kanıtları dahil
+- [Faz 04 — Threat model ve güvenlik ADR'leri](./docs/phase-evidence/phase-04/phase-04.md): PASS — 11 güven sınırı, 15 tehdit, 6 ADR ve 20 negatif test
 - [Eski workload decommission runbook'u](./docs/runbooks/old-workload-decommission.md): planlandı, Faz 07'ye kadar çalıştırılmaz
