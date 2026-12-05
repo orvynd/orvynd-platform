@@ -1,0 +1,14 @@
+[Unit]
+Description=Orvynd pre-Docker fail-closed forwarded-ingress firewall
+Wants=network-online.target
+After=network-online.target ufw.service
+Before=docker.service docker.socket
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/orvynd-infra/scripts/orvynd-docker-firewall.sh pre-docker
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

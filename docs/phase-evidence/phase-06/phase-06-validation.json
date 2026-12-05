@@ -1,0 +1,173 @@
+{
+  "status": "PASS",
+  "timestampUtc": "2026-12-05T00:08:23.483Z",
+  "scope": "Faz 06 Docker/private-bind/firewall/private-DNS/admin-TLS acceptance",
+  "productionImpact": "controlled network and private admin ingress hardening; old workload preserved",
+  "steps": [
+    {
+      "name": "workspace boundaries",
+      "command": "cmd.exe /d /s /c pnpm --silent check:boundaries",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 862
+    },
+    {
+      "name": "security architecture and host-hardening tests",
+      "command": "cmd.exe /d /s /c pnpm --silent test:security",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 1071
+    },
+    {
+      "name": "CI configuration and security regression",
+      "command": "cmd.exe /d /s /c pnpm --silent test:ci",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 6078
+    },
+    {
+      "name": "format check",
+      "command": "cmd.exe /d /s /c pnpm --silent format:check",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 1552
+    },
+    {
+      "name": "lint",
+      "command": "cmd.exe /d /s /c pnpm --silent lint",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 7248
+    },
+    {
+      "name": "typecheck",
+      "command": "cmd.exe /d /s /c pnpm --silent typecheck",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 678
+    },
+    {
+      "name": "all unit and boundary tests",
+      "command": "cmd.exe /d /s /c pnpm --silent test",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 7263
+    },
+    {
+      "name": "production build",
+      "command": "cmd.exe /d /s /c pnpm --silent build",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 641
+    },
+    {
+      "name": "plan and documentation regression",
+      "command": "pwsh -NoProfile -File scripts/validate-plan-baseline.ps1 -JsonPath docs/phase-evidence/phase-06/plan-baseline-validation.json",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationMs": 2279
+    }
+  ],
+  "security": {
+    "status": "PASS",
+    "counts": {
+      "adrs": 6,
+      "trustBoundaries": 11,
+      "threats": 15,
+      "risks": 10,
+      "strideCategories": 6
+    },
+    "checks": 160,
+    "violations": []
+  },
+  "secretScan": {
+    "status": "PASS",
+    "filesScanned": 189,
+    "findings": []
+  },
+  "planBaseline": {
+    "Status": "PASS",
+    "TimestampUtc": "2026-12-05T00:08:23Z",
+    "Workspace": "C:\\Users\\omurk\\Downloads\\OrvyndWEB",
+    "PlanFiles": 11,
+    "PlanHashMismatches": "none",
+    "ReviewHashMismatches": "none",
+    "OriginalReviewMismatches": "none",
+    "MarkdownFilesChecked": 34,
+    "BrokenInternalLinks": "none",
+    "OddCodeFences": "none",
+    "PhaseRows": 79,
+    "MissingPhases": "none",
+    "DuplicatePhases": "none",
+    "PhaseClasses": "Launch=62, Optional=15, Stage 2=2",
+    "MissingReviewDispositions": "none",
+    "HighConfidenceSecretPatterns": "none",
+    "Failures": "none"
+  },
+  "remoteAcceptance": {
+    "status": "PASS",
+    "splitDns": "100.77.39.120",
+    "certificateAuthority": "Let's Encrypt",
+    "subjectAlternativeNames": [
+      "admin.orvynd.com"
+    ],
+    "hostnameVerification": "PASS",
+    "preFirewallStartedBeforeDocker": true,
+    "oldWorkloadContainers": 5
+  },
+  "artifactChecks": [
+    {
+      "path": "infra/scripts/phase06-network.sh",
+      "exists": true
+    },
+    {
+      "path": "infra/scripts/orvynd-docker-firewall.sh",
+      "exists": true
+    },
+    {
+      "path": "infra/scripts/orvynd-private-infra-start.sh",
+      "exists": true
+    },
+    {
+      "path": "infra/caddy-admin/Caddyfile.production",
+      "exists": true
+    },
+    {
+      "path": "infra/caddy-public/Caddyfile.bootstrap",
+      "exists": true
+    },
+    {
+      "path": "infra/private-dns/Corefile",
+      "exists": true
+    },
+    {
+      "path": "infra/systemd/orvynd-docker-firewall-pre.service",
+      "exists": true
+    },
+    {
+      "path": "infra/systemd/docker.service.d/orvynd-pre-firewall.conf",
+      "exists": true
+    },
+    {
+      "path": "scripts/tests/phase06-network.test.mjs",
+      "exists": true
+    },
+    {
+      "path": "docs/runbooks/phase06-docker-private-admin.md",
+      "exists": true
+    },
+    {
+      "path": "docs/phase-evidence/phase-06/bootstrap-acceptance.json",
+      "exists": true
+    },
+    {
+      "path": "docs/phase-evidence/phase-06/remote-acceptance.json",
+      "exists": true
+    },
+    {
+      "path": "docs/phase-evidence/phase-06/phase-06.md",
+      "exists": true
+    }
+  ],
+  "failures": []
+}

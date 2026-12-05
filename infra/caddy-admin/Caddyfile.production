@@ -1,0 +1,27 @@
+{
+	admin off
+	auto_https disable_redirects
+	email {$ORVYND_ACME_EMAIL}
+	acme_ca https://acme-v02.api.letsencrypt.org/directory
+	https_port 8443
+
+	servers {
+		protocols h1 h2
+	}
+}
+
+http://127.0.0.1:9080 {
+	bind 127.0.0.1
+	respond /health "ok\n" 200
+}
+
+https://admin.orvynd.com {
+	bind 172.23.0.10
+
+	tls {
+		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+		resolvers 1.1.1.1 1.0.0.1
+	}
+
+	respond "orvynd-private-admin\n" 200
+}

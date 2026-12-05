@@ -17,3 +17,5 @@ opus.txt
 
 # Shell scripts are validated with bash -n on the target host.
 **/*.sh
+infra/caddy-public/*.caddy
+infra/private-dns/Corefile

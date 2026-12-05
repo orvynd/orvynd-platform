@@ -1,0 +1,19 @@
+{
+  "Status": "PASS",
+  "TimestampUtc": "2026-12-05T00:08:23Z",
+  "Workspace": "C:\\Users\\omurk\\Downloads\\OrvyndWEB",
+  "PlanFiles": 11,
+  "PlanHashMismatches": "none",
+  "ReviewHashMismatches": "none",
+  "OriginalReviewMismatches": "none",
+  "MarkdownFilesChecked": 34,
+  "BrokenInternalLinks": "none",
+  "OddCodeFences": "none",
+  "PhaseRows": 79,
+  "MissingPhases": "none",
+  "DuplicatePhases": "none",
+  "PhaseClasses": "Launch=62, Optional=15, Stage 2=2",
+  "MissingReviewDispositions": "none",
+  "HighConfidenceSecretPatterns": "none",
+  "Failures": "none"
+}

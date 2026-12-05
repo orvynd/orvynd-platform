@@ -1,0 +1,12 @@
+admin.orvynd.com:5353 {
+    bind 172.23.0.20
+
+    hosts {
+        100.77.39.120 admin.orvynd.com
+        fallthrough
+    }
+
+    errors
+    log
+    cache 30
+}

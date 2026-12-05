@@ -1,0 +1,14 @@
+[Unit]
+Description=Orvynd Docker forwarded-ingress firewall
+Requires=docker.service
+After=docker.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/orvynd-infra/scripts/orvynd-docker-firewall.sh
+ExecReload=/opt/orvynd-infra/scripts/orvynd-docker-firewall.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

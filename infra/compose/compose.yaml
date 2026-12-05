@@ -1,0 +1,138 @@
+name: orvynd-infra
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: '10m'
+    max-file: '3'
+
+services:
+  caddy-public:
+    image: orvynd/caddy-cloudflare:2.11.9-cloudflare0.2.4
+    pull_policy: never
+    build:
+      context: ../caddy
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    init: true
+    user: '65532:65532'
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - '31.57.187.104:80:8080/tcp'
+      - '31.57.187.104:443:8443/tcp'
+    volumes:
+      - /etc/orvynd/caddy-public/Caddyfile:/etc/caddy/Caddyfile:ro
+      - /opt/orvynd-infra/caddy-public/cloudflare-trusted-proxies.caddy:/etc/caddy/cloudflare-trusted-proxies.caddy:ro
+      - caddy-public-data:/data
+      - caddy-public-config:/config
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    networks:
+      public-edge:
+        ipv4_address: 172.22.0.10
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:9080/health']
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 5s
+    logging: *default-logging
+    mem_limit: 256m
+    pids_limit: 128
+    stop_grace_period: 10s
+
+  caddy-admin:
+    image: orvynd/caddy-cloudflare:2.11.9-cloudflare0.2.4
+    pull_policy: never
+    restart: unless-stopped
+    init: true
+    user: '65532:65532'
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    env_file:
+      - /etc/orvynd/caddy-admin.env
+    ports:
+      - '100.77.39.120:443:8443/tcp'
+    volumes:
+      - /etc/orvynd/caddy-admin/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-admin-data:/data
+      - caddy-admin-config:/config
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    networks:
+      admin-edge:
+        ipv4_address: 172.23.0.10
+    depends_on:
+      private-dns:
+        condition: service_started
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:9080/health']
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 5s
+    logging: *default-logging
+    mem_limit: 256m
+    pids_limit: 128
+    stop_grace_period: 10s
+
+  private-dns:
+    image: orvynd/coredns:1.12.4-capability-free
+    pull_policy: never
+    build:
+      context: ../coredns
+      dockerfile: Dockerfile
+    command: ['-conf', '/etc/coredns/Corefile']
+    restart: unless-stopped
+    init: true
+    user: '65532:65532'
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - '100.77.39.120:53:5353/udp'
+      - '100.77.39.120:53:5353/tcp'
+    volumes:
+      - /etc/orvynd/private-dns/Corefile:/etc/coredns/Corefile:ro
+    networks:
+      admin-edge:
+        ipv4_address: 172.23.0.20
+    healthcheck:
+      test: ['CMD', '/coredns', '-version']
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 3s
+    logging: *default-logging
+    mem_limit: 64m
+    pids_limit: 64
+    stop_grace_period: 5s
+
+networks:
+  public-edge:
+    driver: bridge
+    enable_ipv6: false
+    ipam:
+      config:
+        - subnet: 172.22.0.0/24
+  admin-edge:
+    driver: bridge
+    enable_ipv6: false
+    ipam:
+      config:
+        - subnet: 172.23.0.0/24
+
+volumes:
+  caddy-public-data:
+  caddy-public-config:
+  caddy-admin-data:
+  caddy-admin-config:
