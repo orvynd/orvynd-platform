@@ -10,6 +10,7 @@ const expectedChecks = ['Lockfile and pnpm store', 'Quality gates', 'Dependency 
 const requiredQualityCommands = [
   'pnpm check:boundaries',
   'pnpm test:ci',
+  'pnpm test:phase08:integration',
   'pnpm check:secrets',
   'pnpm format:check',
   'pnpm lint',

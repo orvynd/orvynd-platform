@@ -1,0 +1,77 @@
+timestamp_utc=2026-12-05T00:41:42Z
+
+## host-resources
+cpu_count=4
+memory_bytes=8326926336
+swap_bytes=3379556352
+               total        used        free      shared  buff/cache   available
+Mem:      8326926336   694804480  7021932544     1548288   864030720  7632121856
+Swap:     3379556352     5505024  3374051328
+Filesystem     Type   1B-blocks        Used       Avail Use% Mounted on
+/dev/sda2      ext4 63289004032 27564978176 32969543680  46% /
+
+## docker-version
+29.10.1
+Docker Compose version v5.8.1
+
+## containers
+orvynd-infra-caddy-admin-1|8908c46891798bc84b6517995ebdb2d1209d3d6af2be946dbdba216c9af3dbe0|orvynd/caddy-cloudflare:2.11.9-cloudflare0.2.4|running|Up 39 minutes (healthy)
+orvynd-infra-caddy-public-1|ee91e071a0500eef8c63def4d60f305195e68d1d9e93968b9373681a1cc80e77|orvynd/caddy-cloudflare:2.11.9-cloudflare0.2.4|running|Up 39 minutes (healthy)
+orvynd-infra-private-dns-1|cfff33e5d48e4fec714ee425cba3b2b63e50334a1c3e1db7cf8be9efe0324308|sha256:81e468bcb2ae43a2c140809b7507d2cab46e54daac58c124c2753b2d34d29a1b|running|Up 39 minutes (healthy)
+
+## networks
+NETWORK ID                                                         NAME                       DRIVER    SCOPE
+858c38716d1d810e6c10be1db2806d2e7605efa071ad4e24fe08662e598c65db   bridge                     bridge    local
+ed59b460725226f320c8520fe53e969116bd1570d1a8d872bcb1459d725b3609   host                       host      local
+18a7f9493dd3258a25ab8fb182cc5b7b5992784a0f217f1c5909be53f827ffdb   none                       null      local
+dbd64ac1c15cdbf06530d041e5c951940b7aacc840d1c69752332a9e62ed302d   orvynd-infra_admin-edge    bridge    local
+2258e7b198339531ebbb202945457b2473d4c35633f572fea88ee48bbd077fd4   orvynd-infra_public-edge   bridge    local
+
+## volumes
+DRIVER    VOLUME NAME
+local     orvynd-infra_caddy-admin-config
+local     orvynd-infra_caddy-admin-data
+local     orvynd-infra_caddy-public-config
+local     orvynd-infra_caddy-public-data
+
+## images
+orvynd/caddy-cloudflare:2.11.9-cloudflare0.2.4|sha256:fafbb22306a19a16e57329d91a089d6d45c8b39cc260c2a36d28be2e17c68208|236MB
+orvynd/coredns:1.12.4-capability-free|sha256:2a2be893983afb96f62b683e05c44f3b93563cfb1d699ead85f875393dbc734b|201MB
+coredns/coredns:<none>|sha256:986f04c2e15e147d00bdd51e8c51bcef3644b13ff806be7d2ff1b261d6dfbae1|104MB
+
+## listening-sockets
+Netid State  Recv-Q Send-Q                          Local Address:Port  Peer Address:PortProcess                                                
+udp   UNCONN 0      0                               100.77.39.120:53         0.0.0.0:*    users:(("docker-proxy",pid=2467,fd=8))                
+udp   UNCONN 0      0                                  127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=748,fd=16))             
+udp   UNCONN 0      0                               127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=748,fd=14))             
+udp   UNCONN 0      0                                     0.0.0.0:41641      0.0.0.0:*    users:(("tailscaled",pid=940,fd=29))                  
+udp   UNCONN 0      0                                     0.0.0.0:41641      0.0.0.0:*    users:(("tailscaled",pid=940,fd=28))                  
+udp   UNCONN 0      0                                     0.0.0.0:41641      0.0.0.0:*    users:(("tailscaled",pid=940,fd=26))                  
+udp   UNCONN 0      0                                     0.0.0.0:41641      0.0.0.0:*    users:(("tailscaled",pid=940,fd=21))                  
+udp   UNCONN 0      0                                        [::]:41641         [::]:*    users:(("tailscaled",pid=940,fd=22))                  
+udp   UNCONN 0      0                                        [::]:41641         [::]:*    users:(("tailscaled",pid=940,fd=23))                  
+udp   UNCONN 0      0                                        [::]:41641         [::]:*    users:(("tailscaled",pid=940,fd=24))                  
+udp   UNCONN 0      0                                        [::]:41641         [::]:*    users:(("tailscaled",pid=940,fd=25))                  
+tcp   LISTEN 0      4096                            31.57.187.104:80         0.0.0.0:*    users:(("docker-proxy",pid=2427,fd=8))                
+tcp   LISTEN 0      4096                                  0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=2980,fd=3),("systemd",pid=1,fd=89))
+tcp   LISTEN 0      4096                            31.57.187.104:443        0.0.0.0:*    users:(("docker-proxy",pid=2433,fd=8))                
+tcp   LISTEN 0      4096                               127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=748,fd=17))             
+tcp   LISTEN 0      4096                 100.77.39.120%tailscale0:36074      0.0.0.0:*    users:(("tailscaled",pid=940,fd=30))                  
+tcp   LISTEN 0      4096                            127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=748,fd=15))             
+tcp   LISTEN 0      4096                            100.77.39.120:443        0.0.0.0:*    users:(("docker-proxy",pid=2558,fd=8))                
+tcp   LISTEN 0      4096                            100.77.39.120:53         0.0.0.0:*    users:(("docker-proxy",pid=2461,fd=8))                
+tcp   LISTEN 0      4096                                     [::]:22            [::]:*    users:(("sshd",pid=2980,fd=4),("systemd",pid=1,fd=90))
+tcp   LISTEN 0      4096   [fd7a:115c:a1e0::604b:2779]%tailscale0:49358         [::]:*    users:(("tailscaled",pid=940,fd=31))                  
+
+## docker-disk-usage
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          3         2         436.7MB   5.904kB (0%)
+Containers      3         3         45.06kB   0B (0%)
+Local Volumes   4         4         17.07kB   0B (0%)
+Build Cache     156       0         19.83GB   19.48GB
+
+## infra-compose-networks
+orvynd-infra_public-edge|2258e7b198339531ebbb202945457b2473d4c35633f572fea88ee48bbd077fd4|internal=false|[{"Gateway":"172.22.0.1","Subnet":"172.22.0.0/24"}]|{"ee91e071a0500eef8c63def4d60f305195e68d1d9e93968b9373681a1cc80e77":{"EndpointID":"17d9346c4def44f0a3e8443515d806c1e0386305114a97be8eae6c53cec60e4f","IPv4Address":"172.22.0.10/24","IPv6Address":"","MacAddress":"e6:66:97:b6:0b:2e","Name":"orvynd-infra-caddy-public-1"}}
+orvynd-infra_admin-edge|dbd64ac1c15cdbf06530d041e5c951940b7aacc840d1c69752332a9e62ed302d|internal=false|[{"Gateway":"172.23.0.1","Subnet":"172.23.0.0/24"}]|{"8908c46891798bc84b6517995ebdb2d1209d3d6af2be946dbdba216c9af3dbe0":{"EndpointID":"f28e0b02d4c74343cc8b9ce5b99c6dad7617303dd702947fb70a3899e061b514","IPv4Address":"172.23.0.10/24","IPv6Address":"","MacAddress":"96:2e:4b:af:59:37","Name":"orvynd-infra-caddy-admin-1"},"cfff33e5d48e4fec714ee425cba3b2b63e50334a1c3e1db7cf8be9efe0324308":{"EndpointID":"c9dc53ca00e8f6554a18753ba1639e85a499117063586c8c21215cacf1f03c24","IPv4Address":"172.23.0.20/24","IPv6Address":"","MacAddress":"ca:3a:a7:f4:10:66","Name":"orvynd-infra-private-dns-1"}}
+
+## baseline-complete
