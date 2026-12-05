@@ -1,0 +1,56 @@
+{
+  "Status": "PASS",
+  "TimestampUtc": "2026-12-05T00:34:00Z",
+  "Phase": "07",
+  "OwnerApproval": {
+    "Decision": "Onaylıyorum, kaldır",
+    "ApprovedAtUtc": "2026-12-05",
+    "DataDecision": "Saklanacak veri yok",
+    "Scope": "5 containers + 1 volume + 4 networks + 5 images",
+    "Excluded": "build cache (~19.83 GB), default Docker networks, infrastructure and all other resources"
+  },
+  "Execution": {
+    "PreVerification": "PASS: exact 5 containers + 1 volume + 4 networks + 5 images",
+    "StartedAfterPreSnapshotUtc": "2026-12-05T00:33:41Z",
+    "PostCheckUtc": "2026-12-05T00:34:00Z",
+    "RemovedContainers": [
+      "orvynd-staging-velocity-1",
+      "orvynd-staging-minestom-1",
+      "orvynd-staging-web-1",
+      "orvynd-staging-backend-1",
+      "orvynd-staging-postgres-1"
+    ],
+    "RemovedVolume": "orvynd-staging_postgres-data",
+    "RemovedNetworks": [
+      "orvynd-staging_backend",
+      "orvynd-staging_data",
+      "orvynd-staging_edge",
+      "orvynd-staging_runtime"
+    ],
+    "RemovedImages": [
+      "sha256:dd364e6fd7d55c5486e8a3564783bdbe37130efc4912625ce6698698effe1d64",
+      "sha256:b7b74cfd611aacbe2146afb0b688b1d59fc947eb73872d99b87321be07ca0d6f",
+      "sha256:c8593c46588efc315b7a449b3bb5a3064d8f8eeed6bd13c9e79001e0dcbf9e2d",
+      "sha256:ec8a7d8c8d3a81c10cee6dbd8dabb7a43426d57c821409ca898442e37a813707",
+      "sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71"
+    ],
+    "PruneUsed": false,
+    "BuildCachePreserved": true
+  },
+  "Tests": [
+    { "Id": "F07-F01", "Status": "PASS", "Evidence": "pre-decommission-inventory.txt and verify output match Faz 01 exact IDs/state" },
+    { "Id": "F07-F02", "Status": "PASS", "Evidence": "owner approval recorded; no unexpected mount/data; volume size 65839104 bytes" },
+    { "Id": "F07-F03", "Status": "PASS", "Evidence": "verify_images and verify_networks found no out-of-scope consumer" },
+    { "Id": "F07-F04", "Status": "PASS", "Evidence": "decommission-execution.txt records every explicit removal" },
+    { "Id": "F07-F05", "Status": "PASS", "Evidence": "post-decommission-check.txt records all target resources absent" },
+    { "Id": "F07-F06", "Status": "PASS", "Evidence": "default bridge/host/none networks and three infra containers healthy" },
+    { "Id": "F07-F07", "Status": "PASS", "Evidence": "verify_target_images_unused ran before image removal" },
+    { "Id": "F07-F08", "Status": "PASS", "Evidence": "127.0.0.1:25577 and 127.0.0.1:3000 closed" },
+    { "Id": "F07-F09", "Status": "PASS", "Evidence": "disk before/after recorded; three infra containers remain healthy; no unexpected container/port/volume" },
+    { "Id": "F07-F10", "Status": "PASS", "Evidence": "SSH/Tailscale access continued; provider console recovery path verified in Faz 05" },
+    { "Id": "F07-F11", "Status": "PASS", "Evidence": "static negative tests and execution log contain no prune/wildcard removal" },
+    { "Id": "F07-F12", "Status": "N/A", "Evidence": "owner decided no data retention; no backup branch required" },
+    { "Id": "F07-F13", "Status": "N/A", "Evidence": "no transitional old-workload monitoring existed in the baseline; none was created" }
+  ],
+  "Failures": []
+}

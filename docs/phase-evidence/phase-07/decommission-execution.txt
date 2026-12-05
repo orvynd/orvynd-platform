@@ -1,0 +1,45 @@
+phase07: verification PASS: exact 5 containers + 1 volume + 4 networks + 5 images
+phase07: owner confirmation and exact scope verified; starting explicit removal
+Flag --time has been deprecated, use --timeout instead
+orvynd-staging-velocity-1
+orvynd-staging-minestom-1
+orvynd-staging-web-1
+orvynd-staging-backend-1
+orvynd-staging-postgres-1
+orvynd-staging-velocity-1
+phase07: removed container orvynd-staging-velocity-1
+orvynd-staging-minestom-1
+phase07: removed container orvynd-staging-minestom-1
+orvynd-staging-web-1
+phase07: removed container orvynd-staging-web-1
+orvynd-staging-backend-1
+phase07: removed container orvynd-staging-backend-1
+orvynd-staging-postgres-1
+phase07: removed container orvynd-staging-postgres-1
+orvynd-staging_postgres-data
+phase07: removed volume orvynd-staging_postgres-data
+orvynd-staging_backend
+phase07: removed network orvynd-staging_backend
+orvynd-staging_data
+phase07: removed network orvynd-staging_data
+orvynd-staging_edge
+phase07: removed network orvynd-staging_edge
+orvynd-staging_runtime
+phase07: removed network orvynd-staging_runtime
+Untagged: orvynd-staging-backend:latest
+Deleted: sha256:dd364e6fd7d55c5486e8a3564783bdbe37130efc4912625ce6698698effe1d64
+phase07: removed image sha256:dd364e6fd7d55c5486e8a3564783bdbe37130efc4912625ce6698698effe1d64
+Untagged: orvynd-staging-minestom:latest
+Deleted: sha256:b7b74cfd611aacbe2146afb0b688b1d59fc947eb73872d99b87321be07ca0d6f
+phase07: removed image sha256:b7b74cfd611aacbe2146afb0b688b1d59fc947eb73872d99b87321be07ca0d6f
+Untagged: orvynd-staging-velocity:latest
+Deleted: sha256:c8593c46588efc315b7a449b3bb5a3064d8f8eeed6bd13c9e79001e0dcbf9e2d
+phase07: removed image sha256:c8593c46588efc315b7a449b3bb5a3064d8f8eeed6bd13c9e79001e0dcbf9e2d
+Untagged: orvynd-staging-web:latest
+Deleted: sha256:ec8a7d8c8d3a81c10cee6dbd8dabb7a43426d57c821409ca898442e37a813707
+phase07: removed image sha256:ec8a7d8c8d3a81c10cee6dbd8dabb7a43426d57c821409ca898442e37a813707
+Untagged: postgres@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
+Deleted: sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
+phase07: removed image sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
+phase07: post-removal verification PASS
+phase07: decommission complete

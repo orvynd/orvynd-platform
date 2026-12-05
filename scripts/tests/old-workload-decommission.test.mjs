@@ -8,8 +8,11 @@ const root = path.resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const read = (relative) => readFile(path.join(root, relative), 'utf8');
 
 const script = await read('infra/scripts/phase07-decommission.sh');
+const postcheckScript = await read('infra/scripts/phase07-postcheck.sh');
 const runbook = await read('docs/runbooks/old-workload-decommission.md');
 const inventory = await read('docs/phase-evidence/phase-07/pre-decommission-inventory.txt');
+const postcheck = await read('docs/phase-evidence/phase-07/post-decommission-check.txt');
+const executionLog = await read('docs/phase-evidence/phase-07/decommission-execution.txt');
 
 const containers = {
   'orvynd-staging-velocity-1': 'fb7c8129c1be5829208406c02a30b60f97c19fbfc1345357fc8551e2e97a402b',
@@ -116,7 +119,7 @@ test('new platform and default Docker resources are never removal targets', () =
 
 test('runbook records owner decision, scope, preconditions and rollback limits', () => {
   assert.match(runbook, /Owner kararı: \*\*“Saklanacak veri yok\.”\*\*/);
-  assert.match(runbook, /henüz çalıştırılmadı/);
+  assert.match(runbook, /Çalıştırıldı \(2026-12-05\) — \*\*PASS\*\*/);
   assert.match(runbook, /docker system prune/);
   assert.match(runbook, /Faz 07 ön koşulları/);
   assert.match(runbook, /Windows path/);
@@ -156,6 +159,54 @@ test('web container image drift is documented and not silently added to scope', 
   assert.ok(!script.includes('e516934e77e415f41f3ddceb5066b16d020709241cf7682ca44f034b9bcdae79'));
 });
 
+test('post-decommission evidence proves exact target absence and infrastructure integrity', () => {
+  assert.match(postcheck, /phase07-postcheck: PASS/);
+  assert.match(postcheck, /old_loopback_listeners=closed/);
+  for (const name of Object.keys(containers)) {
+    assert.ok(postcheck.includes(`container_absent=${name}`), `missing absence proof for ${name}`);
+  }
+  for (const name of Object.keys(networks)) {
+    assert.ok(postcheck.includes(`network_absent=${name}`), `missing absence proof for ${name}`);
+  }
+  for (const id of images) {
+    assert.ok(postcheck.includes(`image_absent=${id}`), `missing absence proof for ${id}`);
+  }
+  assert.ok(postcheck.includes(`volume_absent=${volume}`));
+  for (const name of ['bridge', 'host', 'none']) {
+    assert.ok(postcheck.includes(`default_network_present=${name}`));
+  }
+  for (const name of ['orvynd-infra-caddy-public-1', 'orvynd-infra-caddy-admin-1', 'orvynd-infra-private-dns-1']) {
+    assert.ok(postcheck.includes(`infra=${name}|state=running|health=healthy`));
+  }
+  assert.match(postcheck, /Build Cache\s+156\s+0\s+19\.83GB/);
+});
+
+test('execution log records owner gate, explicit removals and no prune', () => {
+  assert.match(executionLog, /owner confirmation and exact scope verified/);
+  assert.match(executionLog, /post-removal verification PASS/);
+  assert.match(executionLog, /decommission complete/);
+  for (const name of Object.keys(containers)) {
+    assert.ok(executionLog.includes(`removed container ${name}`));
+  }
+  for (const name of Object.keys(networks)) {
+    assert.ok(executionLog.includes(`removed network ${name}`));
+  }
+  for (const id of images) {
+    assert.ok(executionLog.includes(`removed image ${id}`));
+  }
+  assert.ok(executionLog.includes(`removed volume ${volume}`));
+  assert.doesNotMatch(executionLog, /\bprune\b/i);
+  assert.doesNotMatch(executionLog, /\bFAIL\b|error/i);
+});
+
+test('post-check script is read-only', () => {
+  assert.doesNotMatch(
+    postcheckScript,
+    /docker\s+(rm|rmi|stop|kill|volume\s+rm|network\s+rm|image\s+rm|system\s+prune)/,
+  );
+  assert.doesNotMatch(postcheckScript, /\bprune\b/);
+});
+
 test('phase 07 evidence and script contain no high-confidence secret', () => {
   const patterns = [
     /-----BEGIN (RSA |EC |OPENSSH |PGP )?PRIVATE KEY-----/,
@@ -166,8 +217,11 @@ test('phase 07 evidence and script contain no high-confidence secret', () => {
   ];
   for (const [label, text] of [
     ['script', script],
+    ['postcheck script', postcheckScript],
     ['runbook', runbook],
     ['inventory', inventory],
+    ['postcheck', postcheck],
+    ['execution log', executionLog],
   ]) {
     for (const pattern of patterns) {
       assert.doesNotMatch(text, pattern, `${label} contains a high-confidence secret`);

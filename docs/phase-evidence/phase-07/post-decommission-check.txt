@@ -1,0 +1,71 @@
+timestamp_utc=2026-12-05T00:34:00Z
+
+## remaining-containers
+orvynd-infra-caddy-admin-1|8908c46891798bc84b6517995ebdb2d1209d3d6af2be946dbdba216c9af3dbe0|orvynd/caddy-cloudflare:2.11.9-cloudflare0.2.4|running|Up 31 minutes (healthy)
+orvynd-infra-caddy-public-1|ee91e071a0500eef8c63def4d60f305195e68d1d9e93968b9373681a1cc80e77|orvynd/caddy-cloudflare:2.11.9-cloudflare0.2.4|running|Up 31 minutes (healthy)
+orvynd-infra-private-dns-1|cfff33e5d48e4fec714ee425cba3b2b63e50334a1c3e1db7cf8be9efe0324308|sha256:81e468bcb2ae43a2c140809b7507d2cab46e54daac58c124c2753b2d34d29a1b|running|Up 31 minutes (healthy)
+
+## target-absence
+container_absent=orvynd-staging-velocity-1
+container_absent=orvynd-staging-minestom-1
+container_absent=orvynd-staging-web-1
+container_absent=orvynd-staging-backend-1
+container_absent=orvynd-staging-postgres-1
+volume_absent=orvynd-staging_postgres-data
+network_absent=orvynd-staging_backend
+network_absent=orvynd-staging_data
+network_absent=orvynd-staging_edge
+network_absent=orvynd-staging_runtime
+image_absent=sha256:dd364e6fd7d55c5486e8a3564783bdbe37130efc4912625ce6698698effe1d64
+image_absent=sha256:b7b74cfd611aacbe2146afb0b688b1d59fc947eb73872d99b87321be07ca0d6f
+image_absent=sha256:c8593c46588efc315b7a449b3bb5a3064d8f8eeed6bd13c9e79001e0dcbf9e2d
+image_absent=sha256:ec8a7d8c8d3a81c10cee6dbd8dabb7a43426d57c821409ca898442e37a813707
+image_absent=sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
+
+## default-and-infrastructure-integrity
+default_network_present=bridge
+default_network_present=host
+default_network_present=none
+infra=orvynd-infra-caddy-public-1|state=running|health=healthy
+infra=orvynd-infra-caddy-admin-1|state=running|health=healthy
+infra=orvynd-infra-private-dns-1|state=running|health=healthy
+
+## old-listener-absence
+old_loopback_listeners=closed
+
+## listening-sockets
+Netid State  Recv-Q Send-Q                          Local Address:Port  Peer Address:PortProcess                                                
+udp   UNCONN 0      0                               100.77.39.120:53         0.0.0.0:*    users:(("docker-proxy",pid=2467,fd=8))                
+udp   UNCONN 0      0                                  127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=748,fd=16))             
+udp   UNCONN 0      0                               127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=748,fd=14))             
+udp   UNCONN 0      0                                     0.0.0.0:41641      0.0.0.0:*    users:(("tailscaled",pid=940,fd=29))                  
+udp   UNCONN 0      0                                     0.0.0.0:41641      0.0.0.0:*    users:(("tailscaled",pid=940,fd=28))                  
+udp   UNCONN 0      0                                     0.0.0.0:41641      0.0.0.0:*    users:(("tailscaled",pid=940,fd=26))                  
+udp   UNCONN 0      0                                     0.0.0.0:41641      0.0.0.0:*    users:(("tailscaled",pid=940,fd=21))                  
+udp   UNCONN 0      0                                        [::]:41641         [::]:*    users:(("tailscaled",pid=940,fd=22))                  
+udp   UNCONN 0      0                                        [::]:41641         [::]:*    users:(("tailscaled",pid=940,fd=23))                  
+udp   UNCONN 0      0                                        [::]:41641         [::]:*    users:(("tailscaled",pid=940,fd=24))                  
+udp   UNCONN 0      0                                        [::]:41641         [::]:*    users:(("tailscaled",pid=940,fd=25))                  
+tcp   LISTEN 0      4096                            31.57.187.104:80         0.0.0.0:*    users:(("docker-proxy",pid=2427,fd=8))                
+tcp   LISTEN 0      4096                                  0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=2980,fd=3),("systemd",pid=1,fd=89))
+tcp   LISTEN 0      4096                            31.57.187.104:443        0.0.0.0:*    users:(("docker-proxy",pid=2433,fd=8))                
+tcp   LISTEN 0      4096                               127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=748,fd=17))             
+tcp   LISTEN 0      4096                 100.77.39.120%tailscale0:36074      0.0.0.0:*    users:(("tailscaled",pid=940,fd=30))                  
+tcp   LISTEN 0      4096                            127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=748,fd=15))             
+tcp   LISTEN 0      4096                            100.77.39.120:443        0.0.0.0:*    users:(("docker-proxy",pid=2558,fd=8))                
+tcp   LISTEN 0      4096                            100.77.39.120:53         0.0.0.0:*    users:(("docker-proxy",pid=2461,fd=8))                
+tcp   LISTEN 0      4096                                     [::]:22            [::]:*    users:(("sshd",pid=2980,fd=4),("systemd",pid=1,fd=90))
+tcp   LISTEN 0      4096   [fd7a:115c:a1e0::604b:2779]%tailscale0:49358         [::]:*    users:(("tailscaled",pid=940,fd=31))                  
+
+## disk
+Filesystem     Type   1B-blocks        Used       Avail Use% Mounted on
+/dev/sda2      ext4 63289004032 27564933120 32969588736  46% /
+
+## docker-disk-usage
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          3         2         436.7MB   5.904kB (0%)
+Containers      3         3         45.06kB   0B (0%)
+Local Volumes   4         4         17.07kB   0B (0%)
+Build Cache     156       0         19.83GB   19.48GB
+
+phase07-postcheck: PASS
