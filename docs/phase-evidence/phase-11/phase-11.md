@@ -72,7 +72,11 @@ açık temanın etkin olup olmadığını bildirir.
   İnsan ekran okuyucu kontrolü otomatik axe kanıtının yerine sayılmadı ve
   lansman erişilebilirlik kapısında ayrıca yürütülecek.
 - CI `pnpm test:phase11` ve `pnpm test:phase11:integration` kalite kapılarına
-  kayıtlı; Playwright Chromium sürümü paket sürümüyle sabitlendi.
+  kayıtlı; Playwright Chromium sürümü paket sürümüyle sabitlendi. Başarısız
+  koşularda yalnız sentetik UI tanılama çıktıları kısa süreli artifact olarak
+  saklanır; normal test komutu snapshot güncellemez.
+- Tarayıcı testleri tema geçişlerini ve dialog animasyonlarını bekleterek axe
+  ölçümünü kararlı UI durumunda yapar.
 - `pnpm test:phase09:integration` beş runtime image'ını yeniden kurarak
   standalone public varlıklarının runtime izolasyonunu ve iki web
   runtime'ının `/theme-bootstrap.js` cevabını doğruladı.

@@ -5,20 +5,20 @@ $ vitest run
 
  Test Files  2 passed (2)
       Tests  11 passed (11)
-   Start at  16:20:09
-   Duration  761ms (transform 43%, import 33%, worker 21%, tests 4%)
+   Start at  16:32:48
+   Duration  268ms (transform 56%, import 31%, tests 7%, worker 7%)
 
 $ node --test scripts/tests/phase11-runtime.test.mjs
-Ô£ö UI package exports browser primitives and a static token stylesheet (0.8619ms)
-Ô£ö dark/light semantic tokens cover color, typography, spacing, radius, shadow, motion and z-index (0.2478ms)
-Ô£ö theme persistence is external, strict and does not rely on inline runtime script (0.2497ms)
-Ô£ö form and dialog primitives expose accessible semantics and keyboard containment (0.2556ms)
-Ô£ö both applications consume the shared UI without changing their runtime identity (0.2457ms)
-Ô£ö runtime images include the external theme bootstrap from public assets (0.2693ms)
-Ô£ö UI test surfaces are explicitly gated, dynamic and noindex (0.1676ms)
-Ô£ö browser suite covers visual, axe, theme, form, dialog and reduced-motion checks (0.226ms)
-Ô£ö phase 11 commands, CI gates and generated artifacts are registered (0.3856ms)
-Ô£ö integration wrapper refuses silent snapshot updates and reports verified counts (0.3771ms)
+Ô£ö UI package exports browser primitives and a static token stylesheet (0.8284ms)
+Ô£ö dark/light semantic tokens cover color, typography, spacing, radius, shadow, motion and z-index (0.2313ms)
+Ô£ö theme persistence is external, strict and does not rely on inline runtime script (0.1744ms)
+Ô£ö form and dialog primitives expose accessible semantics and keyboard containment (0.1661ms)
+Ô£ö both applications consume the shared UI without changing their runtime identity (0.1592ms)
+Ô£ö runtime images include the external theme bootstrap from public assets (0.1678ms)
+Ô£ö UI test surfaces are explicitly gated, dynamic and noindex (0.1378ms)
+Ô£ö browser suite covers visual, axe, theme, form, dialog and reduced-motion checks (0.2011ms)
+Ô£ö phase 11 commands, CI gates and generated artifacts are registered (0.2777ms)
+Ô£ö integration wrapper refuses silent snapshot updates and reports verified counts (0.2242ms)
 Ôä╣ tests 10
 Ôä╣ suites 0
 Ôä╣ pass 10
@@ -26,4 +26,4 @@ $ node --test scripts/tests/phase11-runtime.test.mjs
 Ôä╣ cancelled 0
 Ôä╣ skipped 0
 Ôä╣ todo 0
-Ôä╣ duration_ms 158.4953
+Ôä╣ duration_ms 140.7296

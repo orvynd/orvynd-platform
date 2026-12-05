@@ -11,12 +11,20 @@ async function openPreview(page) {
   });
 }
 
+async function settleAnimations(page) {
+  await page.evaluate(async () => {
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    await Promise.all(document.getAnimations().map((animation) => animation.finished.catch(() => undefined)));
+  });
+}
+
 async function selectTheme(page, theme) {
   await page.evaluate((nextTheme) => {
     window.localStorage.setItem('orvynd-color-scheme', nextTheme);
     document.documentElement.setAttribute('data-theme', nextTheme);
   }, theme);
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+  await settleAnimations(page);
 }
 
 async function analyzeAccessibility(page) {
@@ -117,6 +125,7 @@ test('axe reports no WCAG A/AA violations in dark, light and dialog states', asy
 
   await page.getByTestId('open-dialog').click();
   await expect(page.getByRole('dialog', { name: 'Publish project' })).toBeVisible();
+  await settleAnimations(page);
   await analyzeAccessibility(page);
 });
 
