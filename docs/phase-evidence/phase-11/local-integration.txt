@@ -1,0 +1,87 @@
+$ pnpm --filter @orvynd/ui build && pnpm --filter @orvynd/web build && pnpm --filter @orvynd/admin build && node --test scripts/tests/phase11-integration.test.mjs
+$ tsc -p tsconfig.build.json
+$ next build
+Ôû▓ Next.js 16.5.0 (Turbopack)
+Ô£ô Running next.config.ts took 118ms
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 473ms
+  Running TypeScript ...
+  Finished TypeScript in 1472ms ...
+  Collecting page data using 5 workers ...
+  Generating static pages using 5 workers (0/3) ...
+Ô£ô Generating static pages using 5 workers (3/3) in 159ms
+  Finalizing page optimization ...
+
+Route (app)
+Ôöî Ôùï /
+Ôö£ Ôùï /_not-found
+Ôöö ãÆ /ui-preview
+
+
+Ôùï  (Static)   prerendered as static content
+ãÆ  (Dynamic)  server-rendered on demand
+
+$ next build
+Ôû▓ Next.js 16.5.0 (Turbopack)
+Ô£ô Running next.config.ts took 48ms
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 357ms
+  Running TypeScript ...
+  Finished TypeScript in 1448ms ...
+  Collecting page data using 5 workers ...
+  Generating static pages using 5 workers (0/3) ...
+Ô£ô Generating static pages using 5 workers (3/3) in 140ms
+  Finalizing page optimization ...
+
+Route (app)
+Ôöî Ôùï /
+Ôö£ Ôùï /_not-found
+Ôöö ãÆ /ui-preview
+
+
+Ôùï  (Static)   prerendered as static content
+ãÆ  (Dynamic)  server-rendered on demand
+
+
+
+
+
+
+Running 14 tests using 1 worker
+
+[1/14] [public-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:27:1 ÔÇ║ dark is the default and the theme toggle persists a strict light/dark preference
+[2/14] [public-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:55:1 ÔÇ║ form fields expose labels, hints, required state and errors programmatically
+[3/14] [public-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:69:1 ÔÇ║ dialog traps keyboard focus, closes with Escape and restores the invoker
+[4/14] [public-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:96:1 ÔÇ║ reduced motion disables dialog animation and transitions
+[5/14] [public-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:111:1 ÔÇ║ axe reports no WCAG A/AA violations in dark, light and dialog states
+[6/14] [public-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:123:1 ÔÇ║ visual baselines cover both themes, desktop/mobile density and form states
+[7/14] [public-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:144:1 ÔÇ║ open dialog has a stable visual baseline
+[8/14] [admin-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:27:1 ÔÇ║ dark is the default and the theme toggle persists a strict light/dark preference
+[9/14] [admin-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:55:1 ÔÇ║ form fields expose labels, hints, required state and errors programmatically
+[10/14] [admin-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:69:1 ÔÇ║ dialog traps keyboard focus, closes with Escape and restores the invoker
+[11/14] [admin-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:96:1 ÔÇ║ reduced motion disables dialog animation and transitions
+[12/14] [admin-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:111:1 ÔÇ║ axe reports no WCAG A/AA violations in dark, light and dialog states
+[13/14] [admin-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:123:1 ÔÇ║ visual baselines cover both themes, desktop/mobile density and form states
+[14/14] [admin-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:144:1 ÔÇ║ open dialog has a stable visual baseline
+  14 passed (16.0s)
+[WebServer] $ next start -p 3000
+[WebServer] ÔÜá "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+[WebServer] $ next start -p 3010
+[WebServer] ÔÜá "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+visual snapshots=10
+axe violations=0
+keyboard/focus checks=2
+theme persistence and strict invalid-value fallback=2
+Playwright tests=14
+phase11-integration: PASS
+Ô£ö real Chromium verifies UI primitives, WCAG axe, visual baselines and keyboard behavior (16644.2165ms)
+Ôä╣ tests 1
+Ôä╣ suites 0
+Ôä╣ pass 1
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 16732.2769

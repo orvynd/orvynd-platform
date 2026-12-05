@@ -95,6 +95,9 @@ jobs:
       - name: Verify the lockfile was not changed
         run: git diff --exit-code -- pnpm-lock.yaml
 
+      - name: Install the pinned Chromium runtime for UI verification
+        run: pnpm exec playwright install --with-deps chromium
+
       - name: Verify workspace boundaries
         run: pnpm check:boundaries
 
@@ -133,6 +136,12 @@ jobs:
 
       - name: Production build
         run: pnpm build
+
+      - name: Verify design token and accessible UI contracts
+        run: pnpm test:phase11
+
+      - name: Verify visual baselines, axe and keyboard flows in Chromium
+        run: pnpm test:phase11:integration
 
       - name: Runtime smoke
         run: pnpm smoke:foundation

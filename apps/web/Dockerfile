@@ -10,6 +10,7 @@ FROM base AS build
 COPY . .
 COPY apps/web/runtime-package.json /tmp/runtime-package.json
 RUN pnpm install --frozen-lockfile \
+  && pnpm --filter @orvynd/ui build \
   && pnpm --filter @orvynd/web build \
   && cp /tmp/runtime-package.json /workspace/apps/web/.next/standalone/apps/web/package.json
 
@@ -19,6 +20,7 @@ ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build /workspace/apps/web/.next/standalone ./
 COPY --from=build /workspace/apps/web/.next/static ./apps/web/.next/static
+COPY --from=build /workspace/apps/web/public ./apps/web/public
 USER node
 
 HEALTHCHECK --interval=10s --timeout=3s --start-period=15s --retries=6 \

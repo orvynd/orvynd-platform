@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
+import '@orvynd/ui/styles.css';
+
 export const metadata: Metadata = {
   title: 'Orvynd Admin',
   description: 'Private Orvynd administration.',
@@ -13,7 +15,10 @@ export const metadata: Metadata = {
 
 export default function AdminRootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script src="/theme-bootstrap.js" />
+      </head>
       <body>{children}</body>
     </html>
   );

@@ -30,6 +30,15 @@ export default tseslint.config(
     },
   },
   {
+    files: ['apps/*/public/**/*.js', 'tests/ui/**/*.mjs'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+        ...globals.browser,
+      },
+    },
+  },
+  {
     files: ['**/*.{ts,tsx}'],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     languageOptions: {

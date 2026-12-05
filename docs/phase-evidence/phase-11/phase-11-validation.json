@@ -1,0 +1,23 @@
+{
+  "Status": "PASS",
+  "Phase": "11",
+  "Scope": "local/CI design tokens, accessible UI primitives, theme persistence, axe and visual regression",
+  "Themes": [
+    "dark",
+    "light"
+  ],
+  "Primitives": [
+    "Button",
+    "TextField",
+    "ThemeToggle",
+    "Dialog"
+  ],
+  "Browser": "Chromium",
+  "StaticTests": 10,
+  "BrowserTests": 14,
+  "VisualSnapshots": 10,
+  "AxeViolations": 0,
+  "KeyboardFocusChecks": 2,
+  "ProductionDeployment": false,
+  "Failures": []
+}
