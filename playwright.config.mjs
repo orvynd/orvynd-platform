@@ -15,8 +15,8 @@ export default defineConfig({
   retries: ci ? 1 : 0,
   workers: 1,
   reporter: ci
-    ? [['line'], ['json', { outputFile: 'test-results/phase11-results.json' }]]
-    : [['list'], ['json', { outputFile: 'test-results/phase11-results.json' }]],
+    ? [['line'], ['json', { outputFile: process.env.ORVYND_PLAYWRIGHT_REPORT ?? 'test-results/phase11-results.json' }]]
+    : [['list'], ['json', { outputFile: process.env.ORVYND_PLAYWRIGHT_REPORT ?? 'test-results/phase11-results.json' }]],
   use: {
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
@@ -36,7 +36,7 @@ export default defineConfig({
     {
       command: 'pnpm --filter @orvynd/web start',
       url: 'http://127.0.0.1:3000',
-      env: { ORVYND_UI_PREVIEW: '1' },
+      env: { ORVYND_UI_PREVIEW: '1', ORVYND_CLIENT_IP_DIAGNOSTICS: '1' },
       reuseExistingServer: !ci,
       timeout: 120_000,
     },

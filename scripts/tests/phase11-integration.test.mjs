@@ -30,7 +30,7 @@ test(
     const config = await readFile(path.join(root, 'playwright.config.mjs'), 'utf8');
     assert.doesNotMatch(config, /updateSnapshots\s*:/, 'snapshot updates must stay a manual operator action');
 
-    const args = [cli, 'test', '--config', path.join(root, 'playwright.config.mjs')];
+    const args = [cli, 'test', 'tests/ui/phase11.spec.mjs', '--config', path.join(root, 'playwright.config.mjs')];
     const result = spawnSync(process.execPath, args, {
       cwd: root,
       env: {

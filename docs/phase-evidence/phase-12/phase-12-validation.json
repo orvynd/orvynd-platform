@@ -1,0 +1,15 @@
+{
+  "Status": "PASS",
+  "Phase": "12",
+  "Scope": "local/CI public web shell, branded 404, visual/axe/keyboard and trusted proxy verification",
+  "HeaderFooterNavigation": true,
+  "MobileDisclosure": true,
+  "BrandedNoindex404": true,
+  "TrustedProxySpoofTests": 2,
+  "StaticTests": 9,
+  "BrowserTests": 9,
+  "VisualSnapshots": 12,
+  "AxeViolations": 0,
+  "ProductionDeployment": false,
+  "Failures": []
+}

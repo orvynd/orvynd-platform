@@ -1,0 +1,31 @@
+{
+	admin off
+	auto_https disable_redirects
+	http_port 8080
+	https_port 8443
+
+	servers {
+		protocols h1 h2
+		import /etc/caddy/cloudflare-trusted-proxies.caddy
+		trusted_proxies_strict
+		client_ip_headers CF-Connecting-IP X-Forwarded-For
+	}
+}
+
+http://127.0.0.1:9080 {
+	bind 127.0.0.1
+	respond /health "ok\n" 200
+}
+
+import /etc/caddy/orvynd-client-ip.caddy
+
+# Activated only when the web runtime is attached to the public proxy network.
+# Direct public-origin access remains blocked by DOCKER-USER/nftables.
+https://orvynd.com, https://www.orvynd.com {
+	bind 172.22.0.10
+	tls internal
+
+	reverse_proxy web:3000 {
+		import public_client_ip
+	}
+}

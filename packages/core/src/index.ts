@@ -7,3 +7,10 @@ export type RuntimeBoundary = (typeof runtimeBoundaries)[number];
 export function isRuntimeBoundary(value: string): value is RuntimeBoundary {
   return runtimeBoundaries.some((boundary) => boundary === value);
 }
+
+export {
+  CANONICAL_CLIENT_IP_HEADER,
+  parseCanonicalClientIp,
+  resolveCanonicalClientIp,
+  type HeaderLookup,
+} from './client-ip.js';
