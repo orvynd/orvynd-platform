@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "phase": "06",
+  "status": "PASS",
+  "timestampUtc": "2026-12-05T00:03:30Z",
+  "scope": "Faz 06 Docker forwarded-port hardening, private DNS, private admin TLS and production reboot acceptance",
+  "failures": [],
+  "bootstrapGate": {
+    "status": "PASS",
+    "evidence": "docs/phase-evidence/phase-06/bootstrap-acceptance.json"
+  },
+  "host": {
+    "publicIpv4": "31.57.187.104",
+    "tailscaleIpv4": "100.77.39.120",
+    "tailscaleHostname": "orvynd-vds",
+    "tailscaleTag": "tag:orvynd-vds",
+    "tailscaleAcceptDns": false,
+    "tailscaleRunSsh": false
+  },
+  "tailscale": {
+    "splitDns": {
+      "domain": "admin.orvynd.com",
+      "resolver": "100.77.39.120",
+      "ownerClientResolution": "100.77.39.120",
+      "configuredBy": "owner"
+    },
+    "ownerSourceIpv4": "100.103.240.127",
+    "allowedDestinationPorts": ["tcp:22", "tcp:443", "tcp:53", "udp:53"],
+    "blockedDestinationPorts": ["tcp:3000", "tcp:25577"]
+  },
+  "adminTls": {
+    "mode": "private DNS-01",
+    "dnsProvider": "cloudflare",
+    "certificateAuthority": "Let's Encrypt",
+    "subject": "CN = admin.orvynd.com",
+    "issuer": "C = US, O = Let's Encrypt, CN = YE1",
+    "subjectAlternativeNames": ["admin.orvynd.com"],
+    "notBeforeUtc": "2026-12-04T23:01:13Z",
+    "notAfterUtc": "2027-03-04T23:01:12Z",
+    "chainVerification": "PASS",
+    "hostnameVerification": "PASS",
+    "httpsWithoutInsecureFlag": "PASS",
+    "httpStatus": 200,
+    "response": "orvynd-private-admin",
+    "tls12WindowsSchannel": "PASS",
+    "privateOnly": true,
+    "tokenInContainerLogs": false
+  },
+  "privateDns": {
+    "adminOrvyndCom": "100.77.39.120",
+    "recursiveExampleCom": "REFUSED",
+    "forwarderConfigured": false
+  },
+  "routing": {
+    "privateWrongHost": "empty response",
+    "privateUnknownSni": "TLS handshake rejected",
+    "publicAdminHostname": "public bootstrap only, never private admin",
+    "publicAdminHttpFallback": false
+  },
+  "firewall": {
+    "preDockerService": "active",
+    "postDockerService": "active",
+    "activeIpv4Chain": "ORVYND-INGRESS-B",
+    "dockerStartRequiresPreFirewall": true,
+    "publicDirectOrigin": "BLOCKED",
+    "wildcardPublish": false,
+    "wildcardCaddyBind": false
+  },
+  "containers": {
+    "caddyPublic": "healthy",
+    "caddyAdmin": "healthy",
+    "privateDns": "healthy",
+    "nonRoot": true,
+    "readOnlyRootFilesystem": true,
+    "capDropAll": true,
+    "noNewPrivileges": true,
+    "dockerSocketMounted": false,
+    "privileged": false,
+    "pullPolicy": "never"
+  },
+  "negativeTests": {
+    "publicTcp22": "BLOCKED",
+    "publicTcp80": "BLOCKED",
+    "publicTcp443": "BLOCKED",
+    "publicTcp25577": "BLOCKED",
+    "tailscaleTcp22": "OPEN",
+    "tailscaleTcp443": "OPEN",
+    "tailscaleTcp53": "OPEN",
+    "tailscaleTcp3000": "BLOCKED",
+    "tailscaleTcp25577": "BLOCKED"
+  },
+  "reboot": {
+    "performed": true,
+    "productionConfiguration": true,
+    "tailscaleSshAfterReboot": "PASS",
+    "sudoAfterReboot": "PASS",
+    "preFirewallStartedBeforeDocker": true,
+    "preFirewallTimestampUtc": "2026-12-05T00:02:34Z",
+    "dockerTimestampUtc": "2026-12-05T00:02:37Z",
+    "postFirewallTimestampUtc": "2026-12-05T00:02:37Z",
+    "caddyTimestampUtc": "2026-12-05T00:02:39Z",
+    "certificatePreserved": true,
+    "oldWorkloadContainers": [
+      {
+        "name": "orvynd-staging-velocity-1",
+        "restartPolicy": "unless-stopped",
+        "health": "healthy"
+      },
+      {
+        "name": "orvynd-staging-minestom-1",
+        "restartPolicy": "unless-stopped",
+        "health": "healthy"
+      },
+      {
+        "name": "orvynd-staging-web-1",
+        "restartPolicy": "unless-stopped",
+        "health": "healthy"
+      },
+      {
+        "name": "orvynd-staging-backend-1",
+        "restartPolicy": "unless-stopped",
+        "health": "healthy"
+      },
+      {
+        "name": "orvynd-staging-postgres-1",
+        "restartPolicy": "unless-stopped",
+        "health": "healthy"
+      }
+    ]
+  },
+  "oldWorkload": {
+    "mutated": false,
+    "decommissioned": false,
+    "dockerSystemPruneUsed": false
+  },
+  "secrets": {
+    "cloudflareDnsTokenAdded": true,
+    "cloudflareDnsTokenRecorded": false,
+    "adminEnvMode": "600",
+    "adminEnvOwner": "root:root",
+    "privateKeyMaterialRecorded": false
+  },
+  "webauthnContract": {
+    "rpId": "admin.orvynd.com",
+    "origin": "https://admin.orvynd.com",
+    "runtimeImplementedInThisPhase": false
+  }
+}

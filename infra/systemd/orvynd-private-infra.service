@@ -1,0 +1,15 @@
+[Unit]
+Description=Orvynd private DNS and Tailscale-only admin Caddy
+Requires=docker.service orvynd-docker-firewall.service tailscaled.service
+After=docker.service orvynd-docker-firewall.service tailscaled.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/orvynd-infra/scripts/orvynd-private-infra-start.sh
+ExecStop=/usr/bin/docker compose --project-name orvynd-infra --file /opt/orvynd-infra/compose/compose.yaml stop caddy-admin private-dns
+RemainAfterExit=yes
+TimeoutStartSec=150
+
+[Install]
+WantedBy=multi-user.target

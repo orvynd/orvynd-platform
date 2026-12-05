@@ -1,0 +1,14 @@
+[Unit]
+Description=Orvynd public Caddy bootstrap listener
+Requires=docker.service orvynd-docker-firewall.service
+After=docker.service orvynd-docker-firewall.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/docker compose --project-name orvynd-infra --file /opt/orvynd-infra/compose/compose.yaml up -d --no-build caddy-public
+ExecStop=/usr/bin/docker compose --project-name orvynd-infra --file /opt/orvynd-infra/compose/compose.yaml stop caddy-public
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
