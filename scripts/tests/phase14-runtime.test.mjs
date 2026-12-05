@@ -170,7 +170,10 @@ test('standalone runtime builds and verifies the localized route and emitted cat
 });
 
 test('phase 14 commands and CI quality gates are registered', () => {
-  assert.equal(packageJson.scripts['test:phase14'], 'node --test scripts/tests/phase14-runtime.test.mjs');
+  assert.equal(
+    packageJson.scripts['test:phase14'],
+    'pnpm --filter @orvynd/i18n build && node --test scripts/tests/phase14-runtime.test.mjs',
+  );
   assert.match(packageJson.scripts['test:phase14:integration'], /phase14-integration\.test\.mjs/);
   assert.match(packageJson.scripts['test:phase14:integration'], /@orvynd\/i18n build/);
   assert.match(packageJson.scripts['test:security'], /pnpm test:phase14/);

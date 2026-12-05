@@ -176,11 +176,11 @@ test(
       const english = await englishResponse.text();
       assert.equal(englishResponse.status, 200);
       assert.match(english, /<html lang="en"/);
-      assert.match(english, /<link rel="canonical" href="https:\/\/orvynd\.com\/en"/);
-      assert.match(english, /hrefLang="en" href="https:\/\/orvynd\.com\/en"/);
-      assert.match(english, /hrefLang="x-default" href="https:\/\/orvynd\.com\/en"/);
-      assert.doesNotMatch(english, /hrefLang="tr"/);
-      assert.doesNotMatch(english, /https:\/\/orvynd\.com\/tr/);
+      assert.ok(english.includes('<link rel="canonical" href="https://orvynd.com/en"'));
+      assert.ok(english.includes('hrefLang="en" href="https://orvynd.com/en"'));
+      assert.ok(english.includes('hrefLang="x-default" href="https://orvynd.com/en"'));
+      assert.ok(!english.includes('hrefLang="tr"'));
+      assert.ok(!english.includes('https://orvynd.com/tr'));
 
       const turkishResponse = await fetch(`${origin}/tr`, { redirect: 'manual' });
       const turkish = await turkishResponse.text();
@@ -190,7 +190,7 @@ test(
       assert.doesNotMatch(turkish, /Daha iyi kur\. Güvenle oyna\./);
       assert.doesNotMatch(turkish, /Bu yol beklenmedik bir yere çıkıyor\./);
       assert.doesNotMatch(turkish, /rel="alternate"/);
-      assert.doesNotMatch(turkish, /https:\/\/orvynd\.com\/tr/);
+      assert.ok(!turkish.includes('https://orvynd.com/tr'));
       assert.match(turkish, /noindex/);
 
       const spoofed = await fetch(`${origin}/tr`, {

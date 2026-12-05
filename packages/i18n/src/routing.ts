@@ -33,7 +33,11 @@ function normalizePathname(pathname: string): string {
     throw new TypeError('Locale alternates cannot contain query strings or fragments.');
   }
   if (pathname.length > 1) {
-    return pathname.replace(/\/+$/, '') || '/';
+    let end = pathname.length;
+    while (end > 1 && pathname.charCodeAt(end - 1) === 0x2f) {
+      end -= 1;
+    }
+    return pathname.slice(0, end) || '/';
   }
   return pathname;
 }

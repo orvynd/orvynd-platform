@@ -26,7 +26,7 @@
     "test:phase12:integration": "pnpm --filter @orvynd/core build && pnpm --filter @orvynd/ui build && pnpm --filter @orvynd/web build && node --test scripts/tests/phase12-integration.test.mjs",
     "test:phase13": "node --test scripts/tests/phase13-runtime.test.mjs",
     "test:phase13:integration": "pnpm --filter @orvynd/ui build && pnpm --filter @orvynd/web build && pnpm --filter @orvynd/admin build && node --test scripts/tests/phase13-integration.test.mjs",
-    "test:phase14": "node --test scripts/tests/phase14-runtime.test.mjs",
+    "test:phase14": "pnpm --filter @orvynd/i18n build && node --test scripts/tests/phase14-runtime.test.mjs",
     "test:phase14:integration": "pnpm --filter @orvynd/core build && pnpm --filter @orvynd/i18n build && pnpm --filter @orvynd/ui build && pnpm --filter @orvynd/admin build && pnpm --filter @orvynd/web build && node --test scripts/tests/phase14-integration.test.mjs",
     "test:ci": "node scripts/verify-ci-config.mjs && node --test scripts/tests/ci-*.test.mjs && pnpm test:security",
     "format:check": "prettier --check .",
