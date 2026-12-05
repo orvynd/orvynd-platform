@@ -21,6 +21,8 @@ const volumes = ['orvynd-phase10-data-postgres', 'orvynd-phase10-data-redis'];
 const containers = [postgres, redis];
 const migrationImage = 'orvynd-phase10-migration:test';
 const migrationDsnName = 'migration_database_url';
+const migrationHead = JSON.parse(readFileSync(path.join(root, 'packages/database/drizzle/meta/_journal.json'), 'utf8'))
+  .entries.length;
 
 function report(line) {
   process.stdout.write(`${line}\n`);
@@ -346,16 +348,16 @@ test('fresh/upgrade migrations, least-privilege roles and runtime Redis ACLs hol
       'SELECT count(*) FROM drizzle.__drizzle_migrations',
       'upgrade migration journal',
     ),
-    '2',
+    String(migrationHead),
   );
   assert.equal(
     psqlOk(
       'orvynd_bootstrap',
       bootstrapPostgresPassword,
-      "SELECT to_regclass('public.schema_metadata') IS NOT NULL, to_regclass('public.audit_logs') IS NOT NULL",
+      "SELECT to_regclass('public.schema_metadata') IS NOT NULL, to_regclass('public.audit_logs') IS NOT NULL, to_regclass('public.admin_users') IS NOT NULL, to_regclass('public.admin_sessions') IS NOT NULL",
       'upgraded schema',
     ),
-    't|t',
+    't|t|t|t',
   );
   migrate();
   assert.equal(
@@ -365,7 +367,7 @@ test('fresh/upgrade migrations, least-privilege roles and runtime Redis ACLs hol
       'SELECT count(*) FROM drizzle.__drizzle_migrations',
       'idempotent migration journal',
     ),
-    '2',
+    String(migrationHead),
   );
   report('upgrade: baseline -> head applied once and rerunnable without duplicate journal rows');
 
@@ -394,7 +396,7 @@ test('fresh/upgrade migrations, least-privilege roles and runtime Redis ACLs hol
       'SELECT count(*) FROM drizzle.__drizzle_migrations',
       'fresh migration journal',
     ),
-    '2',
+    String(migrationHead),
   );
   report('fresh: empty database reached head with the same migration set');
 
@@ -485,6 +487,26 @@ test('fresh/upgrade migrations, least-privilege roles and runtime Redis ACLs hol
     );
   }
   report('audit: admin/worker append-read only; UPDATE/DELETE/TRUNCATE denied by grants and triggers');
+
+  for (const [role, password, table] of [
+    ['api_public', rolePasswords.apiPublic, 'admin_users'],
+    ['api_public', rolePasswords.apiPublic, 'admin_webauthn_credentials'],
+    ['worker', rolePasswords.worker, 'admin_users'],
+    ['worker', rolePasswords.worker, 'admin_sessions'],
+  ]) {
+    psqlDenied(role, password, `SELECT count(*) FROM ${table}`, `${role} ${table} read`);
+  }
+  assert.equal(
+    psqlOk('api_admin', rolePasswords.apiAdmin, 'SELECT count(*) FROM admin_users', 'admin identity read'),
+    '0',
+  );
+  psqlDenied(
+    'api_admin',
+    rolePasswords.apiAdmin,
+    'CREATE TABLE public.forbidden_admin_ddl (id integer)',
+    'api_admin DDL',
+  );
+  report('identity: only api_admin can read admin identity tables; public/worker denied');
 
   for (const [role, password] of [
     ['api_public', redisPasswords.apiPublic],

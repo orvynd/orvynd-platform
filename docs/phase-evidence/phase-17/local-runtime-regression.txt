@@ -1,0 +1,42 @@
+$ node --test scripts/tests/phase09-integration.test.mjs
+phase09-integration: docker=29.6.1 skip=no
+phase09-integration: images=5 containers=5 networks=4 volumes=0
+runtime-composition: separate entrypoints, images, env, networks and resource limits PASS
+secrets: per-runtime mount sets, cross-mount absence and sentinel non-disclosure PASS
+runtime-composition: foreign module/entrypoint absence and read-only filesystems PASS
+runtime assets: standalone public theme bootstrap is served by both web runtimes
+network: intra-runtime health paths reachable; all cross-runtime probes blocked
+worker: no runtime-owned or non-loopback HTTP listener and no public/admin network
+phase09-integration: PASS
+✔ five runtime images enforce composition, env, filesystem, secret and network isolation (232536.0976ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 232985.0771
+$ pnpm --filter @orvynd/config build && pnpm --filter @orvynd/database build && node --test scripts/tests/phase10-integration.test.mjs
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json
+phase10-integration: docker=29.6.1 skip=no
+phase10-integration: docker=29.6.1 skip=no
+roles: migration, three runtime and NOLOGIN backup roles provisioned idempotently
+upgrade: baseline -> head applied once and rerunnable without duplicate journal rows
+fresh: empty database reached head with the same migration set
+database: runtime roles have read-only schema metadata and no DDL path
+audit: admin/worker append-read only; UPDATE/DELETE/TRUNCATE denied by grants and triggers
+identity: only api_admin can read admin identity tables; public/worker denied
+redis: per-runtime key/command ACLs enforced; cross-runtime and anonymous access denied
+secrets: no DSN, role password or Redis password in inspect output or logs
+phase10-integration: PASS
+✔ fresh/upgrade migrations, least-privilege roles and runtime Redis ACLs hold (84616.0505ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 86421.9101

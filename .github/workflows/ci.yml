@@ -173,11 +173,17 @@ jobs:
       - name: Verify gated module fixture in Chromium and standalone
         run: pnpm test:phase16:integration
 
+      - name: Verify private admin identity, MFA and session contracts
+        run: pnpm test:phase17
+
+      - name: Verify Passkey/TOTP/recovery and lockout with ephemeral PostgreSQL/Redis
+        run: pnpm test:phase17:integration
+
       - name: Upload UI failure diagnostics
         if: failure()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: phase11-phase16-ui-diagnostics
+          name: phase11-phase17-ui-diagnostics
           path: |
             test-results/
             playwright-report/

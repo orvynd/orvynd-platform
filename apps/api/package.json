@@ -19,11 +19,17 @@
     "@nestjs/core": "12.6.3",
     "@nestjs/platform-express": "12.6.3",
     "@orvynd/config": "workspace:*",
+    "@orvynd/database": "workspace:*",
+    "@simplewebauthn/server": "13.2.2",
+    "drizzle-orm": "0.45.4",
+    "ioredis": "5.6.1",
+    "pg": "8.23.1",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"
   },
   "devDependencies": {
     "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
   }

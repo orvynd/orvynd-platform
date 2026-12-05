@@ -44,13 +44,14 @@ const expectedSecretTargets = {
   web: [],
   'api-public': ['github_webhook_hmac', 'database_url', 'redis_url'],
   admin: [],
-  'api-admin': ['admin_session', 'mfa_master_key', 'database_url', 'redis_url'],
+  'api-admin': ['admin_session', 'mfa_master_key', 'admin_setup_token', 'database_url', 'redis_url'],
   worker: ['github_app_private_key', 'mail_provider_key', 'database_url', 'redis_url'],
 };
 const secretValues = {
   github_webhook_hmac: 'phase09-public-webhook-hmac-sentinel-v1',
   admin_session: 'phase09-admin-session-sentinel-v1',
   mfa_master_key: 'phase09-admin-mfa-master-key-sentinel-v1',
+  admin_setup_token: 'phase09-admin-setup-token-sentinel-v1',
   github_app_private_key: 'phase09-worker-github-app-key-sentinel-v1',
   mail_provider_key: 'phase09-worker-mail-provider-key-sentinel-v1',
 };
@@ -245,6 +246,7 @@ test(
       ['api-public', 'redis-url', runtimeSecretValues['api-public'].redis_url],
       ['api-admin', 'admin-session', secretValues.admin_session],
       ['api-admin', 'mfa-master-key', secretValues.mfa_master_key],
+      ['api-admin', 'setup-token', secretValues.admin_setup_token],
       ['api-admin', 'database-url', runtimeSecretValues['api-admin'].database_url],
       ['api-admin', 'redis-url', runtimeSecretValues['api-admin'].redis_url],
       ['worker', 'github-app-private-key', secretValues.github_app_private_key],

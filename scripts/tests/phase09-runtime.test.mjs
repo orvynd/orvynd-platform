@@ -31,7 +31,7 @@ const expectedSecrets = {
   web: [],
   'api-public': ['github_webhook_hmac', 'database_url', 'redis_url'],
   admin: [],
-  'api-admin': ['admin_session', 'mfa_master_key', 'database_url', 'redis_url'],
+  'api-admin': ['admin_session', 'mfa_master_key', 'admin_setup_token', 'database_url', 'redis_url'],
   worker: ['github_app_private_key', 'mail_provider_key', 'database_url', 'redis_url'],
 };
 
@@ -53,6 +53,9 @@ const expectedEnv = {
     ORVYND_ADMIN_API_PORT: '3021',
     ORVYND_DATABASE_URL_FILE: '/run/secrets/database_url',
     ORVYND_REDIS_URL_FILE: '/run/secrets/redis_url',
+    ORVYND_ADMIN_SESSION_FILE: '/run/secrets/admin_session',
+    ORVYND_MFA_KEY_FILE: '/run/secrets/mfa_master_key',
+    ORVYND_ADMIN_SETUP_FILE: '/run/secrets/admin_setup_token',
   },
   worker: {
     NODE_ENV: 'production',
@@ -139,6 +142,7 @@ test('secret distribution is least privilege and never inline', () => {
     'api_admin_database_url',
     'api_admin_mfa_master_key',
     'api_admin_redis_url',
+    'api_admin_setup_token',
     'api_public_database_url',
     'api_public_github_webhook_hmac',
     'api_public_redis_url',
@@ -168,10 +172,16 @@ test('runtime env files contain only identity, listener and non-secret routing s
     const actual = parseEnv(text);
     assert.deepEqual(actual, expected, `${service} environment`);
     for (const [name, value] of Object.entries(actual)) {
-      assert.doesNotMatch(name, /PASSWORD|SECRET|TOKEN|PRIVATE|MFA|HMAC/i);
+      if (!name.endsWith('_FILE')) {
+        assert.doesNotMatch(name, /PASSWORD|SECRET|TOKEN|PRIVATE|MFA|HMAC/i);
+      }
       if (/DATABASE_URL|REDIS_URL/i.test(name)) {
         assert.match(name, /^ORVYND_(?:DATABASE|REDIS)_URL_FILE$/);
         assert.match(value, /^\/run\/secrets\/(?:database_url|redis_url)$/);
+      }
+      if (/SESSION|MFA|SETUP/i.test(name)) {
+        assert.match(name, /^ORVYND_[A-Z0-9_]+_FILE$/);
+        assert.match(value, /^\/run\/secrets\/(?:admin_session|mfa_master_key|admin_setup_token)$/);
       }
     }
   }
@@ -272,6 +282,7 @@ test('ephemeral integration harness exercises build, mount, env, filesystem and 
     'github_webhook_hmac',
     'admin_session',
     'mfa_master_key',
+    'admin_setup_token',
     'github_app_private_key',
     'mail_provider_key',
     'admin-main.js',

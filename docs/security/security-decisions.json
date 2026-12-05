@@ -53,7 +53,7 @@
       "name": "api-admin",
       "publicListener": false,
       "publicCaddyNetwork": false,
-      "secrets": ["admin-session", "mfa-master-key"],
+      "secrets": ["admin-session", "mfa-master-key", "setup-token"],
       "publicWebhookSecret": false,
       "githubAppPrivateKey": false
     },

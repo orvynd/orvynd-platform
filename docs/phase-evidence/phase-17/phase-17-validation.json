@@ -1,0 +1,56 @@
+{
+  "Status": "PASS",
+  "Phase": "17",
+  "Scope": "local/CI private admin Passkey, TOTP, recovery, opaque sessions, CSRF, lockout, audit and runtime isolation",
+  "Commit": "9f956d5",
+  "WebAuthn": {
+    "Library": "@simplewebauthn/server@13.2.2",
+    "RealVirtualAuthenticator": true,
+    "ProductionRpId": "admin.orvynd.com",
+    "ProductionOrigin": "https://admin.orvynd.com",
+    "LocalhostDualGate": "NODE_ENV=test + ORVYND_TEST_ENVIRONMENT=1",
+    "UserVerificationRequired": true
+  },
+  "Mfa": {
+    "TotpEncryption": "AES-256-GCM + HKDF",
+    "RecoveryCodesHashed": true,
+    "RecoveryCodesSingleUse": true,
+    "ReplayRejected": true,
+    "Lockout": true
+  },
+  "Sessions": {
+    "OpaqueDatabaseHashes": true,
+    "PendingMfaRotation": true,
+    "IdleAndAbsoluteExpiry": true,
+    "CsrfProtectedMutations": true,
+    "LogoutWithoutCsrfStatus": 403,
+    "LogoutWithCsrfStatus": 200,
+    "RevokedSessionStatus": 401
+  },
+  "StaticTests": 6,
+  "IntegrationTests": 1,
+  "RuntimeRegression": "PASS",
+  "Phase10Regression": "PASS",
+  "Phase11Regression": "14/14 PASS",
+  "Phase12Regression": "9/9 PASS",
+  "Phase13Regression": "11/11 PASS",
+  "Phase14Regression": "6/6 PASS",
+  "Phase15Regression": "3/3 PASS",
+  "Phase16Regression": "2/2 PASS",
+  "VisualBaselinesChanged": false,
+  "PublicAdminExposure": false,
+  "PublicRegistration": false,
+  "WorkerHttpListener": false,
+  "ProductionDeployment": false,
+  "HumanScreenReaderTesting": "Deferred to Faz 59 WCAG launch gate",
+  "AuditHighCritical": 0,
+  "AuditFindings": {
+    "Low": 1,
+    "Moderate": 1,
+    "Items": [
+      "GHSA-67mh-4wv8-2f99: development-only drizzle-kit/esbuild Moderate",
+      "GHSA-6hxq-p678-4hr2: @simplewebauthn/server 13.2.2 attestation trust-anchor Low; attestationType=none does not request trust-anchor validation"
+    ]
+  },
+  "Failures": []
+}

@@ -15,6 +15,13 @@
       "when": 1796472786602,
       "tag": "0001_audit_foundation",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796493334945,
+      "tag": "0002_demonic_the_renegades",
+      "breakpoints": true
     }
   ]
 }
