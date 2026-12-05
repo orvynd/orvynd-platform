@@ -49,7 +49,9 @@ kapsamındadır.
 - Private Caddy production Caddyfile'ı custom Caddy image ile `caddy adapt`
   doğrulamasından geçti. Local proxy testleri aynı route/header sözleşmesini
   üretilmiş `tls internal` yapılandırmasıyla çalıştırır; production DNS-01
-  yapılandırması değiştirilmez.
+  yapılandırması değiştirilmez. Test istemcisi sertifika doğrulamasını kapatmaz;
+  her ephemeral Caddy container'ının ürettiği local root CA test süresince okunur
+  ve yalnız ilgili HTTPS isteğinde trust anchor olarak kullanılır.
 
 ## Test ve kayıt noktaları
 

@@ -45,7 +45,7 @@ if (requireProxy && !dockerAvailable) {
   throw new Error('Docker is required for the Phase 13 private route verification');
 }
 
-function requestTls({ port, servername, host, requestPath = '/' }) {
+function requestTls({ port, servername, host, certificateAuthority, requestPath = '/' }) {
   return new Promise((resolve, reject) => {
     const request = https.request(
       {
@@ -54,7 +54,8 @@ function requestTls({ port, servername, host, requestPath = '/' }) {
         path: requestPath,
         method: 'GET',
         servername,
-        rejectUnauthorized: false,
+        ca: certificateAuthority,
+        rejectUnauthorized: true,
         headers: { Host: host },
       },
       (response) => {
@@ -73,11 +74,23 @@ function requestTls({ port, servername, host, requestPath = '/' }) {
 }
 
 function requestPublic(host, requestPath = '/') {
-  return requestTls({ port: publicHttpsPort, servername: 'orvynd.com', host, requestPath });
+  return requestTls({
+    port: publicHttpsPort,
+    servername: 'orvynd.com',
+    host,
+    certificateAuthority: publicCertificateAuthority,
+    requestPath,
+  });
 }
 
 function requestPrivate(host, requestPath = '/') {
-  return requestTls({ port: privateHttpsPort, servername: 'admin.orvynd.com', host, requestPath });
+  return requestTls({
+    port: privateHttpsPort,
+    servername: 'admin.orvynd.com',
+    host,
+    certificateAuthority: privateCertificateAuthority,
+    requestPath,
+  });
 }
 
 async function waitForCaddy(container) {
@@ -113,6 +126,8 @@ function privateLocalCaddyfile() {
 }
 
 let privateConfigDirectory;
+let publicCertificateAuthority;
+let privateCertificateAuthority;
 
 test.beforeEach(async ({ page }) => {
   void page;
@@ -229,6 +244,20 @@ test.beforeAll(async () => {
   docker(['network', 'connect', '--ip', privateCaddyIp, privateNetwork, privateCaddy]);
   await waitForCaddy(publicCaddy);
   await waitForCaddy(privateCaddy);
+  publicCertificateAuthority = docker([
+    'exec',
+    publicCaddy,
+    'cat',
+    '/data/caddy/pki/authorities/local/root.crt',
+  ]).stdout;
+  privateCertificateAuthority = docker([
+    'exec',
+    privateCaddy,
+    'cat',
+    '/data/caddy/pki/authorities/local/root.crt',
+  ]).stdout;
+  expect(publicCertificateAuthority).toContain('BEGIN CERTIFICATE');
+  expect(privateCertificateAuthority).toContain('BEGIN CERTIFICATE');
 });
 
 test.afterAll(async () => {
