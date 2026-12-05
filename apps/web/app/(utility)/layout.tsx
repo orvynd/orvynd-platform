@@ -7,6 +7,7 @@ import '../site.css';
 export const metadata: Metadata = {
   title: 'Orvynd',
   description: 'Minecraft projects, releases, documentation and downloads.',
+  robots: { index: false, follow: false, noarchive: true, nocache: true },
 };
 
 export default function UtilityRootLayout({ children }: Readonly<{ children: ReactNode }>) {

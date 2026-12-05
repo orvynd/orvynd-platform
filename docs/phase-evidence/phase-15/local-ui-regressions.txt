@@ -1,0 +1,32 @@
+$ pnpm test:phase11:integration
+  14 passed (18.8s)
+visual snapshots=10
+axe violations=0
+Playwright tests=14
+phase11-integration: PASS
+
+$ pnpm test:phase12:integration
+  9 passed (16.0s)
+visual snapshots=6
+axe violations=0
+404/noindex and responsive keyboard checks=4
+Playwright tests=9
+phase12-integration: PASS
+
+$ pnpm test:phase13:integration
+  11 passed (29.5s)
+visual snapshots=6
+axe violations=0
+public Host/direct-port negative tests=2
+Playwright tests=11
+phase13-integration: PASS
+
+$ pnpm test:phase14:integration
+  6 passed (9.5s)
+Playwright tests=6
+axe violations=0
+en-only publication: /tr=404, /en=200, no TR alternate/canonical
+locale header: spoofed x-orvynd-locale is ignored for unpublished TR
+phase14-integration: PASS
+
+No visual baseline was changed by Faz 15.

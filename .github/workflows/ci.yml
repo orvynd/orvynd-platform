@@ -161,11 +161,17 @@ jobs:
       - name: Verify EN/TR locale routing, accessibility and EN-only publication
         run: pnpm test:phase14:integration
 
+      - name: Verify technical SEO policy and metadata contracts
+        run: pnpm test:phase15
+
+      - name: Verify indexability, canonical and social metadata in Chromium
+        run: pnpm test:phase15:integration
+
       - name: Upload UI failure diagnostics
         if: failure()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: phase11-phase14-ui-diagnostics
+          name: phase11-phase15-ui-diagnostics
           path: |
             test-results/
             playwright-report/
