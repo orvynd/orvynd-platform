@@ -4,10 +4,13 @@ import { useEffect, useState } from 'react';
 
 interface SessionState {
   readonly state?: string;
+  readonly authorization?: {
+    readonly permissions?: readonly string[];
+  };
 }
 
 export function AuthenticatedSecurityLink() {
-  const [active, setActive] = useState(false);
+  const [permissions, setPermissions] = useState<readonly string[] | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -20,16 +23,23 @@ export function AuthenticatedSecurityLink() {
       .then(async (response) => {
         if (!response.ok) return;
         const session = (await response.json()) as SessionState;
-        if (session.state === 'active') setActive(true);
+        if (session.state === 'active') setPermissions(session.authorization?.permissions ?? []);
       })
       .catch(() => undefined);
     return () => controller.abort();
   }, []);
 
-  if (!active) return null;
+  if (!permissions) return null;
   return (
-    <a className="orvynd-admin-nav__link" href="/security">
-      Security
-    </a>
+    <>
+      <a className="orvynd-admin-nav__link" href="/security">
+        Security
+      </a>
+      {permissions.includes('admin:users:read') || permissions.includes('admin:roles:read') ? (
+        <a className="orvynd-admin-nav__link" href="/access">
+          Access
+        </a>
+      ) : null}
+    </>
   );
 }

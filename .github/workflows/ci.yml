@@ -179,11 +179,17 @@ jobs:
       - name: Verify Passkey/TOTP/recovery and lockout with ephemeral PostgreSQL/Redis
         run: pnpm test:phase17:integration
 
+      - name: Verify multi-user RBAC, object authorization and owner continuity
+        run: pnpm test:phase18
+
+      - name: Verify RBAC with real invited sessions and ephemeral PostgreSQL/Redis
+        run: pnpm test:phase18:integration
+
       - name: Upload UI failure diagnostics
         if: failure()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: phase11-phase17-ui-diagnostics
+          name: phase11-phase18-ui-diagnostics
           path: |
             test-results/
             playwright-report/

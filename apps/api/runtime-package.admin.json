@@ -8,6 +8,7 @@
     "@nestjs/core": "12.6.3",
     "@nestjs/platform-express": "12.6.3",
     "@orvynd/config": "0.0.0",
+    "@orvynd/core": "0.0.0",
     "@orvynd/database": "0.0.0",
     "@simplewebauthn/server": "13.2.2",
     "drizzle-orm": "0.45.4",

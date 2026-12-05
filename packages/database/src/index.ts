@@ -2,12 +2,17 @@ export { readRuntimeDataConfig, RuntimeDataConfigError } from '@orvynd/config';
 export type { DataRuntimeIdentity, RuntimeDataConfig } from '@orvynd/config';
 export { DATABASE_NAME, DATABASE_ROLES, RUNTIME_DATABASE_ROLES, REDIS_RUNTIME_KEY_PATTERNS } from './roles.js';
 export {
+  adminInvitations,
   adminRecoveryCodes,
+  adminRoleAssignments,
   adminSessions,
   adminTotpFactors,
   adminUsers,
   adminWebauthnCredentials,
   auditLogs,
+  permissions,
+  rolePermissions,
+  roles,
   schemaMetadata,
 } from './schema.js';
 export { runMigrations, type MigrationOptions } from './migrate.js';

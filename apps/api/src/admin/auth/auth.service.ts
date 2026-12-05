@@ -12,7 +12,9 @@ import {
 } from '@simplewebauthn/server';
 import { and, desc, eq, gt, isNull, lt, or, sql } from 'drizzle-orm';
 import {
+  adminInvitations,
   adminRecoveryCodes,
+  adminRoleAssignments,
   adminSessions,
   adminTotpFactors,
   adminUsers,
@@ -57,6 +59,7 @@ interface SetupState {
   readonly username: string;
   readonly stage: 'totp' | 'totp_pending' | 'passkey' | 'passkey_pending';
   readonly challenge?: string;
+  readonly invitationId?: string;
 }
 
 interface LoginCeremony {
@@ -183,7 +186,7 @@ export class AuthService {
   }
 
   private assertUnlocked(user: typeof adminUsers.$inferSelect): void {
-    if (user.status !== 'active') invalidCredentials();
+    if (user.status !== 'active' || user.accountType !== 'human') invalidCredentials();
     if (user.lockedUntil && user.lockedUntil.getTime() > Date.now()) {
       authFailure(HttpStatus.LOCKED, 'account-locked');
     }
@@ -294,16 +297,82 @@ export class AuthService {
     input: { setupToken?: unknown; username?: unknown; displayName?: unknown },
     context: RequestContext,
   ): Promise<{ setupId: string }> {
+    const supplied = requiredString(input.setupToken, 512);
+    const username = normalizeUsername(input.username);
+    const displayName = normalizeDisplayName(input.displayName);
+    if (!username || !displayName) authFailure(HttpStatus.BAD_REQUEST, 'invalid-input');
+
+    if (supplied) {
+      await this.rateLimit('setup-invitation', username, context.ip);
+      const tokenHash = keyedHash(this.config.sessionSecret, 'admin-invitation', supplied);
+      const [invitation] = await this.db
+        .select({
+          id: adminInvitations.id,
+          userId: adminUsers.id,
+          username: adminUsers.username,
+          displayName: adminUsers.displayName,
+          accountType: adminUsers.accountType,
+          status: adminUsers.status,
+        })
+        .from(adminInvitations)
+        .innerJoin(adminUsers, eq(adminUsers.id, adminInvitations.userId))
+        .where(
+          and(
+            eq(adminInvitations.tokenHash, tokenHash),
+            isNull(adminInvitations.usedAt),
+            gt(adminInvitations.expiresAt, new Date()),
+          ),
+        )
+        .limit(1);
+      if (invitation) {
+        if (
+          invitation.accountType !== 'human' ||
+          invitation.status !== 'pending' ||
+          invitation.username !== username ||
+          invitation.displayName !== displayName
+        ) {
+          await this.audit('admin.auth.setup_rejected', 'failure', context, {
+            targetType: 'admin_user',
+            targetId: invitation.userId,
+          });
+          invalidCredentials();
+        }
+        const consumed = await this.db
+          .update(adminInvitations)
+          .set({ usedAt: new Date() })
+          .where(
+            and(
+              eq(adminInvitations.id, invitation.id),
+              isNull(adminInvitations.usedAt),
+              gt(adminInvitations.expiresAt, new Date()),
+            ),
+          )
+          .returning({ id: adminInvitations.id });
+        if (consumed.length === 0) invalidCredentials();
+        const setupId = randomToken();
+        await this.writeSetup(setupId, {
+          userId: invitation.userId,
+          username: invitation.username,
+          stage: 'totp',
+          invitationId: invitation.id,
+        });
+        await this.audit('admin.auth.setup_started', 'success', context, {
+          actorType: 'admin',
+          actorId: invitation.userId,
+          targetType: 'admin_user',
+          targetId: invitation.userId,
+          metadata: { invited: true },
+        });
+        return { setupId };
+      }
+    }
+
     if (!this.config.setupToken) authFailure(HttpStatus.NOT_FOUND, 'not-found');
     await this.rateLimit('setup-start', 'initial-owner', context.ip);
-    const supplied = requiredString(input.setupToken, 512);
     if (!safeEqual(supplied, this.config.setupToken)) {
       await this.audit('admin.auth.setup_rejected', 'failure', context);
       invalidCredentials();
     }
-    const username = normalizeUsername(input.username);
-    const displayName = normalizeDisplayName(input.displayName);
-    if (!username || !displayName) authFailure(HttpStatus.BAD_REQUEST, 'invalid-input');
 
     const user = await this.db.transaction(async (tx) => {
       await tx.execute(sql`SELECT pg_advisory_xact_lock(7272900417)`);
@@ -407,7 +476,12 @@ export class AuthService {
         })),
       );
     });
-    await this.writeSetup(setupId, { userId: state.userId, username: state.username, stage: 'passkey' });
+    await this.writeSetup(setupId, {
+      userId: state.userId,
+      username: state.username,
+      stage: 'passkey',
+      ...(state.invitationId ? { invitationId: state.invitationId } : {}),
+    });
     await this.audit('admin.auth.totp_enrolled', 'success', context, {
       actorType: 'admin',
       actorId: state.userId,
@@ -438,8 +512,7 @@ export class AuthService {
       excludeCredentials: [],
     });
     await this.writeSetup(setupId, {
-      userId: state.userId,
-      username: state.username,
+      ...state,
       stage: 'passkey_pending',
       challenge: options.challenge,
     });
@@ -485,6 +558,25 @@ export class AuthService {
       .where(eq(adminUsers.id, state.userId))
       .returning();
     if (!user) throw new Error('Failed to activate setup user');
+    if (state.invitationId) {
+      const [invitation] = await this.db
+        .select({ id: adminInvitations.id, usedAt: adminInvitations.usedAt })
+        .from(adminInvitations)
+        .where(and(eq(adminInvitations.id, state.invitationId), eq(adminInvitations.userId, user.id)))
+        .limit(1);
+      if (!invitation?.usedAt) invalidCredentials();
+      const assignments = await this.db
+        .select({ id: adminRoleAssignments.id })
+        .from(adminRoleAssignments)
+        .where(eq(adminRoleAssignments.userId, user.id))
+        .limit(1);
+      if (assignments.length === 0) throw new Error('Invited administrator has no role assignment');
+    } else {
+      await this.db
+        .insert(adminRoleAssignments)
+        .values({ userId: user.id, roleId: 'owner', scopeType: 'global', scopeId: '' })
+        .onConflictDoNothing();
+    }
     await this.redis.delete(`${setupPrefix}${setupId}`);
     const session = await this.createSession(user.id, 'active');
     await this.audit('admin.auth.setup_completed', 'success', context, {
@@ -728,7 +820,7 @@ export class AuthService {
       return null;
     }
     const user = await this.userById(session.userId);
-    if (!user || user.status !== 'active') return null;
+    if (!user || user.status !== 'active' || user.accountType !== 'human') return null;
     if (session.state === 'active' && session.lastSeenAt.getTime() < now - 60_000) {
       const idleExpiresAt = new Date(
         Math.min(session.expiresAt.getTime(), now + this.config.session.idleSeconds * 1000),

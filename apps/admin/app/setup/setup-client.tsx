@@ -116,9 +116,9 @@ export function SetupClient() {
   return (
     <div className="orvynd-admin-auth-card">
       <div className="orvynd-admin-auth-card__heading">
-        <p className="orvynd-admin-eyebrow">Initial owner enrollment</p>
+        <p className="orvynd-admin-eyebrow">Private administrator enrollment</p>
         <h1>Create the private administrator</h1>
-        <p>Enrollment is available only while no administrator exists and requires the one-time setup token.</p>
+        <p>Use the initial owner setup token or a one-time administrator invitation with the exact invited identity.</p>
       </div>
 
       <ol className="orvynd-admin-steps" aria-label="Enrollment progress">
@@ -149,7 +149,7 @@ export function SetupClient() {
             onChange={(event) => setSetupToken(event.target.value)}
             autoComplete="off"
             required
-            hint="Read this one-time token from the private api-admin setup secret."
+            hint="Use the initial api-admin setup secret or the one-time invitation issued by an Owner."
           />
           <TextField
             label="Username"
@@ -237,7 +237,7 @@ export function SetupClient() {
       {step === 'passkey' ? (
         <div className="orvynd-admin-form">
           <div className="orvynd-admin-note">
-            <h2>Register the owner passkey</h2>
+            <h2>Register the administrator passkey</h2>
             <p>
               The browser will ask for a platform passkey or security key. Private keys never leave the authenticator.
             </p>
