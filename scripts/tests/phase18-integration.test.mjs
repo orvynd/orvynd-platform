@@ -175,10 +175,12 @@ test(
     chmodSync(temp, 0o755);
     const children = [];
     let browser;
+    let db;
     let resourcesCreated = false;
 
     t.after(async () => {
       if (browser) await browser.close().catch(() => undefined);
+      if (db) await db.end().catch(() => undefined);
       for (const child of children) {
         if (child.exitCode === null) child.kill('SIGTERM');
       }
@@ -486,7 +488,7 @@ test(
     assert.equal(sessionCookie.sameSite, 'Strict');
     assert.equal(sessionCookie.secure, false, 'test-only WebAuthn over localhost must not set Secure');
 
-    const db = new pg.Client({ connectionString: bootstrapDsn });
+    db = new pg.Client({ connectionString: bootstrapDsn });
     await db.connect();
     t.after(async () => {
       await db.end().catch(() => undefined);
