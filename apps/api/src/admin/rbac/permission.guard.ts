@@ -10,6 +10,7 @@ import {
   applyDecorators,
 } from '@nestjs/common';
 import type { Permission } from '@orvynd/core';
+import { randomUUID } from 'node:crypto';
 
 import { AccessControlService } from './access-control.service.js';
 import {
@@ -24,7 +25,7 @@ export const PERMISSION_METADATA = 'orvynd:required-permissions';
 export const RequirePermissions = (...required: readonly Permission[]) => SetMetadata(PERMISSION_METADATA, required);
 
 export function correlationId(value: string | undefined): string {
-  return value && /^[A-Za-z0-9._:-]{8,128}$/.test(value) ? value : 'rbac-request';
+  return value && /^[A-Za-z0-9._:-]{8,128}$/.test(value) ? value : randomUUID();
 }
 
 export const OBJECT_PERMISSION_METADATA = 'orvynd:object-permission';

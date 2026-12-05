@@ -1,0 +1,21 @@
+
+$ pnpm test:phase09:integration
+$ node --test scripts/tests/phase09-integration.test.mjs
+phase09-integration: docker=29.6.1 skip=no
+phase09-integration: images=5 containers=5 networks=4 volumes=0
+runtime-composition: separate entrypoints, images, env, networks and resource limits PASS
+secrets: per-runtime mount sets, cross-mount absence and sentinel non-disclosure PASS
+runtime-composition: foreign module/entrypoint absence and read-only filesystems PASS
+runtime assets: standalone public theme bootstrap is served by both web runtimes
+network: intra-runtime health paths reachable; all cross-runtime probes blocked
+worker: no runtime-owned or non-loopback HTTP listener and no public/admin network
+phase09-integration: PASS
+Ô£ö five runtime images enforce composition, env, filesystem, secret and network isolation (259585.0783ms)
+Ôä╣ tests 1
+Ôä╣ suites 0
+Ôä╣ pass 1
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 260198.1421

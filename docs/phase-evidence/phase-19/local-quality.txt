@@ -1,0 +1,2526 @@
+
+$ pnpm lint
+$ eslint . --max-warnings=0
+
+$ pnpm typecheck
+$ turbo run typecheck
+
+   ÔÇó turbo 2.11.13
+   ÔÇó Packages in scope: @orvynd/admin, @orvynd/api, @orvynd/config, @orvynd/content, @orvynd/contracts, @orvynd/core, @orvynd/database, @orvynd/i18n, @orvynd/ui, @orvynd/web, @orvynd/worker
+   ÔÇó Running typecheck in 11 packages
+   ÔÇó Remote caching disabled, using shared worktree cache
+
+@orvynd/content:build: cache hit, replaying logs 004e7d10fab26fae
+@orvynd/content:build: $ tsc -p tsconfig.build.json
+@orvynd/contracts:build: cache hit, replaying logs 4f6eaa4eab030546
+@orvynd/config:build: cache hit, replaying logs 642aefd2b0e108f5
+@orvynd/contracts:build: $ tsc -p tsconfig.build.json
+@orvynd/config:build: $ tsc -p tsconfig.build.json
+@orvynd/content:typecheck: cache hit, replaying logs d66fdcd83bda6182
+@orvynd/content:typecheck: $ tsc --noEmit -p tsconfig.json
+@orvynd/contracts:typecheck: cache hit, replaying logs 0d1c3498465e25d4
+@orvynd/ui:build: cache hit, replaying logs d54bf35ccbff1499
+@orvynd/contracts:typecheck: $ tsc --noEmit -p tsconfig.json
+@orvynd/config:typecheck: cache hit, replaying logs 7b244fba53e2ea83
+@orvynd/ui:build: $ tsc -p tsconfig.build.json
+@orvynd/config:typecheck: $ tsc --noEmit -p tsconfig.json
+@orvynd/core:build: cache hit, replaying logs d17ace3d35bf4cf7
+@orvynd/core:build: $ tsc -p tsconfig.build.json
+@orvynd/i18n:build: cache hit, replaying logs 7281c6e910241cdd
+@orvynd/ui:typecheck: cache hit, replaying logs 3f8b7feac4aba311
+@orvynd/i18n:build: $ tsc -p tsconfig.build.json && node scripts/copy-messages.mjs
+@orvynd/i18n:build: Emitted 2 i18n catalogs to dist/messages.
+@orvynd/worker:build: cache hit, replaying logs cc5792e51f0bda8d
+@orvynd/ui:typecheck: $ tsc --noEmit -p tsconfig.json
+@orvynd/worker:build: $ tsc -p tsconfig.build.json
+@orvynd/database:build: cache miss, executing 5decb65bd1cf6415
+@orvynd/core:typecheck: cache hit, replaying logs 487f78bc92cff6a1
+@orvynd/core:typecheck: $ tsc --noEmit -p tsconfig.json
+@orvynd/i18n:typecheck: cache hit, replaying logs 36424500185e211b
+@orvynd/i18n:typecheck: $ tsc --noEmit -p tsconfig.json
+@orvynd/worker:typecheck: cache hit, replaying logs f0e1f6ae1cae76b7
+@orvynd/worker:typecheck: $ tsc --noEmit -p tsconfig.json
+@orvynd/web:build: cache hit, replaying logs a65860bd278487b3
+@orvynd/web:build: $ next build
+@orvynd/web:build: Ôû▓ Next.js 16.5.0 (Turbopack)
+@orvynd/web:build: Ô£ô Running next.config.ts took 106ms
+@orvynd/web:build: - Experiments (use with caution):
+@orvynd/web:build:   Ô£ô globalNotFound
+@orvynd/web:build: 
+@orvynd/web:build:   Creating an optimized production build ...
+@orvynd/web:build: Ô£ô Compiled successfully in 4.3s
+@orvynd/web:build:   Running TypeScript ...
+@orvynd/web:build:   Finished TypeScript in 6.0s ...
+@orvynd/web:build:   Collecting page data using 7 workers ...
+@orvynd/web:build:   Generating static pages using 7 workers (0/4) ...
+@orvynd/web:build:   Generating static pages using 7 workers (1/4) 
+@orvynd/web:build:   Generating static pages using 7 workers (2/4) 
+@orvynd/web:build:   Generating static pages using 7 workers (3/4) 
+@orvynd/web:build: Ô£ô Generating static pages using 7 workers (4/4) in 380ms
+@orvynd/web:build:   Finalizing page optimization ...
+@orvynd/web:build: 
+@orvynd/web:build: Route (app)
+@orvynd/web:build: Ôöî ãÆ /_not-found
+@orvynd/web:build: Ôö£   /[locale]
+@orvynd/web:build: Ôöé Ôö£ ÔùÅ /en
+@orvynd/web:build: Ôöé Ôöö ÔùÅ /tr
+@orvynd/web:build: Ôö£ ãÆ /diagnostics/client-ip
+@orvynd/web:build: Ôö£ ãÆ /ui-preview
+@orvynd/web:build: Ôöö ãÆ /ui-preview/modules
+@orvynd/web:build: 
+@orvynd/web:build: 
+@orvynd/web:build: ãÆ Proxy (Middleware)
+@orvynd/web:build: 
+@orvynd/web:build: ÔùÅ  (SSG)      prerendered as static HTML (uses generateStaticParams)
+@orvynd/web:build: ãÆ  (Dynamic)  server-rendered on demand
+@orvynd/web:build: 
+@orvynd/web:typecheck: cache hit, replaying logs acd9fa71477a1b24
+@orvynd/web:typecheck: $ tsc --noEmit -p tsconfig.json
+@orvynd/admin:build: cache hit, replaying logs 97a254f326e4dd02
+@orvynd/admin:build: $ next build
+@orvynd/admin:build: Ôû▓ Next.js 16.5.0 (Turbopack)
+@orvynd/admin:build: Ô£ô Running next.config.ts took 66ms
+@orvynd/admin:build: 
+@orvynd/admin:build:   Creating an optimized production build ...
+@orvynd/admin:build: Ô£ô Compiled successfully in 640ms
+@orvynd/admin:build:   Running TypeScript ...
+@orvynd/admin:build:   Finished TypeScript in 5.3s ...
+@orvynd/admin:build:   Collecting page data using 10 workers ...
+@orvynd/admin:build:   Generating static pages using 10 workers (0/8) ...
+@orvynd/admin:build:   Generating static pages using 10 workers (2/8) 
+@orvynd/admin:build:   Generating static pages using 10 workers (4/8) 
+@orvynd/admin:build:   Generating static pages using 10 workers (6/8) 
+@orvynd/admin:build: Ô£ô Generating static pages using 10 workers (8/8) in 897ms
+@orvynd/admin:build:   Finalizing page optimization ...
+@orvynd/admin:build: 
+@orvynd/admin:build: Route (app)
+@orvynd/admin:build: Ôöî Ôùï /
+@orvynd/admin:build: Ôö£ Ôùï /_not-found
+@orvynd/admin:build: Ôö£ Ôùï /access
+@orvynd/admin:build: Ôö£ Ôùï /login
+@orvynd/admin:build: Ôö£ Ôùï /security
+@orvynd/admin:build: Ôö£ Ôùï /setup
+@orvynd/admin:build: Ôö£ Ôùï /system
+@orvynd/admin:build: Ôöö ãÆ /ui-preview
+@orvynd/admin:build: 
+@orvynd/admin:build: 
+@orvynd/admin:build: Ôùï  (Static)   prerendered as static content
+@orvynd/admin:build: ãÆ  (Dynamic)  server-rendered on demand
+@orvynd/admin:build: 
+@orvynd/admin:typecheck: cache hit, replaying logs 014ec170dc70c5a9
+@orvynd/admin:typecheck: $ tsc --noEmit -p tsconfig.json
+@orvynd/database:build: $ tsc -p tsconfig.build.json
+@orvynd/database:typecheck: cache miss, executing acf518cda24cba06
+@orvynd/api:build: cache miss, executing 8f71a3b5d9abdd1b
+@orvynd/database:typecheck: $ tsc --noEmit -p tsconfig.json
+@orvynd/api:build: $ tsc -p tsconfig.build.json
+@orvynd/api:typecheck: cache miss, executing b1e7737781bca110
+@orvynd/api:typecheck: $ tsc --noEmit -p tsconfig.json
+
+ Tasks:    22 successful, 22 total
+Cached:    18 cached, 22 total
+  Time:    11.487s 
+
+
+$ pnpm test
+$ turbo run test && pnpm test:boundaries && pnpm test:ci
+
+   ÔÇó turbo 2.11.13
+   ÔÇó Packages in scope: @orvynd/admin, @orvynd/api, @orvynd/config, @orvynd/content, @orvynd/contracts, @orvynd/core, @orvynd/database, @orvynd/i18n, @orvynd/ui, @orvynd/web, @orvynd/worker
+   ÔÇó Running test in 11 packages
+   ÔÇó Remote caching disabled, using shared worktree cache
+
+@orvynd/config:build: cache hit, replaying logs 642aefd2b0e108f5
+@orvynd/config:build: $ tsc -p tsconfig.build.json
+@orvynd/contracts:build: cache hit, replaying logs 4f6eaa4eab030546
+@orvynd/contracts:build: $ tsc -p tsconfig.build.json
+@orvynd/content:build: cache hit, replaying logs 004e7d10fab26fae
+@orvynd/content:build: $ tsc -p tsconfig.build.json
+@orvynd/config:test: cache hit, replaying logs 874cd52d0a6d9a78
+@orvynd/config:test: $ vitest run
+@orvynd/config:test: 
+@orvynd/config:test:  RUN  v5.1.2 C:/Users/omurk/Downloads/OrvyndWEB/packages/config
+@orvynd/config:test: 
+@orvynd/config:test: 
+@orvynd/config:test:  Test Files  1 passed (1)
+@orvynd/config:test:       Tests  12 passed (12)
+@orvynd/config:test:    Start at  16:09:02
+@orvynd/config:test:    Duration  677ms (tests 52%, transform 25%, import 20%, worker 2%)
+@orvynd/config:test: 
+@orvynd/ui:build: cache hit, replaying logs d54bf35ccbff1499
+@orvynd/core:build: cache hit, replaying logs d17ace3d35bf4cf7
+@orvynd/ui:build: $ tsc -p tsconfig.build.json
+@orvynd/core:build: $ tsc -p tsconfig.build.json
+@orvynd/i18n:build: cache hit, replaying logs 7281c6e910241cdd
+@orvynd/ui:test: cache hit, replaying logs 26715fd13f6fac2f
+@orvynd/worker:build: cache hit, replaying logs cc5792e51f0bda8d
+@orvynd/i18n:build: $ tsc -p tsconfig.build.json && node scripts/copy-messages.mjs
+@orvynd/i18n:build: Emitted 2 i18n catalogs to dist/messages.
+@orvynd/ui:test: $ vitest run
+@orvynd/ui:test: 
+@orvynd/ui:test:  RUN  v5.1.2 C:/Users/omurk/Downloads/OrvyndWEB/packages/ui
+@orvynd/ui:test: 
+@orvynd/ui:test: 
+@orvynd/ui:test:  Test Files  2 passed (2)
+@orvynd/ui:test:       Tests  11 passed (11)
+@orvynd/ui:test:    Start at  19:23:41
+@orvynd/ui:test:    Duration  653ms (transform 49%, import 44%, tests 3%, worker 3%)
+@orvynd/ui:test: 
+@orvynd/worker:build: $ tsc -p tsconfig.build.json
+@orvynd/core:test: cache hit, replaying logs e722dc1e687cb74f
+@orvynd/i18n:test: cache hit, replaying logs a8cefe3a0e4aac27
+@orvynd/core:test: $ vitest run
+@orvynd/core:test: 
+@orvynd/core:test:  RUN  v5.1.2 C:/Users/omurk/Downloads/OrvyndWEB-phase19/packages/core
+@orvynd/core:test: 
+@orvynd/core:test: 
+@orvynd/core:test:  Test Files  6 passed (6)
+@orvynd/core:test:       Tests  37 passed (37)
+@orvynd/core:test:    Start at  22:03:22
+@orvynd/core:test:    Duration  680ms (transform 42%, import 40%, tests 10%, worker 9%)
+@orvynd/core:test: 
+@orvynd/i18n:test: $ vitest run
+@orvynd/i18n:test: 
+@orvynd/i18n:test:  RUN  v5.1.2 C:/Users/omurk/Downloads/OrvyndWEB/packages/i18n
+@orvynd/i18n:test: 
+@orvynd/i18n:test: 
+@orvynd/i18n:test:  Test Files  1 passed (1)
+@orvynd/i18n:test:       Tests  14 passed (14)
+@orvynd/i18n:test:    Start at  19:56:02
+@orvynd/i18n:test:    Duration  365ms (tests 36%, import 34%, transform 23%, worker 6%)
+@orvynd/i18n:test: 
+@orvynd/database:build: cache hit, replaying logs 5decb65bd1cf6415
+@orvynd/database:build: $ tsc -p tsconfig.build.json
+@orvynd/database:test: cache miss, executing 47d4788a5181547f
+@orvynd/api:build: cache hit, replaying logs 8f71a3b5d9abdd1b
+@orvynd/api:build: $ tsc -p tsconfig.build.json
+@orvynd/api:test: cache miss, executing ff4cd140bc7776a3
+@orvynd/web:build: cache hit, replaying logs a65860bd278487b3
+@orvynd/web:build: $ next build
+@orvynd/web:build: Ôû▓ Next.js 16.5.0 (Turbopack)
+@orvynd/web:build: Ô£ô Running next.config.ts took 106ms
+@orvynd/web:build: - Experiments (use with caution):
+@orvynd/web:build:   Ô£ô globalNotFound
+@orvynd/web:build: 
+@orvynd/web:build:   Creating an optimized production build ...
+@orvynd/web:build: Ô£ô Compiled successfully in 4.3s
+@orvynd/web:build:   Running TypeScript ...
+@orvynd/web:build:   Finished TypeScript in 6.0s ...
+@orvynd/web:build:   Collecting page data using 7 workers ...
+@orvynd/web:build:   Generating static pages using 7 workers (0/4) ...
+@orvynd/web:build:   Generating static pages using 7 workers (1/4) 
+@orvynd/web:build:   Generating static pages using 7 workers (2/4) 
+@orvynd/web:build:   Generating static pages using 7 workers (3/4) 
+@orvynd/web:build: Ô£ô Generating static pages using 7 workers (4/4) in 380ms
+@orvynd/web:build:   Finalizing page optimization ...
+@orvynd/web:build: 
+@orvynd/web:build: Route (app)
+@orvynd/web:build: Ôöî ãÆ /_not-found
+@orvynd/web:build: Ôö£   /[locale]
+@orvynd/web:build: Ôöé Ôö£ ÔùÅ /en
+@orvynd/web:build: Ôöé Ôöö ÔùÅ /tr
+@orvynd/web:build: Ôö£ ãÆ /diagnostics/client-ip
+@orvynd/web:build: Ôö£ ãÆ /ui-preview
+@orvynd/web:build: Ôöö ãÆ /ui-preview/modules
+@orvynd/web:build: 
+@orvynd/web:build: 
+@orvynd/web:build: ãÆ Proxy (Middleware)
+@orvynd/web:build: 
+@orvynd/web:build: ÔùÅ  (SSG)      prerendered as static HTML (uses generateStaticParams)
+@orvynd/web:build: ãÆ  (Dynamic)  server-rendered on demand
+@orvynd/web:build: 
+@orvynd/admin:build: cache hit, replaying logs 97a254f326e4dd02
+@orvynd/admin:build: $ next build
+@orvynd/admin:build: Ôû▓ Next.js 16.5.0 (Turbopack)
+@orvynd/admin:build: Ô£ô Running next.config.ts took 66ms
+@orvynd/admin:build: 
+@orvynd/admin:build:   Creating an optimized production build ...
+@orvynd/admin:build: Ô£ô Compiled successfully in 640ms
+@orvynd/admin:build:   Running TypeScript ...
+@orvynd/admin:build:   Finished TypeScript in 5.3s ...
+@orvynd/admin:build:   Collecting page data using 10 workers ...
+@orvynd/admin:build:   Generating static pages using 10 workers (0/8) ...
+@orvynd/admin:build:   Generating static pages using 10 workers (2/8) 
+@orvynd/admin:build:   Generating static pages using 10 workers (4/8) 
+@orvynd/admin:build:   Generating static pages using 10 workers (6/8) 
+@orvynd/admin:build: Ô£ô Generating static pages using 10 workers (8/8) in 897ms
+@orvynd/admin:build:   Finalizing page optimization ...
+@orvynd/admin:build: 
+@orvynd/admin:build: Route (app)
+@orvynd/admin:build: Ôöî Ôùï /
+@orvynd/admin:build: Ôö£ Ôùï /_not-found
+@orvynd/admin:build: Ôö£ Ôùï /access
+@orvynd/admin:build: Ôö£ Ôùï /login
+@orvynd/admin:build: Ôö£ Ôùï /security
+@orvynd/admin:build: Ôö£ Ôùï /setup
+@orvynd/admin:build: Ôö£ Ôùï /system
+@orvynd/admin:build: Ôöö ãÆ /ui-preview
+@orvynd/admin:build: 
+@orvynd/admin:build: 
+@orvynd/admin:build: Ôùï  (Static)   prerendered as static content
+@orvynd/admin:build: ãÆ  (Dynamic)  server-rendered on demand
+@orvynd/admin:build: 
+@orvynd/database:test: $ vitest run
+@orvynd/api:test: $ vitest run
+@orvynd/database:test: 
+@orvynd/database:test:  RUN  v5.1.2 C:/Users/omurk/Downloads/OrvyndWEB-phase19/packages/database
+@orvynd/database:test: 
+@orvynd/api:test: 
+@orvynd/api:test:  RUN  v5.1.2 C:/Users/omurk/Downloads/OrvyndWEB-phase19/apps/api
+@orvynd/api:test: 
+@orvynd/database:test: 
+@orvynd/database:test:  Test Files  1 passed (1)
+@orvynd/database:test:       Tests  6 passed (6)
+@orvynd/database:test:    Start at  22:04:58
+@orvynd/database:test:    Duration  344ms (import 52%, transform 21%, tests 14%, worker 13%)
+@orvynd/database:test: 
+@orvynd/api:test: 
+@orvynd/api:test:  Test Files  3 passed (3)
+@orvynd/api:test:       Tests  10 passed (10)
+@orvynd/api:test:    Start at  22:04:58
+@orvynd/api:test:    Duration  365ms (import 37%, tests 30%, transform 20%, worker 13%)
+@orvynd/api:test: 
+
+ Tasks:    17 successful, 17 total
+Cached:    15 cached, 17 total
+  Time:    2.386s 
+
+$ node --test scripts/tests/boundaries.test.mjs
+Ô£ö workspace boundary graph is valid (272.9139ms)
+Ô£ö public and admin applications cannot acquire database or Nest runtime dependencies (0.2779ms)
+Ô£ö worker cannot acquire public UI or HTTP server dependencies (0.1284ms)
+Ô£ö api cannot acquire Next.js UI dependencies (0.1008ms)
+Ô£ö public and admin entrypoints reject cross-entry imports (0.1299ms)
+Ô£ö scanner rejects undeclared, forbidden and cross-entry imports in a fixture (44.9191ms)
+Ôä╣ tests 6
+Ôä╣ suites 0
+Ôä╣ pass 6
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 690.4934
+$ node scripts/verify-ci-config.mjs && node --test scripts/tests/ci-*.test.mjs && pnpm test:security
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "CI configuration contract",
+      "status": "PASS",
+      "requiredQualityCommands": 33,
+      "requiredStatusChecks": 4,
+      "pinnedActionReferences": 12
+    }
+  ],
+  "violations": []
+}
+Ô£ö checked-in CI configuration satisfies the quality gate contract (1.8256ms)
+Ô£ö mutable action references are rejected (0.8776ms)
+Ô£ö an exact cache hit gate cannot be removed without detection (0.669ms)
+Ô£ö offline cache verification and lockfile drift checks are mandatory (0.6402ms)
+Ô£ö a required quality command cannot be silently omitted (0.6258ms)
+Ô£ö admin bypass and mutable CodeQL references are rejected (0.5557ms)
+Ô£ö branch protection cannot drift from the actual job check names (0.4528ms)
+Ô£ö format gate rejects a deliberate formatting defect (919.8413ms)
+Ô£ö lint gate rejects a deliberate lint defect (1842.4545ms)
+Ô£ö typecheck gate rejects a deliberate type defect (1547.8447ms)
+Ô£ö unit test gate rejects a deliberate failing test (1383.2294ms)
+Ô£ö frozen-lockfile install rejects manifest and lockfile drift (741.6359ms)
+Ô£ö workspace secret scan passes without exposing matched values (417.8846ms)
+Ô£ö secret scanner detects a private key fixture without returning its contents (8.6972ms)
+Ô£ö benign environment examples and binary files do not create findings (6.1029ms)
+Ôä╣ tests 15
+Ôä╣ suites 0
+Ôä╣ pass 15
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 6567.838
+$ node scripts/verify-security-architecture.mjs && node --test scripts/tests/security-architecture.test.mjs scripts/tests/phase05-hardening.test.mjs scripts/tests/phase06-network.test.mjs scripts/tests/old-workload-decommission.test.mjs scripts/tests/phase08-data.test.mjs && pnpm test:phase09 && pnpm test:phase10 && pnpm test:phase11 && pnpm test:phase12 && pnpm test:phase13 && pnpm test:phase14 && pnpm test:phase15 && pnpm test:phase16 && pnpm test:phase17 && pnpm test:phase18 && pnpm test:phase19
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "schema and review status",
+      "status": "PASS"
+    },
+    {
+      "name": "unique ADR identifiers and areas",
+      "status": "PASS"
+    },
+    {
+      "name": "all required decision areas have an ADR",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-002 document exists",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-002 contains ## Ba─şlam",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-002 contains ## Karar",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-002 contains ## De─şerlendirilen alternatifler",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-002 contains ## G├╝venlik invariants",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-002 contains ## Do─şrulama",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-002 contains ## Sonu├ğ ve rollback",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-004 document exists",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-004 contains ## Ba─şlam",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-004 contains ## Karar",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-004 contains ## De─şerlendirilen alternatifler",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-004 contains ## G├╝venlik invariants",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-004 contains ## Do─şrulama",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-004 contains ## Sonu├ğ ve rollback",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-009 document exists",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-009 contains ## Ba─şlam",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-009 contains ## Karar",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-009 contains ## De─şerlendirilen alternatifler",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-009 contains ## G├╝venlik invariants",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-009 contains ## Do─şrulama",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-009 contains ## Sonu├ğ ve rollback",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-013 document exists",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-013 contains ## Ba─şlam",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-013 contains ## Karar",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-013 contains ## De─şerlendirilen alternatifler",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-013 contains ## G├╝venlik invariants",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-013 contains ## Do─şrulama",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-013 contains ## Sonu├ğ ve rollback",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-015 document exists",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-015 contains ## Ba─şlam",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-015 contains ## Karar",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-015 contains ## De─şerlendirilen alternatifler",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-015 contains ## G├╝venlik invariants",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-015 contains ## Do─şrulama",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-015 contains ## Sonu├ğ ve rollback",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-016 document exists",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-016 contains ## Ba─şlam",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-016 contains ## Karar",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-016 contains ## De─şerlendirilen alternatifler",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-016 contains ## G├╝venlik invariants",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-016 contains ## Do─şrulama",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-016 contains ## Sonu├ğ ve rollback",
+      "status": "PASS"
+    },
+    {
+      "name": "public runtime isolation",
+      "status": "PASS"
+    },
+    {
+      "name": "admin runtime isolation",
+      "status": "PASS"
+    },
+    {
+      "name": "worker job boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "database role and audit boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit Caddy bindings",
+      "status": "PASS"
+    },
+    {
+      "name": "private admin URL and WebAuthn origin",
+      "status": "PASS"
+    },
+    {
+      "name": "no Tailscale SSH or public emergency fallback",
+      "status": "PASS"
+    },
+    {
+      "name": "Cloudflare token hardening gate",
+      "status": "PASS"
+    },
+    {
+      "name": "dual Caddy boot test required",
+      "status": "PASS"
+    },
+    {
+      "name": "safe runtime content",
+      "status": "PASS"
+    },
+    {
+      "name": "test environment isolation",
+      "status": "PASS"
+    },
+    {
+      "name": "secret and recovery credential boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "heartbeat creation-time freshness",
+      "status": "PASS"
+    },
+    {
+      "name": "emergency CLI boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "incident fail-closed release decisions",
+      "status": "PASS"
+    },
+    {
+      "name": "unique threat identifiers",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-01 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-01 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-02 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-02 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-03 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-03 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-04 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-04 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-05 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-05 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-06 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-06 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-07 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-07 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-08 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-08 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-09 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-09 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-10 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-10 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-11 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-11 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-12 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-12 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-13 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-13 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-14 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-14 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-15 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-15 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "all STRIDE categories covered",
+      "status": "PASS"
+    },
+    {
+      "name": "all required trust boundaries present",
+      "status": "PASS"
+    },
+    {
+      "name": "TB-01 threats",
+      "status": "PASS"
+    },
+    {
+      "name": "TB-02 threats",
+      "status": "PASS"
+    },
+    {
+      "name": "TB-03 threats",
+      "status": "PASS"
+    },
+    {
+      "name": "TB-04 threats",
+      "status": "PASS"
+    },
+    {
+      "name": "TB-05 threats",
+      "status": "PASS"
+    },
+    {
+      "name": "TB-06 threats",
+      "status": "PASS"
+    },
+    {
+      "name": "TB-07 threats",
+      "status": "PASS"
+    },
+    {
+      "name": "TB-08 threats",
+      "status": "PASS"
+    },
+    {
+      "name": "TB-09 threats",
+      "status": "PASS"
+    },
+    {
+      "name": "TB-10 threats",
+      "status": "PASS"
+    },
+    {
+      "name": "TB-11 threats",
+      "status": "PASS"
+    },
+    {
+      "name": "no orphan threats",
+      "status": "PASS"
+    },
+    {
+      "name": "risk register present",
+      "status": "PASS"
+    },
+    {
+      "name": "RISK-01 residual risk",
+      "status": "PASS"
+    },
+    {
+      "name": "RISK-02 residual risk",
+      "status": "PASS"
+    },
+    {
+      "name": "RISK-03 residual risk",
+      "status": "PASS"
+    },
+    {
+      "name": "RISK-04 residual risk",
+      "status": "PASS"
+    },
+    {
+      "name": "RISK-05 residual risk",
+      "status": "PASS"
+    },
+    {
+      "name": "RISK-06 residual risk",
+      "status": "PASS"
+    },
+    {
+      "name": "RISK-07 residual risk",
+      "status": "PASS"
+    },
+    {
+      "name": "RISK-08 residual risk",
+      "status": "PASS"
+    },
+    {
+      "name": "RISK-09 residual risk",
+      "status": "PASS"
+    },
+    {
+      "name": "RISK-10 residual risk",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references ADR-002",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references ADR-004",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references ADR-009",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references ADR-013",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references ADR-015",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references ADR-016",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-01",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-02",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-03",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-04",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-05",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-06",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-07",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-08",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-09",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-10",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-11",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-12",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-13",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-14",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-15",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references TB-01",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references TB-02",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references TB-03",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references TB-04",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references TB-05",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references TB-06",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references TB-07",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references TB-08",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references TB-09",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references TB-10",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references TB-11",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references RISK-01",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references RISK-02",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references RISK-03",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references RISK-04",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references RISK-05",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references RISK-06",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references RISK-07",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references RISK-08",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references RISK-09",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references RISK-10",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model declares residual implementation boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "security documentation internal links",
+      "status": "PASS"
+    }
+  ],
+  "counts": {
+    "adrs": 6,
+    "trustBoundaries": 11,
+    "threats": 15,
+    "risks": 10,
+    "strideCategories": 6
+  },
+  "violations": []
+}
+Ô£ö decommission script pins the exact owner-approved resource allowlist (1.689ms)
+Ô£ö decommission script refuses wildcard, prune and compose-down removal (0.9085ms)
+Ô£ö destructive execution is gated by owner confirmation and exact scope (0.2864ms)
+Ô£ö new platform and default Docker resources are never removal targets (0.57ms)
+Ô£ö runbook records owner decision, scope, preconditions and rollback limits (0.4194ms)
+Ô£ö fresh read-only inventory matches baseline identity and size (0.6771ms)
+Ô£ö web container image drift is documented and not silently added to scope (0.2617ms)
+Ô£ö post-decommission evidence proves exact target absence and infrastructure integrity (0.5112ms)
+Ô£ö execution log records owner gate, explicit removals and no prune (0.4484ms)
+Ô£ö post-check script is read-only (0.3955ms)
+Ô£ö phase 07 evidence and script contain no high-confidence secret (0.8974ms)
+Ô£ö Tailscale repository and signing key are pinned (1.2815ms)
+Ô£ö bootstrap credential is stdin-only, tagged and short-lived by runbook contract (0.4432ms)
+Ô£ö non-root sudo user has key-only SSH and validated sudoers (0.1818ms)
+Ô£ö SSH hardening disables root, password and forwarding before reload (0.3356ms)
+Ô£ö host firewall defaults to deny and exposes SSH only on tailscale0 (0.3069ms)
+Ô£ö firewall cutover requires owner and provider-console proof (0.1574ms)
+Ô£ö no wildcard listener or public admin fallback is introduced (0.2018ms)
+Ô£ö Caddy and CoreDNS images are immutable and the Cloudflare module is pinned (2.4925ms)
+Ô£ö Compose publishes only explicit public and Tailscale addresses (0.4177ms)
+Ô£ö every infrastructure container drops host and Linux privileges (0.3071ms)
+Ô£ö public Caddy uses explicit bind and Cloudflare-only trusted proxies (0.3085ms)
+Ô£ö private Caddy is Tailscale-only and production uses DNS-01 (0.4066ms)
+Ô£ö Cloudflare range file is the single versioned source for proxy and firewall policy (0.3603ms)
+Ô£ö private DNS is authoritative only and has no recursive forwarder (0.2192ms)
+Ô£ö DOCKER-USER is fail-closed for external traffic and keeps Docker isolation (0.251ms)
+Ô£ö Docker cannot start before the fail-closed pre-Docker firewall (0.6354ms)
+Ô£ö Tailscale private listener starts only after tailscaled and firewall (0.2821ms)
+Ô£ö production DNS-01 activation is gated by bootstrap acceptance and secret file checks (0.1904ms)
+Ô£ö isolated data project has exactly two digest-pinned services and explicit volumes (2.5112ms)
+Ô£ö data network is internal, IPv4-only and isolated from existing subnets (0.4328ms)
+Ô£ö no host port, public fallback or wildcard listener is exposed (0.353ms)
+Ô£ö container privileges, resources, health and log rotation are bounded (0.3098ms)
+Ô£ö PostgreSQL initializes with SCRAM on the PG18 persistent volume path (0.1443ms)
+Ô£ö Redis persists with AOF and RDB, no eviction, and protected bootstrap ACL (0.2538ms)
+Ô£ö production secrets are external, root-provisioned and never inlined (0.2599ms)
+Ô£ö execution is owner-gated, additive and has no prune or compose-down path (0.355ms)
+Ô£ö postcheck is read-only and verifies isolation, resources, runtime and secrets (0.4583ms)
+Ô£ö synthetic persistence probe checks both engines and cleans only its own markers (0.3019ms)
+Ô£ö ephemeral integration harness exercises the real images without touching production resources (0.3914ms)
+Ô£ö external negative evidence generator covers both public addresses and data ports (0.2796ms)
+Ô£ö baseline records no existing data resources or listeners (0.2125ms)
+Ô£ö runbook and validator preserve owner gates and production honesty (0.3101ms)
+Ô£ö phase 08 artifacts contain no high-confidence secret (0.9134ms)
+Ô£ö baseline security architecture is complete and internally consistent (20.892ms)
+Ô£ö public runtime cannot load admin modules or network (1.1181ms)
+Ô£ö public runtime cannot receive admin secrets (0.9445ms)
+Ô£ö admin runtime cannot expose public listener or webhook secret (0.971ms)
+Ô£ö worker cannot expose public HTTP (1.0618ms)
+Ô£ö runtime audit writes remain append-only (0.9042ms)
+Ô£ö admin wildcard bind and fallback are rejected (0.621ms)
+Ô£ö public emergency admin HTTP fallback is rejected (0.9137ms)
+Ô£ö runtime MDX and raw HTML are rejected (1.2775ms)
+Ô£ö persistent production staging and production test data are rejected (0.8249ms)
+Ô£ö VDS-held GitHub write credential is rejected (0.6988ms)
+Ô£ö heartbeat receipt-time freshness is rejected (0.6631ms)
+Ô£ö emergency CLI cannot lose audit or required commands (0.6296ms)
+Ô£ö digest change cannot be treated as a locator-only rebind (0.6647ms)
+Ô£ö trust boundary cannot reference an unknown threat (0.5356ms)
+Ô£ö orphan threats are rejected (0.9445ms)
+Ô£ö invalid STRIDE category is rejected (0.8028ms)
+Ô£ö High or Critical residual risk is rejected (0.6568ms)
+Ô£ö missing ADR section is rejected (0.6589ms)
+Ô£ö missing required decision area is rejected (0.7909ms)
+Ôä╣ tests 64
+Ôä╣ suites 0
+Ôä╣ pass 64
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 287.4098
+$ node --test scripts/tests/phase09-runtime.test.mjs
+Ô£ö runtime Compose contains exactly the five isolated application services (2.5238ms)
+Ô£ö only the worker egress network has outbound access and every network is IPv4-only (0.3189ms)
+Ô£ö secret distribution is least privilege and never inline (0.5337ms)
+Ô£ö runtime env files contain only identity, listener and non-secret routing settings (6.5426ms)
+Ô£ö API builds emit separate public and admin production filesystems (1.5616ms)
+Ô£ö each API composition owns only its own health surface (2.6603ms)
+Ô£ö Docker targets are digest-pinned, non-root and copy only their runtime composition (0.9251ms)
+Ô£ö Next standalone output is isolated to the owning application (1.4057ms)
+Ô£ö ephemeral integration harness exercises build, mount, env, filesystem and network negatives (0.4352ms)
+Ô£ö phase 09 runtime artifacts contain no high-confidence secret (5.5133ms)
+Ôä╣ tests 10
+Ôä╣ suites 0
+Ôä╣ pass 10
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 207.5981
+$ node --test scripts/tests/phase10-runtime.test.mjs
+Ô£ö runtime config is file-only, identity-bound and fail-fast (2.3008ms)
+Ô£ö backend runtimes alone receive data-network access and file-backed DSNs (0.4912ms)
+Ô£ö database package has pinned migration tooling and separate command entrypoints (0.2564ms)
+Ô£ö migration, runtime and backup PostgreSQL roles are explicit and bounded (0.2543ms)
+Ô£ö schema migrations grant least privilege and make audit append-only in depth (0.3501ms)
+Ô£ö Redis ACL rendering uses verifiers, default-deny and per-runtime key spaces (0.194ms)
+Ô£ö migration jobs are isolated, non-root and use external file secrets only (1.1094ms)
+Ô£ö ephemeral integration exercises fresh/upgrade migrations, role denial and Redis ACLs (0.283ms)
+Ôä╣ tests 8
+Ôä╣ suites 0
+Ôä╣ pass 8
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 211.0966
+$ node --test scripts/tests/phase11-runtime.test.mjs
+Ô£ö UI package exports browser primitives and a static token stylesheet (0.9196ms)
+Ô£ö dark/light semantic tokens cover color, typography, spacing, radius, shadow, motion and z-index (0.3458ms)
+Ô£ö theme persistence is external, strict and does not rely on inline runtime script (0.9084ms)
+Ô£ö form and dialog primitives expose accessible semantics and keyboard containment (0.2581ms)
+Ô£ö both applications consume the shared UI without changing their runtime identity (0.2414ms)
+Ô£ö runtime images include the external theme bootstrap from public assets (0.2494ms)
+Ô£ö UI test surfaces are explicitly gated, dynamic and noindex (0.1513ms)
+Ô£ö browser suite covers visual, axe, theme, form, dialog and reduced-motion checks (0.1972ms)
+Ô£ö phase 11 commands, CI gates and generated artifacts are registered (0.4262ms)
+Ô£ö integration wrapper refuses silent snapshot updates and reports verified counts (0.3174ms)
+Ôä╣ tests 10
+Ôä╣ suites 0
+Ôä╣ pass 10
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 209.9513
+$ node --test scripts/tests/phase12-runtime.test.mjs
+Ô£ö public layout composes a branded responsive header, navigation and footer (1.5989ms)
+Ô£ö responsive CSS covers desktop, mobile, visible focus, motion and 44px targets (0.528ms)
+Ô£ö home is a real public landing surface rather than a preview placeholder (0.205ms)
+Ô£ö 404 is branded, noindex and reachable through the site frame (0.2244ms)
+Ô£ö canonical client IP parsing is strict, framework-free and ignores browser forwarding headers (0.4623ms)
+Ô£ö Caddy overwrites forwarding headers with its trusted canonical client IP (0.3995ms)
+Ô£ö diagnostics are gated, no-store, noindex and only consume the canonical header (0.2686ms)
+Ô£ö browser and proxy suites cover shell, 404, visual, axe and spoofing behavior (0.2577ms)
+Ô£ö phase 12 commands and CI quality gates are registered (0.463ms)
+Ôä╣ tests 9
+Ôä╣ suites 0
+Ôä╣ pass 9
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 224.9646
+$ node --test scripts/tests/phase13-runtime.test.mjs
+Ô£ö private admin shell exposes semantic navigation, skip link, theme and mobile disclosure (1.4164ms)
+Ô£ö admin pages describe private boundaries without fake authentication or telemetry (0.2926ms)
+Ô£ö admin not-found keeps the private shell and noindex metadata (0.1849ms)
+Ô£ö private Caddy routes UI and admin API only through the Tailscale-bound listener (0.2451ms)
+Ô£ö public Caddy and public application have no admin hostname, route or emergency fallback (0.1798ms)
+Ô£ö runtime and infrastructure compose files expose no public admin port or network (0.8741ms)
+Ô£ö private proxy replaces every caller-supplied forwarding identity header (0.1189ms)
+Ô£ö browser and proxy suites cover the private shell, 404, axe, responsive and public-negative checks (0.1404ms)
+Ô£ö phase 13 commands and CI quality gates are registered (0.1644ms)
+Ôä╣ tests 9
+Ôä╣ suites 0
+Ôä╣ pass 9
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 213.1114
+$ pnpm --filter @orvynd/i18n build && node --test scripts/tests/phase14-runtime.test.mjs
+$ tsc -p tsconfig.build.json && node scripts/copy-messages.mjs
+Emitted 2 i18n catalogs to dist/messages.
+Ô£ö Git-based ICU i18n package has strict catalogs, routing-safe exports and emitted JSON assets (2.2587ms)
+Ô£ö locale negotiation, fallback, plurals and missing-key behavior are unit tested (0.4215ms)
+Ô£ö proxy localizes only safe public paths and never cached-negotiates across visitors (0.2564ms)
+Ô£ö publication, localized layouts and alternates exclude unpublished locales (0.4789ms)
+Ô£ö localized 404 handling is branded, noindex and does not turn unknown routes into soft redirects (0.2241ms)
+Ô£ö standalone runtime builds and verifies the localized route and emitted catalogs (0.148ms)
+Ô£ö phase 14 commands and CI quality gates are registered (0.211ms)
+Ôä╣ tests 7
+Ôä╣ suites 0
+Ôä╣ pass 7
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 200.8584
+$ pnpm --filter @orvynd/core build && pnpm --filter @orvynd/i18n build && node --test scripts/tests/phase15-runtime.test.mjs
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json && node scripts/copy-messages.mjs
+Emitted 2 i18n catalogs to dist/messages.
+Ô£ö technical SEO policy is framework independent and fails closed (1.4573ms)
+Ô£ö localized metadata composes self canonical, published alternates, robots and social cards (0.3318ms)
+Ô£ö 404, utility and future machine surfaces remain non-indexable without sitemap or robots consumers (0.5422ms)
+Ô£ö SEO integration exercises indexing-disabled and explicit allow fixtures (0.2301ms)
+Ô£ö phase 15 commands and CI quality gates are registered in order (0.2133ms)
+Ôä╣ tests 5
+Ôä╣ suites 0
+Ôä╣ pass 5
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 230.1454
+$ pnpm --filter @orvynd/core build && pnpm --filter @orvynd/i18n build && node --test scripts/tests/phase16-runtime.test.mjs
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json && node scripts/copy-messages.mjs
+Emitted 2 i18n catalogs to dist/messages.
+Ô£ö module kernel is framework independent and exports states, dependencies, schedules and cache keys (1.319ms)
+Ô£ö module fixture covers all states, schedule activation, dependencies and deterministic cache keys (0.6514ms)
+Ô£ö browser and standalone fixtures verify env gating, noindex and axe coverage (0.2057ms)
+Ô£ö phase 16 commands and CI quality gates are registered in order (0.4885ms)
+Ôä╣ tests 4
+Ôä╣ suites 0
+Ôä╣ pass 4
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 177.0718
+$ node --test scripts/tests/phase17-runtime.test.mjs
+Ô£ö admin identity schema uses encrypted MFA, hashed recovery, opaque sessions and least privilege (6.0695ms)
+Ô£ö admin auth uses real WebAuthn, TOTP, recovery and rotating opaque sessions without bypass (3.892ms)
+Ô£ö public and admin runtime dependency and secret boundaries remain separated (4.7185ms)
+Ô£ö phase 10 migration gate derives head and checks privileged table boundaries (1.0252ms)
+Ô£ö admin UI keeps credentials out of browser storage and uses same-origin APIs (2.4463ms)
+Ô£ö admin container builds the database dependency and CI enforces both Phase 17 gates (1.9289ms)
+Ôä╣ tests 6
+Ôä╣ suites 0
+Ôä╣ pass 6
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 112.0193
+$ pnpm --filter @orvynd/core build && node --test scripts/tests/phase18-runtime.test.mjs
+$ tsc -p tsconfig.build.json
+Ô£ö RBAC catalog has five active launch roles and optional inactive infrastructure roles (1.7551ms)
+Ô£ö RBAC migration seeds code-reviewed catalog and preserves runtime DB boundaries (6.1965ms)
+Ô£ö RBAC APIs enforce active MFA, CSRF, global permission and object scope server-side (2.1383ms)
+Ô£ö invitation enrollment is hashed, single-use and cannot activate a service account (1.5814ms)
+Ô£ö admin access UI is permission-aware, same-origin and keeps secrets out of browser storage (2.3478ms)
+Ô£ö phase 18 has independent runtime and integration quality gates (4.2743ms)
+Ôä╣ tests 6
+Ôä╣ suites 0
+Ôä╣ pass 6
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 118.3995
+$ pnpm --filter @orvynd/core build && node --test scripts/tests/phase19-runtime.test.mjs
+$ tsc -p tsconfig.build.json
+Ô£ö audit kernel uses a reviewed action catalog, correlation validation and redacted bounded metadata (7.1637ms)
+Ô£ö migration narrows runtime inserts to columns and adds checks/indexes without weakening triggers (2.0205ms)
+Ô£ö all privileged mutation and auth audit writers use the shared append path (3.8282ms)
+Ô£ö audit read endpoint is permission guarded and keyset bounded (1.6329ms)
+Ô£ö database runtime image builds the new core dependency (2.4576ms)
+Ô£ö phase 19 commands and CI gates are registered (1.9081ms)
+Ôä╣ tests 6
+Ôä╣ suites 0
+Ôä╣ pass 6
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 124.6665
+
+$ pnpm build
+$ turbo run build
+
+   ÔÇó turbo 2.11.13
+   ÔÇó Packages in scope: @orvynd/admin, @orvynd/api, @orvynd/config, @orvynd/content, @orvynd/contracts, @orvynd/core, @orvynd/database, @orvynd/i18n, @orvynd/ui, @orvynd/web, @orvynd/worker
+   ÔÇó Running build in 11 packages
+   ÔÇó Remote caching disabled, using shared worktree cache
+
+@orvynd/content:build: cache hit, replaying logs 004e7d10fab26fae
+@orvynd/content:build: $ tsc -p tsconfig.build.json
+@orvynd/config:build: cache hit, replaying logs 642aefd2b0e108f5
+@orvynd/contracts:build: cache hit, replaying logs 4f6eaa4eab030546
+@orvynd/config:build: $ tsc -p tsconfig.build.json
+@orvynd/contracts:build: $ tsc -p tsconfig.build.json
+@orvynd/ui:build: cache hit, replaying logs d54bf35ccbff1499
+@orvynd/ui:build: $ tsc -p tsconfig.build.json
+@orvynd/worker:build: cache hit, replaying logs cc5792e51f0bda8d
+@orvynd/worker:build: $ tsc -p tsconfig.build.json
+@orvynd/i18n:build: cache hit, replaying logs 7281c6e910241cdd
+@orvynd/i18n:build: $ tsc -p tsconfig.build.json && node scripts/copy-messages.mjs
+@orvynd/i18n:build: Emitted 2 i18n catalogs to dist/messages.
+@orvynd/core:build: cache hit, replaying logs d17ace3d35bf4cf7
+@orvynd/core:build: $ tsc -p tsconfig.build.json
+@orvynd/database:build: cache hit, replaying logs 5decb65bd1cf6415
+@orvynd/database:build: $ tsc -p tsconfig.build.json
+@orvynd/api:build: cache hit, replaying logs 8f71a3b5d9abdd1b
+@orvynd/api:build: $ tsc -p tsconfig.build.json
+@orvynd/admin:build: cache hit, replaying logs 97a254f326e4dd02
+@orvynd/admin:build: $ next build
+@orvynd/admin:build: Ôû▓ Next.js 16.5.0 (Turbopack)
+@orvynd/admin:build: Ô£ô Running next.config.ts took 66ms
+@orvynd/admin:build: 
+@orvynd/admin:build:   Creating an optimized production build ...
+@orvynd/admin:build: Ô£ô Compiled successfully in 640ms
+@orvynd/admin:build:   Running TypeScript ...
+@orvynd/admin:build:   Finished TypeScript in 5.3s ...
+@orvynd/admin:build:   Collecting page data using 10 workers ...
+@orvynd/admin:build:   Generating static pages using 10 workers (0/8) ...
+@orvynd/admin:build:   Generating static pages using 10 workers (2/8) 
+@orvynd/admin:build:   Generating static pages using 10 workers (4/8) 
+@orvynd/admin:build:   Generating static pages using 10 workers (6/8) 
+@orvynd/admin:build: Ô£ô Generating static pages using 10 workers (8/8) in 897ms
+@orvynd/admin:build:   Finalizing page optimization ...
+@orvynd/admin:build: 
+@orvynd/admin:build: Route (app)
+@orvynd/admin:build: Ôöî Ôùï /
+@orvynd/admin:build: Ôö£ Ôùï /_not-found
+@orvynd/admin:build: Ôö£ Ôùï /access
+@orvynd/admin:build: Ôö£ Ôùï /login
+@orvynd/admin:build: Ôö£ Ôùï /security
+@orvynd/admin:build: Ôö£ Ôùï /setup
+@orvynd/admin:build: Ôö£ Ôùï /system
+@orvynd/admin:build: Ôöö ãÆ /ui-preview
+@orvynd/admin:build: 
+@orvynd/admin:build: 
+@orvynd/admin:build: Ôùï  (Static)   prerendered as static content
+@orvynd/admin:build: ãÆ  (Dynamic)  server-rendered on demand
+@orvynd/admin:build: 
+@orvynd/web:build: cache hit, replaying logs a65860bd278487b3
+@orvynd/web:build: $ next build
+@orvynd/web:build: Ôû▓ Next.js 16.5.0 (Turbopack)
+@orvynd/web:build: Ô£ô Running next.config.ts took 106ms
+@orvynd/web:build: - Experiments (use with caution):
+@orvynd/web:build:   Ô£ô globalNotFound
+@orvynd/web:build: 
+@orvynd/web:build:   Creating an optimized production build ...
+@orvynd/web:build: Ô£ô Compiled successfully in 4.3s
+@orvynd/web:build:   Running TypeScript ...
+@orvynd/web:build:   Finished TypeScript in 6.0s ...
+@orvynd/web:build:   Collecting page data using 7 workers ...
+@orvynd/web:build:   Generating static pages using 7 workers (0/4) ...
+@orvynd/web:build:   Generating static pages using 7 workers (1/4) 
+@orvynd/web:build:   Generating static pages using 7 workers (2/4) 
+@orvynd/web:build:   Generating static pages using 7 workers (3/4) 
+@orvynd/web:build: Ô£ô Generating static pages using 7 workers (4/4) in 380ms
+@orvynd/web:build:   Finalizing page optimization ...
+@orvynd/web:build: 
+@orvynd/web:build: Route (app)
+@orvynd/web:build: Ôöî ãÆ /_not-found
+@orvynd/web:build: Ôö£   /[locale]
+@orvynd/web:build: Ôöé Ôö£ ÔùÅ /en
+@orvynd/web:build: Ôöé Ôöö ÔùÅ /tr
+@orvynd/web:build: Ôö£ ãÆ /diagnostics/client-ip
+@orvynd/web:build: Ôö£ ãÆ /ui-preview
+@orvynd/web:build: Ôöö ãÆ /ui-preview/modules
+@orvynd/web:build: 
+@orvynd/web:build: 
+@orvynd/web:build: ãÆ Proxy (Middleware)
+@orvynd/web:build: 
+@orvynd/web:build: ÔùÅ  (SSG)      prerendered as static HTML (uses generateStaticParams)
+@orvynd/web:build: ãÆ  (Dynamic)  server-rendered on demand
+@orvynd/web:build: 
+
+ Tasks:    11 successful, 11 total
+Cached:    11 cached, 11 total
+  Time:    756ms >>> FULL TURBO
+
+
+$ pnpm format:check
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+
+$ pnpm check:secrets
+$ node scripts/check-secrets.mjs
+{
+  "status": "PASS",
+  "filesScanned": 462,
+  "skipped": [
+    {
+      "file": "packages/ui/fonts/inter-latin-wght-normal.woff2",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase11.spec.mjs/dialog-open-dark-admin-chromium-linux.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase11.spec.mjs/dialog-open-dark-admin-chromium-win32.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase11.spec.mjs/dialog-open-dark-public-chromium-linux.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase11.spec.mjs/dialog-open-dark-public-chromium-win32.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase11.spec.mjs/primitives-dark-desktop-admin-chromium-linux.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase11.spec.mjs/primitives-dark-desktop-admin-chromium-win32.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase11.spec.mjs/primitives-dark-desktop-public-chromium-linux.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase11.spec.mjs/primitives-dark-desktop-public-chromium-win32.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase11.spec.mjs/primitives-dark-mobile-admin-chromium-linux.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase11.spec.mjs/primitives-dark-mobile-admin-chromium-win32.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase11.spec.mjs/primitives-dark-mobile-public-chromium-linux.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase11.spec.mjs/primitives-dark-mobile-public-chromium-win32.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase11.spec.mjs/primitives-light-desktop-admin-chromium-linux.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase11.spec.mjs/primitives-light-desktop-admin-chromium-win32.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase11.spec.mjs/primitives-light-desktop-public-chromium-linux.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase11.spec.mjs/primitives-light-desktop-public-chromium-win32.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase11.spec.mjs/primitives-light-mobile-admin-chromium-linux.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase11.spec.mjs/primitives-light-mobile-admin-chromium-win32.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase11.spec.mjs/primitives-light-mobile-public-chromium-linux.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase11.spec.mjs/primitives-light-mobile-public-chromium-win32.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase12.spec.mjs/mobile-menu-open-dark-public-chromium-linux.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase12.spec.mjs/mobile-menu-open-dark-public-chromium-win32.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase12.spec.mjs/not-found-dark-desktop-public-chromium-linux.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase12.spec.mjs/not-found-dark-desktop-public-chromium-win32.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase12.spec.mjs/shell-dark-desktop-public-chromium-linux.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase12.spec.mjs/shell-dark-desktop-public-chromium-win32.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase12.spec.mjs/shell-dark-mobile-public-chromium-linux.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase12.spec.mjs/shell-dark-mobile-public-chromium-win32.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase12.spec.mjs/shell-light-desktop-public-chromium-linux.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase12.spec.mjs/shell-light-desktop-public-chromium-win32.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase12.spec.mjs/shell-light-mobile-public-chromium-linux.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase12.spec.mjs/shell-light-mobile-public-chromium-win32.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase13.spec.mjs/mobile-menu-open-dark-admin-chromium-linux.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase13.spec.mjs/mobile-menu-open-dark-admin-chromium-win32.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase13.spec.mjs/shell-dark-desktop-admin-chromium-linux.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase13.spec.mjs/shell-dark-desktop-admin-chromium-win32.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase13.spec.mjs/shell-dark-mobile-admin-chromium-linux.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase13.spec.mjs/shell-dark-mobile-admin-chromium-win32.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase13.spec.mjs/shell-light-desktop-admin-chromium-linux.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase13.spec.mjs/shell-light-desktop-admin-chromium-win32.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase13.spec.mjs/shell-light-mobile-admin-chromium-linux.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase13.spec.mjs/shell-light-mobile-admin-chromium-win32.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase13.spec.mjs/system-dark-desktop-admin-chromium-linux.png",
+      "reason": "binary"
+    },
+    {
+      "file": "tests/ui/__screenshots__/phase13.spec.mjs/system-dark-desktop-admin-chromium-win32.png",
+      "reason": "binary"
+    }
+  ],
+  "findings": []
+}
+
+$ pnpm check:boundaries
+$ node scripts/check-boundaries.mjs
+{
+  "status": "PASS",
+  "workspaceCount": 11,
+  "workspaces": [
+    "@orvynd/admin",
+    "@orvynd/api",
+    "@orvynd/config",
+    "@orvynd/content",
+    "@orvynd/contracts",
+    "@orvynd/core",
+    "@orvynd/database",
+    "@orvynd/i18n",
+    "@orvynd/ui",
+    "@orvynd/web",
+    "@orvynd/worker"
+  ],
+  "violations": []
+}
+
+$ pnpm test:ci
+$ node scripts/verify-ci-config.mjs && node --test scripts/tests/ci-*.test.mjs && pnpm test:security
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "CI configuration contract",
+      "status": "PASS",
+      "requiredQualityCommands": 33,
+      "requiredStatusChecks": 4,
+      "pinnedActionReferences": 12
+    }
+  ],
+  "violations": []
+}
+Ô£ö checked-in CI configuration satisfies the quality gate contract (1.6108ms)
+Ô£ö mutable action references are rejected (0.7605ms)
+Ô£ö an exact cache hit gate cannot be removed without detection (0.4673ms)
+Ô£ö offline cache verification and lockfile drift checks are mandatory (0.5871ms)
+Ô£ö a required quality command cannot be silently omitted (0.4402ms)
+Ô£ö admin bypass and mutable CodeQL references are rejected (0.4481ms)
+Ô£ö branch protection cannot drift from the actual job check names (0.385ms)
+Ô£ö format gate rejects a deliberate formatting defect (3533.3394ms)
+Ô£ö lint gate rejects a deliberate lint defect (3370.0337ms)
+Ô£ö typecheck gate rejects a deliberate type defect (3701.0813ms)
+Ô£ö unit test gate rejects a deliberate failing test (3773.9609ms)
+Ô£ö frozen-lockfile install rejects manifest and lockfile drift (849.417ms)
+Ô£ö workspace secret scan passes without exposing matched values (774.4467ms)
+Ô£ö secret scanner detects a private key fixture without returning its contents (2154.0113ms)
+Ô£ö benign environment examples and binary files do not create findings (25.7121ms)
+Ôä╣ tests 15
+Ôä╣ suites 0
+Ôä╣ pass 15
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 15379.8917
+$ node scripts/verify-security-architecture.mjs && node --test scripts/tests/security-architecture.test.mjs scripts/tests/phase05-hardening.test.mjs scripts/tests/phase06-network.test.mjs scripts/tests/old-workload-decommission.test.mjs scripts/tests/phase08-data.test.mjs && pnpm test:phase09 && pnpm test:phase10 && pnpm test:phase11 && pnpm test:phase12 && pnpm test:phase13 && pnpm test:phase14 && pnpm test:phase15 && pnpm test:phase16 && pnpm test:phase17 && pnpm test:phase18 && pnpm test:phase19
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "schema and review status",
+      "status": "PASS"
+    },
+    {
+      "name": "unique ADR identifiers and areas",
+      "status": "PASS"
+    },
+    {
+      "name": "all required decision areas have an ADR",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-002 document exists",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-002 contains ## Ba─şlam",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-002 contains ## Karar",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-002 contains ## De─şerlendirilen alternatifler",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-002 contains ## G├╝venlik invariants",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-002 contains ## Do─şrulama",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-002 contains ## Sonu├ğ ve rollback",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-004 document exists",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-004 contains ## Ba─şlam",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-004 contains ## Karar",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-004 contains ## De─şerlendirilen alternatifler",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-004 contains ## G├╝venlik invariants",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-004 contains ## Do─şrulama",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-004 contains ## Sonu├ğ ve rollback",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-009 document exists",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-009 contains ## Ba─şlam",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-009 contains ## Karar",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-009 contains ## De─şerlendirilen alternatifler",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-009 contains ## G├╝venlik invariants",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-009 contains ## Do─şrulama",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-009 contains ## Sonu├ğ ve rollback",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-013 document exists",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-013 contains ## Ba─şlam",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-013 contains ## Karar",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-013 contains ## De─şerlendirilen alternatifler",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-013 contains ## G├╝venlik invariants",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-013 contains ## Do─şrulama",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-013 contains ## Sonu├ğ ve rollback",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-015 document exists",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-015 contains ## Ba─şlam",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-015 contains ## Karar",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-015 contains ## De─şerlendirilen alternatifler",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-015 contains ## G├╝venlik invariants",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-015 contains ## Do─şrulama",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-015 contains ## Sonu├ğ ve rollback",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-016 document exists",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-016 contains ## Ba─şlam",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-016 contains ## Karar",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-016 contains ## De─şerlendirilen alternatifler",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-016 contains ## G├╝venlik invariants",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-016 contains ## Do─şrulama",
+      "status": "PASS"
+    },
+    {
+      "name": "ADR-016 contains ## Sonu├ğ ve rollback",
+      "status": "PASS"
+    },
+    {
+      "name": "public runtime isolation",
+      "status": "PASS"
+    },
+    {
+      "name": "admin runtime isolation",
+      "status": "PASS"
+    },
+    {
+      "name": "worker job boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "database role and audit boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit Caddy bindings",
+      "status": "PASS"
+    },
+    {
+      "name": "private admin URL and WebAuthn origin",
+      "status": "PASS"
+    },
+    {
+      "name": "no Tailscale SSH or public emergency fallback",
+      "status": "PASS"
+    },
+    {
+      "name": "Cloudflare token hardening gate",
+      "status": "PASS"
+    },
+    {
+      "name": "dual Caddy boot test required",
+      "status": "PASS"
+    },
+    {
+      "name": "safe runtime content",
+      "status": "PASS"
+    },
+    {
+      "name": "test environment isolation",
+      "status": "PASS"
+    },
+    {
+      "name": "secret and recovery credential boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "heartbeat creation-time freshness",
+      "status": "PASS"
+    },
+    {
+      "name": "emergency CLI boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "incident fail-closed release decisions",
+      "status": "PASS"
+    },
+    {
+      "name": "unique threat identifiers",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-01 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-01 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-02 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-02 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-03 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-03 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-04 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-04 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-05 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-05 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-06 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-06 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-07 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-07 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-08 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-08 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-09 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-09 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-10 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-10 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-11 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-11 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-12 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-12 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-13 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-13 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-14 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-14 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-15 STRIDE mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "THR-15 controls and verification",
+      "status": "PASS"
+    },
+    {
+      "name": "all STRIDE categories covered",
+      "status": "PASS"
+    },
+    {
+      "name": "all required trust boundaries present",
+      "status": "PASS"
+    },
+    {
+      "name": "TB-01 threats",
+      "status": "PASS"
+    },
+    {
+      "name": "TB-02 threats",
+      "status": "PASS"
+    },
+    {
+      "name": "TB-03 threats",
+      "status": "PASS"
+    },
+    {
+      "name": "TB-04 threats",
+      "status": "PASS"
+    },
+    {
+      "name": "TB-05 threats",
+      "status": "PASS"
+    },
+    {
+      "name": "TB-06 threats",
+      "status": "PASS"
+    },
+    {
+      "name": "TB-07 threats",
+      "status": "PASS"
+    },
+    {
+      "name": "TB-08 threats",
+      "status": "PASS"
+    },
+    {
+      "name": "TB-09 threats",
+      "status": "PASS"
+    },
+    {
+      "name": "TB-10 threats",
+      "status": "PASS"
+    },
+    {
+      "name": "TB-11 threats",
+      "status": "PASS"
+    },
+    {
+      "name": "no orphan threats",
+      "status": "PASS"
+    },
+    {
+      "name": "risk register present",
+      "status": "PASS"
+    },
+    {
+      "name": "RISK-01 residual risk",
+      "status": "PASS"
+    },
+    {
+      "name": "RISK-02 residual risk",
+      "status": "PASS"
+    },
+    {
+      "name": "RISK-03 residual risk",
+      "status": "PASS"
+    },
+    {
+      "name": "RISK-04 residual risk",
+      "status": "PASS"
+    },
+    {
+      "name": "RISK-05 residual risk",
+      "status": "PASS"
+    },
+    {
+      "name": "RISK-06 residual risk",
+      "status": "PASS"
+    },
+    {
+      "name": "RISK-07 residual risk",
+      "status": "PASS"
+    },
+    {
+      "name": "RISK-08 residual risk",
+      "status": "PASS"
+    },
+    {
+      "name": "RISK-09 residual risk",
+      "status": "PASS"
+    },
+    {
+      "name": "RISK-10 residual risk",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references ADR-002",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references ADR-004",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references ADR-009",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references ADR-013",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references ADR-015",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references ADR-016",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-01",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-02",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-03",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-04",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-05",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-06",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-07",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-08",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-09",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-10",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-11",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-12",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-13",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-14",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references THR-15",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references TB-01",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references TB-02",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references TB-03",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references TB-04",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references TB-05",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references TB-06",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references TB-07",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references TB-08",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references TB-09",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references TB-10",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references TB-11",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references RISK-01",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references RISK-02",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references RISK-03",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references RISK-04",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references RISK-05",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references RISK-06",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references RISK-07",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references RISK-08",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references RISK-09",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model references RISK-10",
+      "status": "PASS"
+    },
+    {
+      "name": "threat model declares residual implementation boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "security documentation internal links",
+      "status": "PASS"
+    }
+  ],
+  "counts": {
+    "adrs": 6,
+    "trustBoundaries": 11,
+    "threats": 15,
+    "risks": 10,
+    "strideCategories": 6
+  },
+  "violations": []
+}
+Ô£ö decommission script pins the exact owner-approved resource allowlist (1.592ms)
+Ô£ö decommission script refuses wildcard, prune and compose-down removal (0.9058ms)
+Ô£ö destructive execution is gated by owner confirmation and exact scope (0.239ms)
+Ô£ö new platform and default Docker resources are never removal targets (0.4632ms)
+Ô£ö runbook records owner decision, scope, preconditions and rollback limits (0.4281ms)
+Ô£ö fresh read-only inventory matches baseline identity and size (0.4971ms)
+Ô£ö web container image drift is documented and not silently added to scope (0.2298ms)
+Ô£ö post-decommission evidence proves exact target absence and infrastructure integrity (0.3274ms)
+Ô£ö execution log records owner gate, explicit removals and no prune (0.3555ms)
+Ô£ö post-check script is read-only (0.3354ms)
+Ô£ö phase 07 evidence and script contain no high-confidence secret (0.659ms)
+Ô£ö Tailscale repository and signing key are pinned (1.5473ms)
+Ô£ö bootstrap credential is stdin-only, tagged and short-lived by runbook contract (0.5078ms)
+Ô£ö non-root sudo user has key-only SSH and validated sudoers (0.2308ms)
+Ô£ö SSH hardening disables root, password and forwarding before reload (0.4588ms)
+Ô£ö host firewall defaults to deny and exposes SSH only on tailscale0 (0.333ms)
+Ô£ö firewall cutover requires owner and provider-console proof (0.2048ms)
+Ô£ö no wildcard listener or public admin fallback is introduced (0.2238ms)
+Ô£ö Caddy and CoreDNS images are immutable and the Cloudflare module is pinned (2.0271ms)
+Ô£ö Compose publishes only explicit public and Tailscale addresses (0.2888ms)
+Ô£ö every infrastructure container drops host and Linux privileges (0.2028ms)
+Ô£ö public Caddy uses explicit bind and Cloudflare-only trusted proxies (0.2261ms)
+Ô£ö private Caddy is Tailscale-only and production uses DNS-01 (0.6028ms)
+Ô£ö Cloudflare range file is the single versioned source for proxy and firewall policy (0.2619ms)
+Ô£ö private DNS is authoritative only and has no recursive forwarder (0.157ms)
+Ô£ö DOCKER-USER is fail-closed for external traffic and keeps Docker isolation (0.3018ms)
+Ô£ö Docker cannot start before the fail-closed pre-Docker firewall (0.3337ms)
+Ô£ö Tailscale private listener starts only after tailscaled and firewall (0.3581ms)
+Ô£ö production DNS-01 activation is gated by bootstrap acceptance and secret file checks (0.1873ms)
+Ô£ö isolated data project has exactly two digest-pinned services and explicit volumes (2.782ms)
+Ô£ö data network is internal, IPv4-only and isolated from existing subnets (0.4105ms)
+Ô£ö no host port, public fallback or wildcard listener is exposed (0.3739ms)
+Ô£ö container privileges, resources, health and log rotation are bounded (0.308ms)
+Ô£ö PostgreSQL initializes with SCRAM on the PG18 persistent volume path (0.1916ms)
+Ô£ö Redis persists with AOF and RDB, no eviction, and protected bootstrap ACL (0.2264ms)
+Ô£ö production secrets are external, root-provisioned and never inlined (0.2441ms)
+Ô£ö execution is owner-gated, additive and has no prune or compose-down path (0.3772ms)
+Ô£ö postcheck is read-only and verifies isolation, resources, runtime and secrets (0.3893ms)
+Ô£ö synthetic persistence probe checks both engines and cleans only its own markers (0.2961ms)
+Ô£ö ephemeral integration harness exercises the real images without touching production resources (0.2893ms)
+Ô£ö external negative evidence generator covers both public addresses and data ports (0.1937ms)
+Ô£ö baseline records no existing data resources or listeners (0.2394ms)
+Ô£ö runbook and validator preserve owner gates and production honesty (0.2166ms)
+Ô£ö phase 08 artifacts contain no high-confidence secret (0.6795ms)
+Ô£ö baseline security architecture is complete and internally consistent (29.4665ms)
+Ô£ö public runtime cannot load admin modules or network (1.6996ms)
+Ô£ö public runtime cannot receive admin secrets (1.1017ms)
+Ô£ö admin runtime cannot expose public listener or webhook secret (0.9818ms)
+Ô£ö worker cannot expose public HTTP (0.7622ms)
+Ô£ö runtime audit writes remain append-only (0.695ms)
+Ô£ö admin wildcard bind and fallback are rejected (0.7215ms)
+Ô£ö public emergency admin HTTP fallback is rejected (1.2405ms)
+Ô£ö runtime MDX and raw HTML are rejected (2.4609ms)
+Ô£ö persistent production staging and production test data are rejected (0.9876ms)
+Ô£ö VDS-held GitHub write credential is rejected (0.7274ms)
+Ô£ö heartbeat receipt-time freshness is rejected (0.7504ms)
+Ô£ö emergency CLI cannot lose audit or required commands (0.9342ms)
+Ô£ö digest change cannot be treated as a locator-only rebind (0.8385ms)
+Ô£ö trust boundary cannot reference an unknown threat (0.5326ms)
+Ô£ö orphan threats are rejected (0.9931ms)
+Ô£ö invalid STRIDE category is rejected (0.6224ms)
+Ô£ö High or Critical residual risk is rejected (0.6769ms)
+Ô£ö missing ADR section is rejected (0.6071ms)
+Ô£ö missing required decision area is rejected (0.5977ms)
+Ôä╣ tests 64
+Ôä╣ suites 0
+Ôä╣ pass 64
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 281.0904
+$ node --test scripts/tests/phase09-runtime.test.mjs
+Ô£ö runtime Compose contains exactly the five isolated application services (1.7588ms)
+Ô£ö only the worker egress network has outbound access and every network is IPv4-only (0.1929ms)
+Ô£ö secret distribution is least privilege and never inline (0.373ms)
+Ô£ö runtime env files contain only identity, listener and non-secret routing settings (7.2195ms)
+Ô£ö API builds emit separate public and admin production filesystems (2.1417ms)
+Ô£ö each API composition owns only its own health surface (2.4303ms)
+Ô£ö Docker targets are digest-pinned, non-root and copy only their runtime composition (0.6387ms)
+Ô£ö Next standalone output is isolated to the owning application (1.1009ms)
+Ô£ö ephemeral integration harness exercises build, mount, env, filesystem and network negatives (0.298ms)
+Ô£ö phase 09 runtime artifacts contain no high-confidence secret (4.8266ms)
+Ôä╣ tests 10
+Ôä╣ suites 0
+Ôä╣ pass 10
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 210.0749
+$ node --test scripts/tests/phase10-runtime.test.mjs
+Ô£ö runtime config is file-only, identity-bound and fail-fast (2.4793ms)
+Ô£ö backend runtimes alone receive data-network access and file-backed DSNs (0.4199ms)
+Ô£ö database package has pinned migration tooling and separate command entrypoints (0.2205ms)
+Ô£ö migration, runtime and backup PostgreSQL roles are explicit and bounded (0.2333ms)
+Ô£ö schema migrations grant least privilege and make audit append-only in depth (0.307ms)
+Ô£ö Redis ACL rendering uses verifiers, default-deny and per-runtime key spaces (0.2417ms)
+Ô£ö migration jobs are isolated, non-root and use external file secrets only (1.0629ms)
+Ô£ö ephemeral integration exercises fresh/upgrade migrations, role denial and Redis ACLs (0.3734ms)
+Ôä╣ tests 8
+Ôä╣ suites 0
+Ôä╣ pass 8
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 241.5339
+$ node --test scripts/tests/phase11-runtime.test.mjs
+Ô£ö UI package exports browser primitives and a static token stylesheet (2.3833ms)
+Ô£ö dark/light semantic tokens cover color, typography, spacing, radius, shadow, motion and z-index (0.4897ms)
+Ô£ö theme persistence is external, strict and does not rely on inline runtime script (0.3575ms)
+Ô£ö form and dialog primitives expose accessible semantics and keyboard containment (0.2436ms)
+Ô£ö both applications consume the shared UI without changing their runtime identity (0.2339ms)
+Ô£ö runtime images include the external theme bootstrap from public assets (0.23ms)
+Ô£ö UI test surfaces are explicitly gated, dynamic and noindex (0.1674ms)
+Ô£ö browser suite covers visual, axe, theme, form, dialog and reduced-motion checks (0.2421ms)
+Ô£ö phase 11 commands, CI gates and generated artifacts are registered (0.4453ms)
+Ô£ö integration wrapper refuses silent snapshot updates and reports verified counts (0.2861ms)
+Ôä╣ tests 10
+Ôä╣ suites 0
+Ôä╣ pass 10
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 247.4955
+$ node --test scripts/tests/phase12-runtime.test.mjs
+Ô£ö public layout composes a branded responsive header, navigation and footer (1.1641ms)
+Ô£ö responsive CSS covers desktop, mobile, visible focus, motion and 44px targets (0.2452ms)
+Ô£ö home is a real public landing surface rather than a preview placeholder (0.1906ms)
+Ô£ö 404 is branded, noindex and reachable through the site frame (0.1519ms)
+Ô£ö canonical client IP parsing is strict, framework-free and ignores browser forwarding headers (0.2016ms)
+Ô£ö Caddy overwrites forwarding headers with its trusted canonical client IP (0.2414ms)
+Ô£ö diagnostics are gated, no-store, noindex and only consume the canonical header (0.2117ms)
+Ô£ö browser and proxy suites cover shell, 404, visual, axe and spoofing behavior (0.2106ms)
+Ô£ö phase 12 commands and CI quality gates are registered (0.3878ms)
+Ôä╣ tests 9
+Ôä╣ suites 0
+Ôä╣ pass 9
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 190.7637
+$ node --test scripts/tests/phase13-runtime.test.mjs
+Ô£ö private admin shell exposes semantic navigation, skip link, theme and mobile disclosure (1.1594ms)
+Ô£ö admin pages describe private boundaries without fake authentication or telemetry (0.2149ms)
+Ô£ö admin not-found keeps the private shell and noindex metadata (0.1343ms)
+Ô£ö private Caddy routes UI and admin API only through the Tailscale-bound listener (0.2001ms)
+Ô£ö public Caddy and public application have no admin hostname, route or emergency fallback (0.1769ms)
+Ô£ö runtime and infrastructure compose files expose no public admin port or network (0.8836ms)
+Ô£ö private proxy replaces every caller-supplied forwarding identity header (0.1283ms)
+Ô£ö browser and proxy suites cover the private shell, 404, axe, responsive and public-negative checks (0.1397ms)
+Ô£ö phase 13 commands and CI quality gates are registered (0.2614ms)
+Ôä╣ tests 9
+Ôä╣ suites 0
+Ôä╣ pass 9
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 202.0195
+$ pnpm --filter @orvynd/i18n build && node --test scripts/tests/phase14-runtime.test.mjs
+$ tsc -p tsconfig.build.json && node scripts/copy-messages.mjs
+Emitted 2 i18n catalogs to dist/messages.
+Ô£ö Git-based ICU i18n package has strict catalogs, routing-safe exports and emitted JSON assets (2.2663ms)
+Ô£ö locale negotiation, fallback, plurals and missing-key behavior are unit tested (0.6601ms)
+Ô£ö proxy localizes only safe public paths and never cached-negotiates across visitors (1.2037ms)
+Ô£ö publication, localized layouts and alternates exclude unpublished locales (0.5763ms)
+Ô£ö localized 404 handling is branded, noindex and does not turn unknown routes into soft redirects (0.4973ms)
+Ô£ö standalone runtime builds and verifies the localized route and emitted catalogs (0.2538ms)
+Ô£ö phase 14 commands and CI quality gates are registered (0.7393ms)
+Ôä╣ tests 7
+Ôä╣ suites 0
+Ôä╣ pass 7
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 199.7939
+$ pnpm --filter @orvynd/core build && pnpm --filter @orvynd/i18n build && node --test scripts/tests/phase15-runtime.test.mjs
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json && node scripts/copy-messages.mjs
+Emitted 2 i18n catalogs to dist/messages.
+Ô£ö technical SEO policy is framework independent and fails closed (1.453ms)
+Ô£ö localized metadata composes self canonical, published alternates, robots and social cards (0.3195ms)
+Ô£ö 404, utility and future machine surfaces remain non-indexable without sitemap or robots consumers (0.7496ms)
+Ô£ö SEO integration exercises indexing-disabled and explicit allow fixtures (0.2275ms)
+Ô£ö phase 15 commands and CI quality gates are registered in order (0.3027ms)
+Ôä╣ tests 5
+Ôä╣ suites 0
+Ôä╣ pass 5
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 259.5874
+$ pnpm --filter @orvynd/core build && pnpm --filter @orvynd/i18n build && node --test scripts/tests/phase16-runtime.test.mjs
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json && node scripts/copy-messages.mjs
+Emitted 2 i18n catalogs to dist/messages.
+Ô£ö module kernel is framework independent and exports states, dependencies, schedules and cache keys (1.0145ms)
+Ô£ö module fixture covers all states, schedule activation, dependencies and deterministic cache keys (0.6866ms)
+Ô£ö browser and standalone fixtures verify env gating, noindex and axe coverage (0.2407ms)
+Ô£ö phase 16 commands and CI quality gates are registered in order (0.5791ms)
+Ôä╣ tests 4
+Ôä╣ suites 0
+Ôä╣ pass 4
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 168.3958
+$ node --test scripts/tests/phase17-runtime.test.mjs
+Ô£ö admin identity schema uses encrypted MFA, hashed recovery, opaque sessions and least privilege (9.536ms)
+Ô£ö admin auth uses real WebAuthn, TOTP, recovery and rotating opaque sessions without bypass (5.5517ms)
+Ô£ö public and admin runtime dependency and secret boundaries remain separated (4.8123ms)
+Ô£ö phase 10 migration gate derives head and checks privileged table boundaries (0.7895ms)
+Ô£ö admin UI keeps credentials out of browser storage and uses same-origin APIs (2.2972ms)
+Ô£ö admin container builds the database dependency and CI enforces both Phase 17 gates (3.9322ms)
+Ôä╣ tests 6
+Ôä╣ suites 0
+Ôä╣ pass 6
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 163.0075
+$ pnpm --filter @orvynd/core build && node --test scripts/tests/phase18-runtime.test.mjs
+$ tsc -p tsconfig.build.json
+Ô£ö RBAC catalog has five active launch roles and optional inactive infrastructure roles (1.7385ms)
+Ô£ö RBAC migration seeds code-reviewed catalog and preserves runtime DB boundaries (5.5855ms)
+Ô£ö RBAC APIs enforce active MFA, CSRF, global permission and object scope server-side (1.4811ms)
+Ô£ö invitation enrollment is hashed, single-use and cannot activate a service account (1.0223ms)
+Ô£ö admin access UI is permission-aware, same-origin and keeps secrets out of browser storage (1.6505ms)
+Ô£ö phase 18 has independent runtime and integration quality gates (2.7879ms)
+Ôä╣ tests 6
+Ôä╣ suites 0
+Ôä╣ pass 6
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 107.9693
+$ pnpm --filter @orvynd/core build && node --test scripts/tests/phase19-runtime.test.mjs
+$ tsc -p tsconfig.build.json
+Ô£ö audit kernel uses a reviewed action catalog, correlation validation and redacted bounded metadata (7.0794ms)
+Ô£ö migration narrows runtime inserts to columns and adds checks/indexes without weakening triggers (2.6771ms)
+Ô£ö all privileged mutation and auth audit writers use the shared append path (3.4792ms)
+Ô£ö audit read endpoint is permission guarded and keyset bounded (1.4085ms)
+Ô£ö database runtime image builds the new core dependency (1.7275ms)
+Ô£ö phase 19 commands and CI gates are registered (1.3495ms)
+Ôä╣ tests 6
+Ôä╣ suites 0
+Ôä╣ pass 6
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 108.8987
+
+$ pnpm audit --audit-level high
+2 vulnerabilities found
+Severity: 1 low | 1 moderate

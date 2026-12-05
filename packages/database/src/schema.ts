@@ -41,8 +41,33 @@ export const auditLogs = pgTable(
   },
   (table) => [
     index('audit_logs_occurred_at_idx').on(table.occurredAt),
+    index('audit_logs_occurred_id_idx').on(table.occurredAt, table.id),
     index('audit_logs_actor_idx').on(table.actorType, table.actorId),
     index('audit_logs_target_idx').on(table.targetType, table.targetId),
+    index('audit_logs_correlation_idx').on(table.correlationId),
+    check('audit_logs_actor_type_valid', sql`${table.actorType} ~ '^[a-z][a-z0-9_-]{1,31}$'`),
+    check(
+      'audit_logs_actor_id_bounded',
+      sql`${table.actorId} IS NULL OR (char_length(${table.actorId}) BETWEEN 1 AND 128 AND ${table.actorId} !~ '[[:cntrl:]]')`,
+    ),
+    check('audit_logs_action_valid', sql`${table.action} ~ '^[a-z][a-z0-9_.-]{2,127}$'`),
+    check(
+      'audit_logs_target_type_valid',
+      sql`${table.targetType} IS NULL OR ${table.targetType} ~ '^[a-z][a-z0-9_-]{1,63}$'`,
+    ),
+    check(
+      'audit_logs_target_id_bounded',
+      sql`${table.targetId} IS NULL OR (char_length(${table.targetId}) BETWEEN 1 AND 128 AND ${table.targetId} !~ '[[:cntrl:]]')`,
+    ),
+    check('audit_logs_outcome_valid', sql`${table.outcome} in ('success', 'failure', 'denied')`),
+    check(
+      'audit_logs_correlation_id_valid',
+      sql`${table.correlationId} IS NULL OR ${table.correlationId} ~ '^[A-Za-z0-9._:-]{8,128}$'`,
+    ),
+    check(
+      'audit_logs_metadata_object_bounded',
+      sql`jsonb_typeof(${table.metadata}) = 'object' AND pg_column_size(${table.metadata}) <= 32768`,
+    ),
   ],
 );
 

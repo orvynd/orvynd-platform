@@ -1,0 +1,26 @@
+$ pnpm --filter @orvynd/config build && pnpm --filter @orvynd/core build && pnpm --filter @orvynd/database build && pnpm --filter @orvynd/ui build && pnpm --filter @orvynd/api build:admin && node --test scripts/tests/phase19-integration.test.mjs
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.admin.build.json
+phase19: ephemeral PostgreSQL=127.0.0.1:58450 Redis=127.0.0.1:58451
+enrollment: setup token, TOTP, recovery codes and virtual passkey completed
+RBAC: owner authorization, invitation storage, optional role rejection and service account boundary verified
+RBAC: invited Editor enrollment, active session, forced browsing and vertical escalation denial verified
+RBAC: object-scoped access and horizontal IDOR denial verified
+RBAC: Admin read-only user/role surface holds; owner-only mutations denied to Admin
+audit: privileged mutation and audit event commit atomically; audit failure fails closed
+audit: correlated events, redaction, permissioned keyset reads and filters verified
+audit: runtime column privileges and append-only/check constraints hold in PostgreSQL
+RBAC: owner continuity, immutable audit evidence and live session authorization verified
+PASS: phase 19 real append-only audit, correlation, transaction and multi-user RBAC integration
+Ô£ö real append-only audit, transactional mutation and multi-user RBAC hold on ephemeral PostgreSQL/Redis (22544.4693ms)
+Ôä╣ tests 1
+Ôä╣ suites 0
+Ôä╣ pass 1
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 23940.0135

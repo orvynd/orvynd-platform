@@ -302,14 +302,14 @@ export class AccessControlService {
           expiresAt: new Date(Date.now() + invitationTtlMilliseconds),
         });
       }
+      await this.audit.recordInTransaction(tx, 'admin.rbac.user_created', 'success', context, {
+        actorType: 'admin',
+        actorId,
+        targetType: 'admin_user',
+        targetId: created.id,
+        metadata: { accountType, roles: roleIds.join(',') },
+      });
       return created;
-    });
-    await this.audit.record('admin.rbac.user_created', 'success', context, {
-      actorType: 'admin',
-      actorId,
-      targetType: 'admin_user',
-      targetId: user.id,
-      metadata: { accountType, roles: roleIds.join(',') },
     });
     return {
       user: { ...user, accountType, status: accountType === 'human' ? 'pending' : 'active', roles: roleIds },
@@ -338,12 +338,12 @@ export class AccessControlService {
         createdBy: actorId,
         expiresAt,
       });
-    });
-    await this.audit.record('admin.rbac.invitation_reissued', 'success', context, {
-      actorType: 'admin',
-      actorId,
-      targetType: 'admin_user',
-      targetId: userId,
+      await this.audit.recordInTransaction(tx, 'admin.rbac.invitation_reissued', 'success', context, {
+        actorType: 'admin',
+        actorId,
+        targetType: 'admin_user',
+        targetId: userId,
+      });
     });
     return { invitationToken: invitation, invitationExpiresAt: expiresAt };
   }
@@ -386,13 +386,13 @@ export class AccessControlService {
           createdBy: actorId,
         })),
       );
-    });
-    await this.audit.record('admin.rbac.roles_changed', 'success', context, {
-      actorType: 'admin',
-      actorId,
-      targetType: 'admin_user',
-      targetId: userId,
-      metadata: { roles: roleIds.join(','), scopeType: scope.type, scopeId: scope.id || null },
+      await this.audit.recordInTransaction(tx, 'admin.rbac.roles_changed', 'success', context, {
+        actorType: 'admin',
+        actorId,
+        targetType: 'admin_user',
+        targetId: userId,
+        metadata: { roles: roleIds.join(','), scopeType: scope.type, scopeId: scope.id || null },
+      });
     });
     return { roles: roleIds, scope: { type: scope.type, id: scope.id || null } };
   }
@@ -431,13 +431,13 @@ export class AccessControlService {
           .set({ state: 'revoked', revokedAt: new Date(), revokeReason: 'user_disabled', updatedAt: new Date() })
           .where(and(eq(adminSessions.userId, userId), eq(adminSessions.state, 'active')));
       }
-    });
-    await this.audit.record('admin.rbac.user_status_changed', 'success', context, {
-      actorType: 'admin',
-      actorId,
-      targetType: 'admin_user',
-      targetId: userId,
-      metadata: { status: statusValue },
+      await this.audit.recordInTransaction(tx, 'admin.rbac.user_status_changed', 'success', context, {
+        actorType: 'admin',
+        actorId,
+        targetType: 'admin_user',
+        targetId: userId,
+        metadata: { status: statusValue },
+      });
     });
     return { status: statusValue };
   }

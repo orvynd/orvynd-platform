@@ -29,6 +29,13 @@
       "when": 1796494706571,
       "tag": "0003_unusual_catseye",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796496774267,
+      "tag": "0004_audit_append_only",
+      "breakpoints": true
     }
   ]
 }
