@@ -61,7 +61,11 @@ test('public and admin runtime dependency and secret boundaries remain separated
   const publicTsconfig = await read('apps/api/tsconfig.public.build.json');
   const adminTsconfig = await read('apps/api/tsconfig.admin.build.json');
   const publicMain = await read('apps/api/src/public-main.ts');
-  assert.deepEqual(publicPackage.dependencies, { '@orvynd/config': '0.0.0' });
+  assert.equal(publicPackage.dependencies['@orvynd/config'], '0.0.0');
+  assert.equal(publicPackage.dependencies['@orvynd/core'], '0.0.0');
+  assert.equal(publicPackage.dependencies['@orvynd/database'], '0.0.0');
+  assert.equal(publicPackage.dependencies['@simplewebauthn/server'], undefined);
+  assert.equal(publicPackage.dependencies['@orvynd/api-admin-runtime'], undefined);
   assert.ok(adminPackage.dependencies['@simplewebauthn/server']);
   assert.ok(adminPackage.dependencies['@orvynd/database']);
   assert.ok(!publicTsconfig.includes('src/admin'));

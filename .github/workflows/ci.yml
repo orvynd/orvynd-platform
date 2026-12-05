@@ -191,11 +191,17 @@ jobs:
       - name: Verify audit with real multi-user sessions and ephemeral PostgreSQL/Redis
         run: pnpm test:phase19:integration
 
+      - name: Verify managed module state and cache contracts
+        run: pnpm test:phase20
+
+      - name: Verify module management with real multi-user sessions and ephemeral PostgreSQL/Redis
+        run: pnpm test:phase20:integration
+
       - name: Upload UI failure diagnostics
         if: failure()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: phase11-phase18-ui-diagnostics
+          name: phase11-phase20-ui-diagnostics
           path: |
             test-results/
             playwright-report/

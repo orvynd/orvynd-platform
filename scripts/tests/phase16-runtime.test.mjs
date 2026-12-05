@@ -89,7 +89,8 @@ test('module fixture covers all states, schedule activation, dependencies and de
   assert.doesNotMatch(fixturePage, /@orvynd\/database|drizzle|api-admin|process\.env\.[A-Z_]*SECRET/);
   assert.doesNotMatch(fixture, /@orvynd\/database|drizzle|api-admin/);
   assert.match(utilityLayout, /robots: \{ index: false, follow: false, noarchive: true, nocache: true \}/);
-  assert.doesNotMatch(databaseSchema, /pgTable\(['"]modules['"]/);
+  assert.match(databaseSchema, /pgTable\(\s*['"]modules['"]/);
+  assert.match(modules, /export const moduleCatalog: readonly ModuleCatalogEntry\[\] = \[/);
   assert.equal(existsSync(path.join(root, 'apps/web/app/sitemap.ts')), false);
   assert.equal(existsSync(path.join(root, 'apps/web/app/robots.ts')), false);
 });

@@ -1,0 +1,19 @@
+$ node scripts/check-boundaries.mjs
+{
+  "status": "PASS",
+  "workspaceCount": 11,
+  "workspaces": [
+    "@orvynd/admin",
+    "@orvynd/api",
+    "@orvynd/config",
+    "@orvynd/content",
+    "@orvynd/contracts",
+    "@orvynd/core",
+    "@orvynd/database",
+    "@orvynd/i18n",
+    "@orvynd/ui",
+    "@orvynd/web",
+    "@orvynd/worker"
+  ],
+  "violations": []
+}

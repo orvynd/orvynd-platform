@@ -25,6 +25,62 @@ export interface ModuleRegistry {
   readonly modules: ReadonlyMap<string, ModuleDefinition>;
 }
 
+export interface ModuleCatalogEntry extends ModuleDefinition {
+  readonly label: string;
+  readonly description: string;
+  /** Core remains enabled; only existing public surfaces are operator-managed. */
+  readonly manageable: boolean;
+}
+
+/**
+ * Code-reviewed launch catalog. Database rows may change state and schedule,
+ * but cannot introduce a module, dependency or consumer that is not reviewed
+ * in this file. Faz 20 intentionally manages only surfaces that exist now.
+ */
+export const moduleCatalog: readonly ModuleCatalogEntry[] = [
+  {
+    id: 'core',
+    label: 'Core platform',
+    description: 'Required runtime foundation. This module cannot be disabled.',
+    state: 'enabled',
+    manageable: false,
+  },
+  {
+    id: 'projects',
+    label: 'Projects',
+    description: 'Project discovery surface on the public home page.',
+    state: 'enabled',
+    dependencies: ['core'],
+    manageable: true,
+  },
+  {
+    id: 'docs',
+    label: 'Documentation',
+    description: 'Documentation surface on the public home page.',
+    state: 'enabled',
+    dependencies: ['core'],
+    manageable: true,
+  },
+  {
+    id: 'changelog',
+    label: 'Changelog',
+    description: 'Release changelog surface on the public home page.',
+    state: 'enabled',
+    dependencies: ['core'],
+    manageable: true,
+  },
+];
+
+const moduleCatalogById = new Map(moduleCatalog.map((entry) => [entry.id, entry]));
+
+export function getModuleCatalogEntry(moduleId: string): ModuleCatalogEntry | null {
+  return moduleCatalogById.get(moduleId) ?? null;
+}
+
+export function isManageableModule(moduleId: string): boolean {
+  return moduleCatalogById.get(moduleId)?.manageable === true;
+}
+
 export type ModuleUnavailableReason =
   'unknown-module' | 'disabled' | 'maintenance' | 'dependency-unavailable' | 'dependency-cycle';
 

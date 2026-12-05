@@ -10,6 +10,7 @@ export {
   adminUsers,
   adminWebauthnCredentials,
   auditLogs,
+  modules,
   permissions,
   rolePermissions,
   roles,

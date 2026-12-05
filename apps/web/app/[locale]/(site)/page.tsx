@@ -5,8 +5,10 @@ import { notFound } from 'next/navigation';
 
 import { localeAlternates, publicPageMetadata } from '../../locale-metadata';
 import { publishedLocaleParams, webLocalePublication } from '../../locale-publication';
+import { readPublicSurfaceAvailability } from '../../module-state';
 
 export const dynamicParams = false;
+export const dynamic = 'force-dynamic';
 
 export function generateStaticParams() {
   return publishedLocaleParams();
@@ -29,6 +31,7 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
   const locale = await localeFrom(params);
   const t = createTranslator(locale);
   const alternates = localeAlternates(locale, '/');
+  const availability = await readPublicSurfaceAvailability();
   return publicPageMetadata({
     locale,
     pathname: '/',
@@ -36,12 +39,14 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
     description: t.t('metadata.homeDescription'),
     siteName: t.t('metadata.siteName'),
     alternates,
+    moduleAvailable: availability.projects && availability.docs && availability.changelog,
   });
 }
 
 export default async function HomePage({ params }: HomePageProps) {
   const locale = await localeFrom(params);
   const t = createTranslator(locale);
+  const availability = await readPublicSurfaceAvailability();
   return (
     <main id="main-content" tabIndex={-1}>
       <section className="orvynd-hero" aria-labelledby="hero-title">
@@ -50,12 +55,16 @@ export default async function HomePage({ params }: HomePageProps) {
           <h1 id="hero-title">{t.t('home.title')}</h1>
           <p className="orvynd-hero__description">{t.t('home.description')}</p>
           <div className="orvynd-hero__actions">
-            <a className="orvynd-button-link orvynd-button-link--primary" href="#projects">
-              {t.t('home.exploreProjects')}
-            </a>
-            <a className="orvynd-button-link orvynd-button-link--secondary" href="#documentation">
-              {t.t('home.readDocumentation')}
-            </a>
+            {availability.projects ? (
+              <a className="orvynd-button-link orvynd-button-link--primary" href="#projects">
+                {t.t('home.exploreProjects')}
+              </a>
+            ) : null}
+            {availability.docs ? (
+              <a className="orvynd-button-link orvynd-button-link--secondary" href="#documentation">
+                {t.t('home.readDocumentation')}
+              </a>
+            ) : null}
           </div>
         </div>
 
@@ -85,52 +94,58 @@ export default async function HomePage({ params }: HomePageProps) {
         </section>
       </section>
 
-      <section id="projects" className="orvynd-section" aria-labelledby="projects-title">
-        <div className="orvynd-section__header">
-          <p className="orvynd-eyebrow">{t.t('home.platformEyebrow')}</p>
-          <h2 id="projects-title">{t.t('home.projectsTitle')}</h2>
-          <p>{t.t('home.projectsSummary')}</p>
-        </div>
-        <div className="orvynd-card-grid">
-          <article className="orvynd-info-card">
-            <span className="orvynd-info-card__icon" aria-hidden="true">
-              01
-            </span>
-            <h3>{t.t('home.projectsCardTitle')}</h3>
-            <p>{t.t('home.projectsCardDescription')}</p>
-          </article>
-          <article className="orvynd-info-card">
-            <span className="orvynd-info-card__icon" aria-hidden="true">
-              02
-            </span>
-            <h3>{t.t('home.releasesCardTitle')}</h3>
-            <p>{t.t('home.releasesCardDescription')}</p>
-          </article>
-          <article className="orvynd-info-card">
-            <span className="orvynd-info-card__icon" aria-hidden="true">
-              03
-            </span>
-            <h3>{t.t('home.documentationCardTitle')}</h3>
-            <p>{t.t('home.documentationCardDescription')}</p>
-          </article>
-        </div>
-      </section>
+      {availability.projects ? (
+        <section id="projects" className="orvynd-section" aria-labelledby="projects-title">
+          <div className="orvynd-section__header">
+            <p className="orvynd-eyebrow">{t.t('home.platformEyebrow')}</p>
+            <h2 id="projects-title">{t.t('home.projectsTitle')}</h2>
+            <p>{t.t('home.projectsSummary')}</p>
+          </div>
+          <div className="orvynd-card-grid">
+            <article className="orvynd-info-card">
+              <span className="orvynd-info-card__icon" aria-hidden="true">
+                01
+              </span>
+              <h3>{t.t('home.projectsCardTitle')}</h3>
+              <p>{t.t('home.projectsCardDescription')}</p>
+            </article>
+            <article className="orvynd-info-card">
+              <span className="orvynd-info-card__icon" aria-hidden="true">
+                02
+              </span>
+              <h3>{t.t('home.releasesCardTitle')}</h3>
+              <p>{t.t('home.releasesCardDescription')}</p>
+            </article>
+            <article className="orvynd-info-card">
+              <span className="orvynd-info-card__icon" aria-hidden="true">
+                03
+              </span>
+              <h3>{t.t('home.documentationCardTitle')}</h3>
+              <p>{t.t('home.documentationCardDescription')}</p>
+            </article>
+          </div>
+        </section>
+      ) : null}
 
-      <section id="documentation" className="orvynd-section" aria-labelledby="documentation-title">
-        <div className="orvynd-section__header">
-          <p className="orvynd-eyebrow">{t.t('home.documentationEyebrow')}</p>
-          <h2 id="documentation-title">{t.t('home.documentationTitle')}</h2>
-          <p>{t.t('home.documentationDescription')}</p>
-        </div>
-      </section>
+      {availability.docs ? (
+        <section id="documentation" className="orvynd-section" aria-labelledby="documentation-title">
+          <div className="orvynd-section__header">
+            <p className="orvynd-eyebrow">{t.t('home.documentationEyebrow')}</p>
+            <h2 id="documentation-title">{t.t('home.documentationTitle')}</h2>
+            <p>{t.t('home.documentationDescription')}</p>
+          </div>
+        </section>
+      ) : null}
 
-      <section id="changelog" className="orvynd-section" aria-labelledby="changelog-title">
-        <div className="orvynd-section__header">
-          <p className="orvynd-eyebrow">{t.t('home.changelogEyebrow')}</p>
-          <h2 id="changelog-title">{t.t('home.changelogTitle')}</h2>
-          <p>{t.t('home.changelogDescription')}</p>
-        </div>
-      </section>
+      {availability.changelog ? (
+        <section id="changelog" className="orvynd-section" aria-labelledby="changelog-title">
+          <div className="orvynd-section__header">
+            <p className="orvynd-eyebrow">{t.t('home.changelogEyebrow')}</p>
+            <h2 id="changelog-title">{t.t('home.changelogTitle')}</h2>
+            <p>{t.t('home.changelogDescription')}</p>
+          </div>
+        </section>
+      ) : null}
     </main>
   );
 }

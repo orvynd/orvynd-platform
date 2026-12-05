@@ -1,0 +1,31 @@
+$ pnpm --filter @orvynd/config build && pnpm --filter @orvynd/core build && pnpm --filter @orvynd/database build && pnpm --filter @orvynd/i18n build && pnpm --filter @orvynd/content build && pnpm --filter @orvynd/contracts build && pnpm --filter @orvynd/ui build && pnpm --filter @orvynd/api build:admin && pnpm --filter @orvynd/api build:public && node --test scripts/tests/phase20-integration.test.mjs
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json && node scripts/copy-messages.mjs
+Emitted 2 i18n catalogs to dist/messages.
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.admin.build.json
+$ tsc -p tsconfig.public.build.json
+phase20: ephemeral PostgreSQL=127.0.0.1:54049 Redis=127.0.0.1:54050
+enrollment: real owner WebAuthn/TOTP/session completed without test bypass
+modules: code-reviewed catalog and fail-closed public projection load from PostgreSQL
+RBAC: a real second Editor session can read modules but cannot mutate them
+UI/API/cache: admin maintenance state is audited, invalidates Redis and hides the public docs surface
+cache: API update invalidates the aggregate key and public web reflects restored state
+mutations: revision conflicts, invalid schedules, forged fields and core changes are rejected
+schedule: fail-closed pre-state and bounded cache switch at the reviewed activation instant
+audit: module mutation and append-only audit commit or roll back atomically
+database: runtime roles cannot write dependencies, identity, timestamps or public rows
+PASS: phase 20 module management, cache, schedule, WebAuthn/RBAC and public surface integration
+Ô£ö real module management drives API, cache and public surfaces with WebAuthn/RBAC (41054.6845ms)
+Ôä╣ tests 1
+Ôä╣ suites 0
+Ôä╣ pass 1
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 42457.0824

@@ -42,7 +42,18 @@ export function proxy(request: NextRequest): NextResponse {
 
   const localized = stripLocalePrefix(pathname);
   if (localized.locale) {
-    return nextWithLocale(request, resolvePublishedLocale(localized.locale, webLocalePublication));
+    const publishedLocale = resolvePublishedLocale(localized.locale, webLocalePublication);
+    if (!publishedLocale) {
+      // The path has a supported locale shape but that locale is not
+      // published. Rewrite to a deliberately unmatched internal path so
+      // Next.js emits the branded global 404 at the original public URL.
+      const requestHeaders = new Headers(request.headers);
+      requestHeaders.delete('x-orvynd-locale');
+      const notFoundUrl = request.nextUrl.clone();
+      notFoundUrl.pathname = '/xx/__orvynd_unpublished_locale__';
+      return NextResponse.rewrite(notFoundUrl, { request: { headers: requestHeaders } });
+    }
+    return nextWithLocale(request, publishedLocale);
   }
   if (/^\/[a-z]{2}(?:-[a-z0-9]{2,8})?(?:\/|$)/i.test(pathname)) {
     // Locale-shaped paths without a supported locale are left to the

@@ -193,6 +193,45 @@ export const adminSessions = pgTable(
   ],
 );
 
+export const modules = pgTable(
+  'modules',
+  {
+    id: text('id').primaryKey(),
+    state: text('state').notNull(),
+    dependencies: text('dependencies')
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
+    scheduleAt: timestamp('schedule_at', { withTimezone: true }),
+    scheduleState: text('schedule_state'),
+    scheduleBefore: text('schedule_before'),
+    revision: integer('revision').notNull().default(0),
+    updatedBy: uuid('updated_by').references(() => adminUsers.id, { onDelete: 'set null' }),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index('modules_state_idx').on(table.state),
+    index('modules_schedule_idx').on(table.state, table.scheduleAt),
+    check('modules_id_valid', sql`${table.id} ~ '^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$' AND char_length(${table.id}) <= 64`),
+    check('modules_state_valid', sql`${table.state} in ('enabled', 'disabled', 'maintenance', 'scheduled')`),
+    check(
+      'modules_schedule_shape',
+      sql`(
+        ${table.state} = 'scheduled'
+        AND ${table.scheduleAt} IS NOT NULL
+        AND ${table.scheduleState} in ('enabled', 'disabled', 'maintenance')
+        AND (${table.scheduleBefore} IS NULL OR ${table.scheduleBefore} in ('enabled', 'disabled', 'maintenance'))
+      ) OR (
+        ${table.state} <> 'scheduled'
+        AND ${table.scheduleAt} IS NULL
+        AND ${table.scheduleState} IS NULL
+        AND ${table.scheduleBefore} IS NULL
+      )`,
+    ),
+    check('modules_revision_bounded', sql`${table.revision} >= 0 AND ${table.revision} <= 2147483647`),
+  ],
+);
+
 export const roles = pgTable(
   'roles',
   {

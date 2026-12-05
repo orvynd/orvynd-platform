@@ -38,8 +38,8 @@ const ciConfig = YAML.parse(ci);
 test('public layout composes a branded responsive header, navigation and footer', () => {
   assert.match(webLayout, /import '@orvynd\/ui\/styles\.css'/);
   assert.match(webLayout, /import '\.\.\/site\.css'/);
-  assert.match(webLayout, /<SiteFrame locale=\{locale\}>/);
-  assert.match(siteLayout, /return children/);
+  assert.match(webLayout, /<html lang=\{locale\}/);
+  assert.match(siteLayout, /<PublicSiteFrame locale=\{locale\}>/);
   for (const token of [
     "t.t('navigation.home')",
     "t.t('navigation.primary')",

@@ -28,6 +28,7 @@ export const auditActions = [
   'admin.rbac.roles_changed',
   'admin.rbac.user_created',
   'admin.rbac.user_status_changed',
+  'admin.modules.updated',
 ] as const;
 
 export type AuditAction = (typeof auditActions)[number];

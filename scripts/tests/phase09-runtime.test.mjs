@@ -36,7 +36,13 @@ const expectedSecrets = {
 };
 
 const expectedEnv = {
-  web: { NODE_ENV: 'production', ORVYND_RUNTIME_IDENTITY: 'web', PORT: '3000', HOSTNAME: '0.0.0.0' },
+  web: {
+    NODE_ENV: 'production',
+    ORVYND_RUNTIME_IDENTITY: 'web',
+    PORT: '3000',
+    HOSTNAME: '0.0.0.0',
+    ORVYND_PUBLIC_API_INTERNAL_ORIGIN: 'http://api-public:3020',
+  },
   'api-public': {
     NODE_ENV: 'production',
     ORVYND_RUNTIME_IDENTITY: 'api-public',

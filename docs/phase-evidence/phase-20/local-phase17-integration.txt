@@ -1,0 +1,20 @@
+$ pnpm --filter @orvynd/config build && pnpm --filter @orvynd/database build && pnpm --filter @orvynd/ui build && pnpm --filter @orvynd/api build:admin && node --test scripts/tests/phase17-integration.test.mjs
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.admin.build.json
+phase17: ephemeral PostgreSQL=127.0.0.1:49320 Redis=127.0.0.1:49321
+enrollment: setup token, TOTP, recovery codes and virtual passkey completed
+session: active cookie, CSRF, additional passkey and encrypted factor storage verified
+login: pending-MFA isolation, session rotation and recovery replay rejection verified
+MFA: TOTP success/replay and brute-force lockout verified
+PASS: phase 17 real Passkey/TOTP/recovery/session/CSRF/lockout/audit integration
+Ô£ö private admin Passkey/TOTP/recovery/session flows hold on ephemeral PostgreSQL and Redis (43755.5208ms)
+Ôä╣ tests 1
+Ôä╣ suites 0
+Ôä╣ pass 1
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 46856.8731
