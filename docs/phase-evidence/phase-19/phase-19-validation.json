@@ -1,0 +1,55 @@
+{
+  "Status": "PASS",
+  "Phase": "19",
+  "Scope": "local/CI append-only audit integrity, correlated events, redaction, transactional writes and permissioned keyset reads",
+  "Branch": "faz-19-audit-integrity",
+  "Base": "34fe103",
+  "AuditWriter": {
+    "ReviewedActionCatalog": true,
+    "SharedByAuthRbacWorker": true,
+    "ExplicitRuntimeColumns": true,
+    "ForgedIdOrTimestampDenied": true,
+    "TransactionalPrivilegedMutations": true,
+    "AuditFailureRollsBackMutation": true
+  },
+  "Database": {
+    "Migration": "0004_audit_append_only.sql",
+    "AdminWorkerSelectAndColumnInsertOnly": true,
+    "PublicAccess": false,
+    "UpdateDeleteTruncateDenied": true,
+    "Checks": true,
+    "CorrelationAndKeysetIndexes": true,
+    "FreshAndUpgradeMigration": "PASS"
+  },
+  "Correlation": {
+    "Validated": true,
+    "InvalidValuesReplaced": true
+  },
+  "Redaction": {
+    "SensitiveKeys": true,
+    "CredentialLikeValues": true,
+    "NestedInput": true,
+    "BoundedMetadata": true
+  },
+  "ReadApi": {
+    "Permission": "audit:read",
+    "Filters": ["actor", "action", "target", "correlation", "outcome", "time"],
+    "KeysetPagination": true,
+    "MaximumPageSize": 100,
+    "MutationEndpoint": false
+  },
+  "CoreTests": 37,
+  "StaticTests": 6,
+  "IntegrationTests": 1,
+  "Phase09DockerRegression": "PASS",
+  "Phase10Regression": "PASS",
+  "Phase17Regression": "PASS",
+  "Phase18Regression": "PASS",
+  "Phase11To16RuntimeRegressions": "PASS",
+  "PublicAdminExposure": false,
+  "WorkerHttpListener": false,
+  "ProductionDeployment": false,
+  "HumanScreenReaderTesting": "Deferred to Faz 59 WCAG launch gate",
+  "AuditHighCritical": 0,
+  "Failures": []
+}
