@@ -1,0 +1,17 @@
+$ node --test scripts/tests/phase10-runtime.test.mjs
+✔ runtime config is file-only, identity-bound and fail-fast (1.3255ms)
+✔ backend runtimes alone receive data-network access and file-backed DSNs (0.1938ms)
+✔ database package has pinned migration tooling and separate command entrypoints (0.1437ms)
+✔ migration, runtime and backup PostgreSQL roles are explicit and bounded (0.1568ms)
+✔ schema migrations grant least privilege and make audit append-only in depth (0.1879ms)
+✔ Redis ACL rendering uses verifiers, default-deny and per-runtime key spaces (0.1492ms)
+✔ migration jobs are isolated, non-root and use external file secrets only (0.5555ms)
+✔ ephemeral integration exercises fresh/upgrade migrations, role denial and Redis ACLs (0.2419ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 157.7383

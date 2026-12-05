@@ -18,6 +18,32 @@ New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
 
 $processes = @()
 $results = [ordered]@{}
+$runtimeSecretDirectory = Join-Path $OutputDirectory 'runtime-config-secrets'
+New-Item -ItemType Directory -Force -Path $runtimeSecretDirectory | Out-Null
+
+function Set-BackendDataEnvironment {
+    param(
+        [Parameter(Mandatory = $true)][string]$Identity,
+        [Parameter(Mandatory = $true)][string]$Role
+    )
+
+    $databasePath = Join-Path $runtimeSecretDirectory "$Identity-database-url"
+    $redisPath = Join-Path $runtimeSecretDirectory "$Identity-redis-url"
+    [System.IO.File]::WriteAllText(
+        $databasePath,
+        "postgresql://$Role`:synthetic-database-password@127.0.0.1:5432/orvynd`n",
+        [System.Text.Encoding]::ASCII
+    )
+    [System.IO.File]::WriteAllText(
+        $redisPath,
+        "redis://$Role`:synthetic-redis-password@127.0.0.1:6379/0`n",
+        [System.Text.Encoding]::ASCII
+    )
+
+    $env:ORVYND_RUNTIME_IDENTITY = $Identity
+    $env:ORVYND_DATABASE_URL_FILE = $databasePath
+    $env:ORVYND_REDIS_URL_FILE = $redisPath
+}
 
 function Assert-PortFree {
     param([int]$Port)
@@ -107,11 +133,14 @@ try {
 
     $env:ORVYND_API_HOST = '127.0.0.1'
     $env:ORVYND_PUBLIC_API_PORT = "$PublicApiPort"
+    Set-BackendDataEnvironment -Identity 'api-public' -Role 'api_public'
     $publicApi = Start-LoggedProcess -Name 'api-public' -WorkingDirectory (Join-Path $workspace 'apps/api') -Arguments @('dist/public-main.js')
 
     $env:ORVYND_ADMIN_API_PORT = "$AdminApiPort"
+    Set-BackendDataEnvironment -Identity 'api-admin' -Role 'api_admin'
     $adminApi = Start-LoggedProcess -Name 'api-admin' -WorkingDirectory (Join-Path $workspace 'apps/api') -Arguments @('dist/admin-main.js')
 
+    Set-BackendDataEnvironment -Identity 'worker' -Role 'worker'
     $worker = Start-LoggedProcess -Name 'worker' -WorkingDirectory (Join-Path $workspace 'apps/worker') -Arguments @('dist/main.js')
 
     $webResponse = Wait-HttpStatus -Uri "http://127.0.0.1:$WebPort/" -ExpectedStatus 200
@@ -157,6 +186,7 @@ try {
             }
         }
     }
+    Remove-Item -LiteralPath $runtimeSecretDirectory -Recurse -Force -ErrorAction SilentlyContinue
 
     $results.processesStopped = @($processes | ForEach-Object { $_.HasExited }) -notcontains $false
     $results | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $OutputDirectory 'smoke-result.json') -Encoding utf8

@@ -10,6 +10,7 @@ FROM base AS build
 COPY . .
 COPY apps/worker/runtime-package.json /tmp/runtime-package.json
 RUN pnpm install --frozen-lockfile \
+  && pnpm --filter @orvynd/config build \
   && pnpm --filter @orvynd/worker build \
   && pnpm --filter @orvynd/worker deploy --prod --legacy /out/worker \
   && rm -rf /out/worker/src /out/worker/dist /out/worker/.turbo \

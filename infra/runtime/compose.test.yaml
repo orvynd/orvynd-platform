@@ -24,3 +24,6 @@ networks:
     name: orvynd-runtime-test-admin-app
   worker-egress:
     name: orvynd-runtime-test-worker-egress
+  data:
+    name: ${ORVYND_RUNTIME_TEST_DATA_NETWORK:-orvynd-runtime-test-data}
+    external: true

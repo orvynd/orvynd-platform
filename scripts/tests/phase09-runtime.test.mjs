@@ -20,19 +20,19 @@ const nodeImage = 'node:24.18.0-alpine3.23@sha256:595398b0081eacda8e1c4c5b97b76c
 const runtimeNames = ['web', 'api-public', 'admin', 'api-admin', 'worker'];
 
 const expectedNetworks = {
-  web: 'public-app',
-  'api-public': 'public-app',
-  admin: 'admin-app',
-  'api-admin': 'admin-app',
-  worker: 'worker-egress',
+  web: ['public-app'],
+  'api-public': ['public-app', 'data'],
+  admin: ['admin-app'],
+  'api-admin': ['admin-app', 'data'],
+  worker: ['worker-egress', 'data'],
 };
 
 const expectedSecrets = {
   web: [],
-  'api-public': ['github_webhook_hmac'],
+  'api-public': ['github_webhook_hmac', 'database_url', 'redis_url'],
   admin: [],
-  'api-admin': ['admin_session', 'mfa_master_key'],
-  worker: ['github_app_private_key', 'mail_provider_key'],
+  'api-admin': ['admin_session', 'mfa_master_key', 'database_url', 'redis_url'],
+  worker: ['github_app_private_key', 'mail_provider_key', 'database_url', 'redis_url'],
 };
 
 const expectedEnv = {
@@ -40,17 +40,26 @@ const expectedEnv = {
   'api-public': {
     NODE_ENV: 'production',
     ORVYND_RUNTIME_IDENTITY: 'api-public',
-    ORVYND_API_HOST: '0.0.0.0',
+    ORVYND_API_HOST: '172.31.10.20',
     ORVYND_PUBLIC_API_PORT: '3020',
+    ORVYND_DATABASE_URL_FILE: '/run/secrets/database_url',
+    ORVYND_REDIS_URL_FILE: '/run/secrets/redis_url',
   },
   admin: { NODE_ENV: 'production', ORVYND_RUNTIME_IDENTITY: 'admin', PORT: '3010', HOSTNAME: '0.0.0.0' },
   'api-admin': {
     NODE_ENV: 'production',
     ORVYND_RUNTIME_IDENTITY: 'api-admin',
-    ORVYND_API_HOST: '0.0.0.0',
+    ORVYND_API_HOST: '172.31.20.20',
     ORVYND_ADMIN_API_PORT: '3021',
+    ORVYND_DATABASE_URL_FILE: '/run/secrets/database_url',
+    ORVYND_REDIS_URL_FILE: '/run/secrets/redis_url',
   },
-  worker: { NODE_ENV: 'production', ORVYND_RUNTIME_IDENTITY: 'worker' },
+  worker: {
+    NODE_ENV: 'production',
+    ORVYND_RUNTIME_IDENTITY: 'worker',
+    ORVYND_DATABASE_URL_FILE: '/run/secrets/database_url',
+    ORVYND_REDIS_URL_FILE: '/run/secrets/redis_url',
+  },
 };
 
 function parseEnv(text) {
@@ -71,10 +80,10 @@ test('runtime Compose contains exactly the five isolated application services', 
   assert.deepEqual(Object.keys(testCompose.services).sort(), [...runtimeNames].sort());
   assert.equal(testCompose.name, 'orvynd-runtime-test');
 
-  for (const [service, network] of Object.entries(expectedNetworks)) {
+  for (const [service, networks] of Object.entries(expectedNetworks)) {
     const configuredNetworks = compose.services[service].networks;
     const actualNetworks = Array.isArray(configuredNetworks) ? configuredNetworks : Object.keys(configuredNetworks);
-    assert.deepEqual(actualNetworks, [network]);
+    assert.deepEqual(actualNetworks.sort(), [...networks].sort());
     assert.equal(compose.services[service].ports, undefined);
     assert.equal(compose.services[service].network_mode, undefined);
     assert.equal(compose.services[service].privileged, undefined);
@@ -93,7 +102,7 @@ test('runtime Compose contains exactly the five isolated application services', 
   }
 });
 
-test('only the private worker network has outbound access and every network is IPv4-only', () => {
+test('only the worker egress network has outbound access and every network is IPv4-only', () => {
   assert.equal(compose.networks['public-app'].name, 'orvynd-runtime-public-app');
   assert.equal(compose.networks['admin-app'].name, 'orvynd-runtime-admin-app');
   assert.equal(compose.networks['worker-egress'].name, 'orvynd-runtime-worker-egress');
@@ -104,23 +113,36 @@ test('only the private worker network has outbound access and every network is I
   assert.equal(compose.networks['public-app'].internal, true);
   assert.equal(compose.networks['admin-app'].internal, true);
   assert.equal(compose.networks['worker-egress'].internal, false);
+  assert.equal(compose.networks.data.name, 'orvynd-data-data');
+  assert.equal(compose.networks.data.external, true);
+  assert.equal(compose.networks.data.enable_ipv6, false);
 
   const testNames = Object.values(testCompose.networks).map((network) => network.name);
-  assert.deepEqual(testNames.sort(), [
-    'orvynd-runtime-test-admin-app',
-    'orvynd-runtime-test-public-app',
-    'orvynd-runtime-test-worker-egress',
-  ]);
+  assert.deepEqual(
+    testNames.sort(),
+    [
+      'orvynd-runtime-test-admin-app',
+      'orvynd-runtime-test-public-app',
+      'orvynd-runtime-test-worker-egress',
+      '${ORVYND_RUNTIME_TEST_DATA_NETWORK:-orvynd-runtime-test-data}',
+    ].sort(),
+  );
 });
 
 test('secret distribution is least privilege and never inline', () => {
   const declared = Object.keys(compose.secrets).sort();
   assert.deepEqual(declared, [
     'api_admin_admin_session',
+    'api_admin_database_url',
     'api_admin_mfa_master_key',
+    'api_admin_redis_url',
+    'api_public_database_url',
     'api_public_github_webhook_hmac',
+    'api_public_redis_url',
+    'worker_database_url',
     'worker_github_app_private_key',
     'worker_mail_provider_key',
+    'worker_redis_url',
   ]);
 
   for (const [service, expected] of Object.entries(expectedSecrets)) {
@@ -140,8 +162,15 @@ test('secret distribution is least privilege and never inline', () => {
 test('runtime env files contain only identity, listener and non-secret routing settings', async () => {
   for (const [service, expected] of Object.entries(expectedEnv)) {
     const text = await read(`infra/runtime/env/${service}.env`);
-    assert.deepEqual(parseEnv(text), expected, `${service} environment`);
-    assert.doesNotMatch(text, /PASSWORD|SECRET|TOKEN|PRIVATE|MFA|HMAC|DATABASE_URL|REDIS_URL/i);
+    const actual = parseEnv(text);
+    assert.deepEqual(actual, expected, `${service} environment`);
+    for (const [name, value] of Object.entries(actual)) {
+      assert.doesNotMatch(name, /PASSWORD|SECRET|TOKEN|PRIVATE|MFA|HMAC/i);
+      if (/DATABASE_URL|REDIS_URL/i.test(name)) {
+        assert.match(name, /^ORVYND_(?:DATABASE|REDIS)_URL_FILE$/);
+        assert.match(value, /^\/run\/secrets\/(?:database_url|redis_url)$/);
+      }
+    }
   }
 });
 

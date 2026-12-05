@@ -49,10 +49,22 @@ services:
     env_file:
       - env/api-public.env
     networks:
-      - public-app
+      public-app:
+        ipv4_address: 172.31.10.20
+      data:
     secrets:
       - source: api_public_github_webhook_hmac
         target: github_webhook_hmac
+        uid: '1000'
+        gid: '1000'
+        mode: 0400
+      - source: api_public_database_url
+        target: database_url
+        uid: '1000'
+        gid: '1000'
+        mode: 0400
+      - source: api_public_redis_url
+        target: redis_url
         uid: '1000'
         gid: '1000'
         mode: 0400
@@ -112,7 +124,9 @@ services:
     env_file:
       - env/api-admin.env
     networks:
-      - admin-app
+      admin-app:
+        ipv4_address: 172.31.20.20
+      data:
     secrets:
       - source: api_admin_admin_session
         target: admin_session
@@ -121,6 +135,16 @@ services:
         mode: 0400
       - source: api_admin_mfa_master_key
         target: mfa_master_key
+        uid: '1000'
+        gid: '1000'
+        mode: 0400
+      - source: api_admin_database_url
+        target: database_url
+        uid: '1000'
+        gid: '1000'
+        mode: 0400
+      - source: api_admin_redis_url
+        target: redis_url
         uid: '1000'
         gid: '1000'
         mode: 0400
@@ -152,6 +176,7 @@ services:
       - env/worker.env
     networks:
       - worker-egress
+      - data
     secrets:
       - source: worker_github_app_private_key
         target: github_app_private_key
@@ -160,6 +185,16 @@ services:
         mode: 0400
       - source: worker_mail_provider_key
         target: mail_provider_key
+        uid: '1000'
+        gid: '1000'
+        mode: 0400
+      - source: worker_database_url
+        target: database_url
+        uid: '1000'
+        gid: '1000'
+        mode: 0400
+      - source: worker_redis_url
+        target: redis_url
         uid: '1000'
         gid: '1000'
         mode: 0400
@@ -174,14 +209,26 @@ services:
 secrets:
   api_public_github_webhook_hmac:
     file: ${ORVYND_RUNTIME_SECRET_ROOT:-/etc/orvynd/runtime}/api-public/github-webhook-hmac
+  api_public_database_url:
+    file: ${ORVYND_RUNTIME_SECRET_ROOT:-/etc/orvynd/runtime}/api-public/database-url
+  api_public_redis_url:
+    file: ${ORVYND_RUNTIME_SECRET_ROOT:-/etc/orvynd/runtime}/api-public/redis-url
   api_admin_admin_session:
     file: ${ORVYND_RUNTIME_SECRET_ROOT:-/etc/orvynd/runtime}/api-admin/admin-session
   api_admin_mfa_master_key:
     file: ${ORVYND_RUNTIME_SECRET_ROOT:-/etc/orvynd/runtime}/api-admin/mfa-master-key
+  api_admin_database_url:
+    file: ${ORVYND_RUNTIME_SECRET_ROOT:-/etc/orvynd/runtime}/api-admin/database-url
+  api_admin_redis_url:
+    file: ${ORVYND_RUNTIME_SECRET_ROOT:-/etc/orvynd/runtime}/api-admin/redis-url
   worker_github_app_private_key:
     file: ${ORVYND_RUNTIME_SECRET_ROOT:-/etc/orvynd/runtime}/worker/github-app-private-key
   worker_mail_provider_key:
     file: ${ORVYND_RUNTIME_SECRET_ROOT:-/etc/orvynd/runtime}/worker/mail-provider-key
+  worker_database_url:
+    file: ${ORVYND_RUNTIME_SECRET_ROOT:-/etc/orvynd/runtime}/worker/database-url
+  worker_redis_url:
+    file: ${ORVYND_RUNTIME_SECRET_ROOT:-/etc/orvynd/runtime}/worker/redis-url
 
 networks:
   public-app:
@@ -189,13 +236,27 @@ networks:
     driver: bridge
     internal: true
     enable_ipv6: false
+    ipam:
+      config:
+        - subnet: 172.31.10.0/24
   admin-app:
     name: orvynd-runtime-admin-app
     driver: bridge
     internal: true
     enable_ipv6: false
+    ipam:
+      config:
+        - subnet: 172.31.20.0/24
   worker-egress:
     name: orvynd-runtime-worker-egress
     driver: bridge
     internal: false
+    enable_ipv6: false
+    ipam:
+      config:
+        - subnet: 172.31.30.0/24
+  data:
+    name: orvynd-data-data
+    driver: bridge
+    external: true
     enable_ipv6: false

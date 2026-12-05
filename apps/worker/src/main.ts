@@ -1,9 +1,12 @@
 import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 
+import { readRuntimeDataConfig } from '@orvynd/config';
+
 import { WorkerModule } from './worker.module.js';
 
 export async function bootstrapWorker(): Promise<void> {
+  readRuntimeDataConfig('worker');
   const app = await NestFactory.createApplicationContext(WorkerModule);
   app.enableShutdownHooks();
 

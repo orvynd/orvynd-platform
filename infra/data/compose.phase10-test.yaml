@@ -1,0 +1,26 @@
+name: orvynd-phase10-data
+
+services:
+  postgres:
+    restart: 'no'
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ${ORVYND_PHASE10_SECRET_DIR:?phase 10 secret directory is required}/postgres_password:/run/secrets/postgres_password:ro
+
+  redis:
+    restart: 'no'
+    volumes:
+      - redis-data:/data
+      - ./redis.test.conf:/etc/redis/redis.conf:ro
+      - ${ORVYND_PHASE10_SECRET_DIR:?phase 10 secret directory is required}/redis.acl:/etc/redis/users.acl:ro
+      - ${ORVYND_PHASE10_SECRET_DIR:?phase 10 secret directory is required}/redis_password:/run/secrets/redis_password:ro
+
+networks:
+  data:
+    name: orvynd-phase10-data-data
+
+volumes:
+  postgres-data:
+    name: orvynd-phase10-data-postgres
+  redis-data:
+    name: orvynd-phase10-data-redis

@@ -2,11 +2,30 @@
   "name": "@orvynd/config",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "description": "Shared TypeScript and runtime configuration baselines",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
     "./tsconfig/*": "./tsconfig/*"
   },
   "files": [
+    "dist",
     "tsconfig"
-  ]
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
 }

@@ -36,12 +36,15 @@ const networkNames = [
   'orvynd-runtime-test-admin-app',
   'orvynd-runtime-test-worker-egress',
 ];
+const dataNetwork = 'orvynd-runtime-test-data';
+const dataNetworkSubnet = '172.31.40.0/24';
+const backendDataServices = new Set(['api-public', 'api-admin', 'worker']);
 const expectedSecretTargets = {
   web: [],
-  'api-public': ['github_webhook_hmac'],
+  'api-public': ['github_webhook_hmac', 'database_url', 'redis_url'],
   admin: [],
-  'api-admin': ['admin_session', 'mfa_master_key'],
-  worker: ['github_app_private_key', 'mail_provider_key'],
+  'api-admin': ['admin_session', 'mfa_master_key', 'database_url', 'redis_url'],
+  worker: ['github_app_private_key', 'mail_provider_key', 'database_url', 'redis_url'],
 };
 const secretValues = {
   github_webhook_hmac: 'phase09-public-webhook-hmac-sentinel-v1',
@@ -50,6 +53,31 @@ const secretValues = {
   github_app_private_key: 'phase09-worker-github-app-key-sentinel-v1',
   mail_provider_key: 'phase09-worker-mail-provider-key-sentinel-v1',
 };
+const runtimeSecretValues = {
+  'api-public': {
+    database_url: 'postgresql://api_public:phase09-public-db@172.24.0.10:5432/orvynd',
+    redis_url: 'redis://api_public:phase09-public-redis@172.24.0.20:6379/0',
+  },
+  'api-admin': {
+    database_url: 'postgresql://api_admin:phase09-admin-db@172.24.0.10:5432/orvynd',
+    redis_url: 'redis://api_admin:phase09-admin-redis@172.24.0.20:6379/0',
+  },
+  worker: {
+    database_url: 'postgresql://worker:phase09-worker-db@172.24.0.10:5432/orvynd',
+    redis_url: 'redis://worker:phase09-worker-redis@172.24.0.20:6379/0',
+  },
+};
+const allSecretValues = [
+  ...Object.values(secretValues),
+  ...Object.values(runtimeSecretValues).flatMap((values) => Object.values(values)),
+];
+const allSecretTargets = [...new Set(Object.values(expectedSecretTargets).flat())];
+function expectedSecretValue(service, target) {
+  if (target === 'database_url' || target === 'redis_url') {
+    return runtimeSecretValues[service][target];
+  }
+  return secretValues[target];
+}
 const forbiddenByService = {
   web: ['AdminAppModule', 'PublicAppModule', 'apps/admin/server.js', 'admin-main.js', 'public-main.js'],
   'api-public': [
@@ -148,6 +176,10 @@ function containerIp(service) {
   );
 }
 
+function containerDataIp(service) {
+  return inspect(containers[service], `{{(index .NetworkSettings.Networks ${JSON.stringify(dataNetwork)}).IPAddress}}`);
+}
+
 function fetchFrom(source, url) {
   const script = `let finished = false;
     const finish = (value) => {
@@ -193,7 +225,7 @@ test(
         throw new Error(`refusing to run alongside existing container ${container}`);
       }
     }
-    for (const network of networkNames) {
+    for (const network of [...networkNames, dataNetwork]) {
       if (dockerOk(['network', 'inspect', network])) {
         throw new Error(`refusing to run alongside existing network ${network}`);
       }
@@ -208,10 +240,16 @@ test(
     }
     for (const [directory, fileName, value] of [
       ['api-public', 'github-webhook-hmac', secretValues.github_webhook_hmac],
+      ['api-public', 'database-url', runtimeSecretValues['api-public'].database_url],
+      ['api-public', 'redis-url', runtimeSecretValues['api-public'].redis_url],
       ['api-admin', 'admin-session', secretValues.admin_session],
       ['api-admin', 'mfa-master-key', secretValues.mfa_master_key],
+      ['api-admin', 'database-url', runtimeSecretValues['api-admin'].database_url],
+      ['api-admin', 'redis-url', runtimeSecretValues['api-admin'].redis_url],
       ['worker', 'github-app-private-key', secretValues.github_app_private_key],
       ['worker', 'mail-provider-key', secretValues.mail_provider_key],
+      ['worker', 'database-url', runtimeSecretValues.worker.database_url],
+      ['worker', 'redis-url', runtimeSecretValues.worker.redis_url],
     ]) {
       const file = path.join(secretRoot, directory, fileName);
       // Compose bind-mounts file-backed secrets, so the host owner/mode is
@@ -228,7 +266,7 @@ test(
         for (const container of Object.values(containers)) {
           run('docker', ['rm', '--force', container]);
         }
-        for (const network of networkNames) {
+        for (const network of [...networkNames, dataNetwork]) {
           run('docker', ['network', 'rm', network]);
         }
       }
@@ -238,6 +276,7 @@ test(
     resourcesCreated = true;
     compose(secretRoot, ['config', '--quiet'], { timeout: 60_000 });
     report(`phase09-integration: docker=${dockerInfo.stdout.trim()} skip=no`);
+    docker(['network', 'create', '--driver', 'bridge', '--internal', '--subnet', dataNetworkSubnet, dataNetwork]);
     compose(secretRoot, ['build', '--pull'], { timeout: 900_000 });
     compose(secretRoot, ['up', '--detach', '--no-build'], { timeout: 120_000 });
     waitForHealth();
@@ -281,7 +320,11 @@ test(
       assert.equal(inspect(container, '{{.HostConfig.Init}}'), 'true');
       assert.equal(inspect(container, '{{.HostConfig.PidsLimit}}'), '128');
       assert.ok(Number(inspect(container, '{{.HostConfig.Memory}}')) > 0);
-      assert.equal(inspect(container, '{{.HostConfig.NetworkMode}}'), serviceNetworks[service]);
+      const networkMode = inspect(container, '{{.HostConfig.NetworkMode}}');
+      const expectedNetworkModes = backendDataServices.has(service)
+        ? [serviceNetworks[service], dataNetwork]
+        : [serviceNetworks[service]];
+      assert.ok(expectedNetworkModes.includes(networkMode), `${service} has unexpected primary network ${networkMode}`);
       assert.equal(inspect(container, '{{.State.OOMKilled}}'), 'false');
       assert.equal(inspect(container, '{{.State.Health.Status}}'), 'healthy');
       assert.equal(inspect(container, '{{.HostConfig.LogConfig.Type}}'), 'json-file');
@@ -290,7 +333,10 @@ test(
       const bindings = inspect(container, '{{json .HostConfig.PortBindings}}');
       assert.ok(bindings === '{}' || bindings === 'null' || bindings === '', 'host ports must not be published');
       const networks = Object.keys(JSON.parse(inspect(container, '{{json .NetworkSettings.Networks}}')));
-      assert.deepEqual(networks, [serviceNetworks[service]]);
+      const expectedContainerNetworks = backendDataServices.has(service)
+        ? [serviceNetworks[service], dataNetwork]
+        : [serviceNetworks[service]];
+      assert.deepEqual(networks.sort(), expectedContainerNetworks.sort());
 
       const env = Object.fromEntries(
         JSON.parse(inspect(container, '{{json .Config.Env}}')).map((entry) => {
@@ -304,7 +350,7 @@ test(
         assert.doesNotMatch(key, /PASSWORD|SECRET|TOKEN|PRIVATE|HMAC|MFA_MASTER/i);
       }
       for (const value of [...Object.values(env), inspect(container, '{{json .Config}}')]) {
-        for (const sentinel of Object.values(secretValues)) {
+        for (const sentinel of allSecretValues) {
           assert.ok(!value.includes(sentinel), `${service} env/image config contains a runtime secret value`);
         }
       }
@@ -328,9 +374,12 @@ test(
 
     for (const [service, targets] of Object.entries(expectedSecretTargets)) {
       for (const target of targets) {
-        assert.equal(containerSh(containers[service], `cat /run/secrets/${target}`), secretValues[target]);
+        assert.equal(
+          containerSh(containers[service], `cat /run/secrets/${target}`),
+          expectedSecretValue(service, target),
+        );
       }
-      const otherTargets = Object.keys(secretValues).filter((target) => !targets.includes(target));
+      const otherTargets = allSecretTargets.filter((target) => !targets.includes(target));
       for (const target of otherTargets) {
         assert.equal(
           containerRun(containers[service], ['sh', '-c', `test ! -e /run/secrets/${target}`]).status,
@@ -343,7 +392,7 @@ test(
       const appScan = containerRun(container, [
         'sh',
         '-c',
-        `if grep -R -I -F -l ${Object.values(secretValues)
+        `if grep -R -I -F -l ${allSecretValues
           .map((value) => `-e ${JSON.stringify(value)}`)
           .join(' ')} /app 2>/dev/null; then exit 1; fi`,
       ]);
@@ -430,6 +479,22 @@ test(
       const url = `http://${containerIp(target)}:${port}/`;
       const result = fetchFrom(source, url);
       assert.match(result, /^BLOCKED:/, `${source} must not reach ${target}: ${result}`);
+      assert.doesNotMatch(result, /REACHABLE:/);
+    }
+    for (const [source, target, port] of [
+      ['api-public', 'api-admin', 3021],
+      ['api-public', 'worker', 9],
+      ['api-admin', 'api-public', 3020],
+      ['api-admin', 'worker', 9],
+      ['worker', 'api-public', 3020],
+      ['worker', 'api-admin', 3021],
+    ]) {
+      const result = fetchFrom(source, `http://${containerDataIp(target)}:${port}/`);
+      assert.match(
+        result,
+        /^BLOCKED:/,
+        `${source} must not reach ${target} through the shared data network: ${result}`,
+      );
       assert.doesNotMatch(result, /REACHABLE:/);
     }
     report('network: intra-runtime health paths reachable; all cross-runtime probes blocked');

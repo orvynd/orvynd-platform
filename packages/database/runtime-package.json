@@ -1,0 +1,11 @@
+{
+  "name": "@orvynd/database-migration-runtime",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@orvynd/config": "0.0.0",
+    "drizzle-orm": "0.45.4",
+    "pg": "8.23.1"
+  }
+}

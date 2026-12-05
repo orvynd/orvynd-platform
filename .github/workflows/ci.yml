@@ -110,6 +110,12 @@ jobs:
       - name: Verify isolated application runtimes with ephemeral containers
         run: pnpm test:phase09:integration
 
+      - name: Verify runtime config and database migration contracts
+        run: pnpm test:phase10
+
+      - name: Verify fresh/upgrade migrations and database/Redis role boundaries
+        run: pnpm test:phase10:integration
+
       - name: Scan source and configuration for secrets
         run: pnpm check:secrets
 

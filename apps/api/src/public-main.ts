@@ -1,10 +1,13 @@
 import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 
+import { readRuntimeDataConfig } from '@orvynd/config';
+
 import { PublicAppModule } from './public/public-app.module.js';
 import { readPort } from './runtime/port.js';
 
 export async function bootstrapPublicApi(): Promise<void> {
+  readRuntimeDataConfig('api-public');
   const host = process.env.ORVYND_API_HOST ?? '127.0.0.1';
   const port = readPort(process.env.ORVYND_PUBLIC_API_PORT, 3020);
   const app = await NestFactory.create(PublicAppModule);

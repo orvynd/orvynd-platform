@@ -13,6 +13,8 @@ const requiredQualityCommands = [
   'pnpm test:phase08:integration',
   'pnpm test:phase09',
   'pnpm test:phase09:integration',
+  'pnpm test:phase10',
+  'pnpm test:phase10:integration',
   'pnpm check:secrets',
   'pnpm format:check',
   'pnpm lint',
