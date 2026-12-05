@@ -37,7 +37,11 @@ export default defineConfig({
     {
       command: 'pnpm --filter @orvynd/web start',
       url: 'http://127.0.0.1:3000',
-      env: { ORVYND_UI_PREVIEW: '1', ORVYND_CLIENT_IP_DIAGNOSTICS: '1' },
+      env: {
+        ORVYND_UI_PREVIEW: '1',
+        ORVYND_CLIENT_IP_DIAGNOSTICS: '1',
+        ORVYND_MODULE_FIXTURE: '1',
+      },
       reuseExistingServer: !ci,
       timeout: 120_000,
     },
