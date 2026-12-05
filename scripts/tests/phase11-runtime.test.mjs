@@ -18,11 +18,11 @@ const theme = await read('packages/ui/src/theme.tsx');
 const form = await read('packages/ui/src/form.tsx');
 const dialog = await read('packages/ui/src/dialog.tsx');
 const styles = await read('packages/ui/styles.css');
-const webLayout = await read('apps/web/app/layout.tsx');
+const webLayout = await read('apps/web/app/[locale]/layout.tsx');
 const adminLayout = await read('apps/admin/app/layout.tsx');
 const webDockerfile = await read('apps/web/Dockerfile');
 const adminDockerfile = await read('apps/admin/Dockerfile');
-const webPreview = await read('apps/web/app/ui-preview/page.tsx');
+const webPreview = await read('apps/web/app/(utility)/ui-preview/page.tsx');
 const adminPreview = await read('apps/admin/app/ui-preview/page.tsx');
 const bootstrap = await read('apps/web/public/theme-bootstrap.js');
 const playwright = await read('playwright.config.mjs');
@@ -123,9 +123,10 @@ test('both applications consume the shared UI without changing their runtime ide
     assert.equal(manifest.dependencies.react, '19.3.1');
     assert.equal(manifest.dependencies.next, '16.5.0');
     assert.match(layout, /import '@orvynd\/ui\/styles\.css'/);
-    assert.match(layout, /<html lang="en" data-theme="dark"/);
     assert.match(layout, /theme-bootstrap\.js/);
   }
+  assert.match(webLayout, /<html lang=\{locale\}/);
+  assert.match(adminLayout, /<html lang="en" data-theme="dark"/);
   assert.match(adminLayout, /index: false/);
   assert.match(adminLayout, /follow: false/);
 });

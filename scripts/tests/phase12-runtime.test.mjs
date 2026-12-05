@@ -13,16 +13,17 @@ const webPackage = JSON.parse(await read('apps/web/package.json'));
 const coreIndex = await read('packages/core/src/index.ts');
 const clientIp = await read('packages/core/src/client-ip.ts');
 const clientIpTest = await read('packages/core/src/client-ip.test.ts');
-const webLayout = await read('apps/web/app/layout.tsx');
+const webLayout = await read('apps/web/app/[locale]/layout.tsx');
 const webDockerfile = await read('apps/web/Dockerfile');
-const siteLayout = await read('apps/web/app/(site)/layout.tsx');
+const siteLayout = await read('apps/web/app/[locale]/(site)/layout.tsx');
 const siteShell = await read('apps/web/app/site-shell.tsx');
 const siteCss = await read('apps/web/app/site.css');
-const home = await read('apps/web/app/(site)/page.tsx');
-const notFound = await read('apps/web/app/not-found.tsx');
+const home = await read('apps/web/app/[locale]/(site)/page.tsx');
+const notFound = await read('apps/web/app/global-not-found.tsx');
 const notFoundContent = await read('apps/web/app/not-found-content.tsx');
-const siteNotFound = await read('apps/web/app/(site)/not-found.tsx');
-const diagnostics = await read('apps/web/app/diagnostics/client-ip/route.ts');
+const diagnostics = await read('apps/web/app/(utility)/diagnostics/client-ip/route.ts');
+const enCatalog = await read('packages/i18n/src/messages/en.json');
+const trCatalog = await read('packages/i18n/src/messages/tr.json');
 const caddyProduction = await read('infra/caddy-public/Caddyfile.production');
 const caddySnippet = await read('infra/caddy-public/orvynd-client-ip.caddy');
 const trustedFixture = await read('tests/fixtures/phase12-caddy/trusted.Caddyfile');
@@ -36,25 +37,36 @@ const ciConfig = YAML.parse(ci);
 
 test('public layout composes a branded responsive header, navigation and footer', () => {
   assert.match(webLayout, /import '@orvynd\/ui\/styles\.css'/);
-  assert.match(webLayout, /import '\.\/site\.css'/);
-  assert.match(siteLayout, /SiteFrame/);
+  assert.match(webLayout, /import '\.\.\/site\.css'/);
+  assert.match(webLayout, /<SiteFrame locale=\{locale\}>/);
+  assert.match(siteLayout, /return children/);
   for (const token of [
-    'aria-label="Orvynd home"',
-    'aria-label="Primary navigation"',
-    'aria-label="Mobile navigation"',
-    'aria-label="Footer navigation"',
+    "t.t('navigation.home')",
+    "t.t('navigation.primary')",
+    "t.t('navigation.mobile')",
+    "t.t('navigation.footer')",
     'href="#main-content"',
-    'Skip to main content',
-    '<ThemeToggle />',
+    "t.t('skipLink')",
+    '<ThemeToggle',
     '<details className="orvynd-mobile-nav">',
     '<summary className="orvynd-mobile-nav__summary">',
-    'aria-label="Footer navigation"',
-    '© 2026 Orvynd',
+    "t.t('footer.copyright', { year: 2026 })",
   ]) {
     assert.ok(siteShell.includes(token), `site shell missing ${token}`);
   }
+  for (const label of [
+    'Orvynd home',
+    'Primary navigation',
+    'Mobile navigation',
+    'Footer navigation',
+    'Skip to main content',
+    '© {year} Orvynd',
+  ]) {
+    assert.ok(enCatalog.includes(label), `English catalog missing ${label}`);
+  }
+  assert.ok(trCatalog.includes('Ana içeriğe geç'));
   for (const section of ['projects', 'documentation', 'changelog']) {
-    assert.ok(siteShell.includes(`/#${section}`), `missing ${section} navigation target`);
+    assert.ok(siteShell.includes(`hash: '${section}'`), `missing ${section} navigation target`);
     assert.ok(home.includes(`id="${section}"`), `missing ${section} section`);
   }
 });
@@ -77,22 +89,27 @@ test('responsive CSS covers desktop, mobile, visible focus, motion and 44px targ
 
 test('home is a real public landing surface rather than a preview placeholder', () => {
   assert.match(home, /id="main-content"/);
-  assert.match(home, /Build better\. Play with confidence\./);
-  assert.match(home, /Example project/);
-  assert.match(home, /role="group" aria-label="Example compatibility"/);
+  assert.match(home, /t\.t\('home\.title'\)/);
+  assert.match(home, /t\.t\('home\.exampleProject'\)/);
+  assert.match(home, /role="group" aria-label=\{t\.t\('home\.compatibilityLabel'\)\}/);
+  assert.ok(enCatalog.includes('Build better. Play with confidence.'));
+  assert.ok(enCatalog.includes('Example project'));
+  assert.ok(trCatalog.includes('Daha iyi kur. Güvenle oyna.'));
   assert.doesNotMatch(home, /Platform foundation is ready|ui-preview/);
 });
 
 test('404 is branded, noindex and reachable through the site frame', () => {
-  assert.match(notFound, /Page not found \| Orvynd/);
+  assert.match(notFound, /t\.t\('metadata\.notFoundTitle'\)/);
   assert.match(notFound, /robots: \{ index: false, follow: false, nocache: true \}/);
-  assert.match(notFound, /<SiteFrame>/);
+  assert.match(notFound, /<SiteFrame locale=\{locale\}>/);
+  assert.match(notFound, /<html lang=\{locale\}/);
   assert.doesNotMatch(notFound, /id="main-content"/);
-  assert.match(siteNotFound, /<NotFoundContent \/>/);
-  assert.doesNotMatch(siteNotFound, /<SiteFrame>/);
   assert.match(notFoundContent, /id="main-content"/);
-  assert.match(notFoundContent, /Return home/);
-  assert.match(notFoundContent, /This path leads somewhere unexpected\./);
+  for (const token of ['notFound.returnHome', 'notFound.title', 'notFound.exploreProjects']) {
+    assert.ok(notFoundContent.includes(`t.t('${token}')`), `404 content missing ${token}`);
+  }
+  assert.ok(enCatalog.includes('Page not found | Orvynd'));
+  assert.ok(enCatalog.includes('This path leads somewhere unexpected.'));
 });
 
 test('canonical client IP parsing is strict, framework-free and ignores browser forwarding headers', () => {

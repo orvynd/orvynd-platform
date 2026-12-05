@@ -1,0 +1,52 @@
+$ pnpm test:phase14:integration
+$ pnpm --filter @orvynd/core build && pnpm --filter @orvynd/i18n build && pnpm --filter @orvynd/ui build && pnpm --filter @orvynd/admin build && pnpm --filter @orvynd/web build && node --test scripts/tests/phase14-integration.test.mjs
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json && node scripts/copy-messages.mjs
+Emitted 2 i18n catalogs to dist/messages.
+$ tsc -p tsconfig.build.json
+$ next build
+✓ Compiled successfully
+✓ Finished TypeScript
+Route (app)
+┌ ƒ /_not-found
+├   /[locale]
+│ ├ ● /en
+│ └ ● /tr
+├ ƒ /diagnostics/client-ip
+└ ƒ /ui-preview
+
+ƒ Proxy (Middleware)
+
+Running 6 tests using 1 worker
+
+[1/6] root redirects use safe localized paths with cache variance and no open redirect
+[2/6] the language switcher preserves the current page, stores consent-free preference and localizes the shell
+[3/6] localized metadata emits canonical and alternates only for published locales
+[4/6] unknown localized routes return a branded Turkish noindex 404 with axe coverage
+[5/6] assets, utilities and future machine routes bypass locale redirects
+[6/6] axe reports no WCAG A/AA violations on the Turkish shell in both themes
+  6 passed (9.8s)
+Playwright tests=6
+axe violations=0
+
+$ ORVYND_I18N_PUBLICATION_FIXTURE=en-only pnpm --filter @orvynd/web build
+Route (app)
+┌ ƒ /_not-found
+├   /[locale]
+│ └ ● /en
+├ ƒ /diagnostics/client-ip
+└ ƒ /ui-preview
+
+en-only publication: /tr=404, /en=200, no TR alternate/canonical
+locale negotiation: unpublished TR falls back to EN redirect
+spoofed x-orvynd-locale on the unpublished TR route is stripped and does not select Turkish
+phase14-integration: PASS
+✔ real Chromium verifies EN/TR routing, alternates, missing keys and locale-safe 404 behavior (22690.6534ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22772.7203

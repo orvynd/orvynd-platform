@@ -11,6 +11,7 @@ COPY . .
 COPY apps/web/runtime-package.json /tmp/runtime-package.json
 RUN pnpm install --frozen-lockfile \
   && pnpm --filter @orvynd/core build \
+  && pnpm --filter @orvynd/i18n build \
   && pnpm --filter @orvynd/ui build \
   && pnpm --filter @orvynd/web build \
   && cp /tmp/runtime-package.json /workspace/apps/web/.next/standalone/apps/web/package.json
@@ -25,5 +26,5 @@ COPY --from=build /workspace/apps/web/public ./apps/web/public
 USER node
 
 HEALTHCHECK --interval=10s --timeout=3s --start-period=15s --retries=6 \
-  CMD ["node", "-e", "fetch('http://127.0.0.1:3000/').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"]
+  CMD ["node", "-e", "fetch('http://127.0.0.1:3000/en').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"]
 CMD ["node", "apps/web/server.js"]

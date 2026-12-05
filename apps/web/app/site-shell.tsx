@@ -1,12 +1,26 @@
 import type { ReactNode } from 'react';
 
+import { createTranslator, localeDisplayNames, type Locale, type Translator } from '@orvynd/i18n';
 import { ThemeToggle } from '@orvynd/ui';
 
+import { LocaleSwitcher } from './locale-switcher';
+import { webLocalePublication } from './locale-publication';
+
 const navigation = [
-  { href: '/#projects', label: 'Projects' },
-  { href: '/#documentation', label: 'Documentation' },
-  { href: '/#changelog', label: 'Changelog' },
+  { hash: 'projects', key: 'navigation.projects' },
+  { hash: 'documentation', key: 'navigation.documentation' },
+  { hash: 'changelog', key: 'navigation.changelog' },
 ] as const;
+
+function navigationSwitchLabels(locale: Locale): Readonly<Record<string, string>> {
+  const t = createTranslator(locale);
+  return Object.fromEntries(
+    webLocalePublication.publishedLocales.map((publishedLocale) => [
+      publishedLocale,
+      t.t('language.switchTo', { language: localeDisplayNames[publishedLocale] }),
+    ]),
+  );
+}
 
 function BrandMark() {
   return (
@@ -23,13 +37,21 @@ function BrandMark() {
   );
 }
 
-function NavigationLinks({ mobile = false }: { readonly mobile?: boolean }) {
+function NavigationLinks({
+  locale,
+  mobile = false,
+  t,
+}: {
+  readonly locale: Locale;
+  readonly mobile?: boolean;
+  readonly t: Translator;
+}) {
   return (
     <ul className={mobile ? 'orvynd-mobile-nav__list' : 'orvynd-site-nav__list'}>
       {navigation.map((item) => (
-        <li key={item.href}>
-          <a className={mobile ? 'orvynd-mobile-nav__link' : 'orvynd-site-nav__link'} href={item.href}>
-            {item.label}
+        <li key={item.hash}>
+          <a className={mobile ? 'orvynd-mobile-nav__link' : 'orvynd-site-nav__link'} href={`/${locale}#${item.hash}`}>
+            {t.t(item.key)}
           </a>
         </li>
       ))}
@@ -37,21 +59,34 @@ function NavigationLinks({ mobile = false }: { readonly mobile?: boolean }) {
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({ locale }: { readonly locale: Locale }) {
+  const t = createTranslator(locale);
   return (
     <header className="orvynd-site-header">
       <div className="orvynd-site-header__inner">
-        <a className="orvynd-brand" href="/" aria-label="Orvynd home">
+        <a className="orvynd-brand" href={`/${locale}`} aria-label={t.t('navigation.home')}>
           <BrandMark />
           <span>Orvynd</span>
         </a>
 
-        <nav className="orvynd-site-nav" aria-label="Primary navigation">
-          <NavigationLinks />
+        <nav className="orvynd-site-nav" aria-label={t.t('navigation.primary')}>
+          <NavigationLinks locale={locale} t={t} />
         </nav>
 
         <div className="orvynd-site-header__actions">
-          <ThemeToggle />
+          <LocaleSwitcher
+            className="orvynd-locale-switcher--header"
+            currentLocale={locale}
+            publishedLocales={webLocalePublication.publishedLocales}
+            label={t.t('language.label')}
+            switchLabels={navigationSwitchLabels(locale)}
+          />
+          <ThemeToggle
+            labels={{
+              switchToLight: t.t('theme.switchToLight'),
+              switchToDark: t.t('theme.switchToDark'),
+            }}
+          />
           <details className="orvynd-mobile-nav">
             <summary className="orvynd-mobile-nav__summary">
               <svg
@@ -66,10 +101,17 @@ export function SiteHeader() {
               >
                 <path d="M4 7h16M4 12h16M4 17h16" />
               </svg>
-              <span>Menu</span>
+              <span>{t.t('navigation.menu')}</span>
             </summary>
-            <nav className="orvynd-mobile-nav__panel" aria-label="Mobile navigation">
-              <NavigationLinks mobile />
+            <nav className="orvynd-mobile-nav__panel" aria-label={t.t('navigation.mobile')}>
+              <NavigationLinks locale={locale} mobile t={t} />
+              <LocaleSwitcher
+                className="orvynd-locale-switcher--mobile"
+                currentLocale={locale}
+                publishedLocales={webLocalePublication.publishedLocales}
+                label={t.t('language.label')}
+                switchLabels={navigationSwitchLabels(locale)}
+              />
             </nav>
           </details>
         </div>
@@ -78,35 +120,37 @@ export function SiteHeader() {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ locale }: { readonly locale: Locale }) {
+  const t = createTranslator(locale);
   return (
     <footer className="orvynd-site-footer">
       <div className="orvynd-site-footer__inner">
         <div className="orvynd-site-footer__identity">
-          <a className="orvynd-brand" href="/" aria-label="Orvynd home">
+          <a className="orvynd-brand" href={`/${locale}`} aria-label={t.t('navigation.home')}>
             <BrandMark />
             <span>Orvynd</span>
           </a>
-          <p>Minecraft projects, releases and documentation in one focused place.</p>
+          <p>{t.t('footer.description')}</p>
         </div>
-        <nav aria-label="Footer navigation">
-          <NavigationLinks />
+        <nav aria-label={t.t('navigation.footer')}>
+          <NavigationLinks locale={locale} t={t} />
         </nav>
-        <p className="orvynd-site-footer__meta">© 2026 Orvynd. Built for the community.</p>
+        <p className="orvynd-site-footer__meta">{t.t('footer.copyright', { year: 2026 })}</p>
       </div>
     </footer>
   );
 }
 
-export function SiteFrame({ children }: { readonly children: ReactNode }) {
+export function SiteFrame({ children, locale }: { readonly children: ReactNode; readonly locale: Locale }) {
+  const t = createTranslator(locale);
   return (
     <div className="orvynd-site-frame">
       <a className="orvynd-skip-link" href="#main-content">
-        Skip to main content
+        {t.t('skipLink')}
       </a>
-      <SiteHeader />
+      <SiteHeader locale={locale} />
       <div className="orvynd-site-frame__content">{children}</div>
-      <SiteFooter />
+      <SiteFooter locale={locale} />
     </div>
   );
 }

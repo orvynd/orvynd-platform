@@ -1,15 +1,18 @@
-export function NotFoundContent() {
+import { createTranslator, type Locale } from '@orvynd/i18n';
+
+export function NotFoundContent({ locale }: { readonly locale: Locale }) {
+  const t = createTranslator(locale);
   return (
     <main id="main-content" className="orvynd-not-found" tabIndex={-1}>
-      <p className="orvynd-not-found__code">404 — Page not found</p>
-      <h1>This path leads somewhere unexpected.</h1>
-      <p>The page may have moved, the address may be incomplete, or the content may not be public yet.</p>
+      <p className="orvynd-not-found__code">{t.t('notFound.code')}</p>
+      <h1>{t.t('notFound.title')}</h1>
+      <p>{t.t('notFound.description')}</p>
       <div className="orvynd-hero__actions">
-        <a className="orvynd-button-link orvynd-button-link--primary" href="/">
-          Return home
+        <a className="orvynd-button-link orvynd-button-link--primary" href={`/${locale}`}>
+          {t.t('notFound.returnHome')}
         </a>
-        <a className="orvynd-button-link orvynd-button-link--secondary" href="/#projects">
-          Explore projects
+        <a className="orvynd-button-link orvynd-button-link--secondary" href={`/${locale}#projects`}>
+          {t.t('notFound.exploreProjects')}
         </a>
       </div>
     </main>

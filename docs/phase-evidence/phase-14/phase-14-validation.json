@@ -1,0 +1,36 @@
+{
+  "Status": "PASS",
+  "Phase": "14",
+  "Scope": "local/CI Git-based ICU i18n, EN/TR locale routing, publication-aware alternates and localized 404",
+  "Locales": ["en", "tr"],
+  "IcuMessageFormat": "12.2.1",
+  "I18nUnitTests": 14,
+  "StaticTests": 7,
+  "BrowserTests": 6,
+  "AxeViolations": 0,
+  "Localized404": {
+    "PublishedLocale": "tr",
+    "UnpublishedLocaleFallback": "en",
+    "HeaderSpoofingRejected": true,
+    "NoIndex": true
+  },
+  "UnpublishedLocaleFixture": {
+    "Name": "en-only",
+    "TurkishRoute": 404,
+    "TurkishAlternate": false,
+    "FallbackRedirect": "/en"
+  },
+  "SitemapConsumer": false,
+  "RuntimeRegression": "PASS",
+  "Phase11Regression": "14/14 PASS",
+  "Phase12Regression": "9/9 PASS",
+  "Phase13Regression": "11/11 PASS",
+  "VisualBaselinesUpdated": {
+    "Windows": 6,
+    "Linux": 6,
+    "ManualSnapshotReview": true
+  },
+  "HumanScreenReaderTesting": "Deferred to Faz 59 WCAG launch gate",
+  "ProductionDeployment": false,
+  "Failures": []
+}

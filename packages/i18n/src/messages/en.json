@@ -1,0 +1,70 @@
+{
+  "metadata": {
+    "siteName": "Orvynd",
+    "homeTitle": "Orvynd",
+    "homeDescription": "Minecraft projects, releases, documentation and downloads.",
+    "notFoundTitle": "Page not found | Orvynd",
+    "notFoundDescription": "The requested Orvynd page could not be found."
+  },
+  "navigation": {
+    "home": "Orvynd home",
+    "primary": "Primary navigation",
+    "mobile": "Mobile navigation",
+    "footer": "Footer navigation",
+    "projects": "Projects",
+    "documentation": "Documentation",
+    "changelog": "Changelog",
+    "menu": "Menu"
+  },
+  "language": {
+    "label": "Language",
+    "switchTo": "Switch language to {language}"
+  },
+  "theme": {
+    "switchToLight": "Switch to light theme",
+    "switchToDark": "Switch to dark theme"
+  },
+  "skipLink": "Skip to main content",
+  "home": {
+    "eyebrow": "Minecraft, made clearer",
+    "title": "Build better. Play with confidence.",
+    "description": "Orvynd brings project releases, compatibility and documentation into one focused place. Find the right version, understand what changed and get back to playing.",
+    "exploreProjects": "Explore projects",
+    "readDocumentation": "Read documentation",
+    "exampleSummary": "Example release summary",
+    "exampleProject": "Example project",
+    "stable": "Stable",
+    "exampleReleaseDescription": "One clear release page with compatibility, changes and downloads together.",
+    "compatibilityLabel": "Example compatibility",
+    "versionTitle": "Version 1.4.0",
+    "ready": "Ready",
+    "versionDescription": "Release information is presented with a clear status and a predictable next step.",
+    "exampleCount": "{count, plural, =0 {No example releases} one {# example release} other {# example releases}}",
+    "platformEyebrow": "A focused platform",
+    "projectsTitle": "Everything has its place.",
+    "projectsSummary": "Purpose-built surfaces keep discovery, release notes and documentation easy to scan.",
+    "projectsCardTitle": "Projects",
+    "projectsCardDescription": "Browse focused project pages with clear platforms, versions and supported environments.",
+    "releasesCardTitle": "Releases",
+    "releasesCardDescription": "Understand stable and beta releases before choosing a download, including important migrations.",
+    "documentationCardTitle": "Documentation",
+    "documentationCardDescription": "Follow versioned guides that stay connected to the project and release they describe.",
+    "documentationEyebrow": "Documentation",
+    "documentationTitle": "Answers that stay in context.",
+    "documentationDescription": "Guides, compatibility notes and examples will live beside the releases they apply to. The documentation module is not public yet.",
+    "changelogEyebrow": "Changelog",
+    "changelogTitle": "Know what changed.",
+    "changelogDescription": "A single, filterable history will collect meaningful changes across Orvynd projects. No release feed is published at this stage."
+  },
+  "footer": {
+    "description": "Minecraft projects, releases and documentation in one focused place.",
+    "copyright": "© {year} Orvynd. Built for the community."
+  },
+  "notFound": {
+    "code": "404 — Page not found",
+    "title": "This path leads somewhere unexpected.",
+    "description": "The page may have moved, the address may be incomplete, or the content may not be public yet.",
+    "returnHome": "Return home",
+    "exploreProjects": "Explore projects"
+  }
+}

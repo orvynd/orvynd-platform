@@ -1,0 +1,36 @@
+$ pnpm lint
+PASS
+
+$ pnpm typecheck
+Tasks: 22 successful, 22 total
+
+$ pnpm test
+@orvynd/i18n: tests 14 passed
+workspace boundaries: tests 6 passed
+CI configuration and security regression gates: PASS
+
+$ pnpm build
+Tasks: 11 successful, 11 total
+Web routes: /en and /tr SSG; /_not-found dynamic with header-selected locale;
+/diagnostics/client-ip dynamic; /ui-preview dynamic and gated.
+
+$ pnpm format:check
+All matched files use Prettier code style!
+
+$ pnpm check:secrets
+status: PASS
+findings: []
+
+$ pnpm check:boundaries
+status: PASS
+violations: []
+
+$ pnpm audit --audit-level high
+1 moderate vulnerability (development-only GHSA-67mh-4wv8-2f99 via drizzle-kit)
+High/Critical: 0
+Exit code: 0
+
+$ pnpm test:ci
+CI configuration contract: PASS
+security architecture: PASS
+Faz 09-14 static security contracts: PASS

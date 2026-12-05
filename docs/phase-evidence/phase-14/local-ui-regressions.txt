@@ -1,0 +1,32 @@
+$ pnpm test:phase11:integration
+  14 passed (17.3s)
+visual snapshots=10
+axe violations=0
+keyboard/focus checks=2
+theme persistence and strict invalid-value fallback=2
+Playwright tests=14
+phase11-integration: PASS
+
+$ pnpm test:phase12:integration
+  9 passed (15.4s)
+visual snapshots=6
+axe violations=0
+trusted proxy and direct-header spoof tests=2
+404/noindex and responsive keyboard checks=4
+Playwright tests=9
+phase12-integration: PASS
+
+$ pnpm test:phase13:integration
+  11 passed (30.0s)
+visual snapshots=6
+axe violations=0
+private shell keyboard/404 checks=5
+public Host/direct-port negative tests=2
+private Caddy route/header tests=2
+Playwright tests=11
+phase13-integration: PASS
+
+Phase 12 localized shell baselines (EN/TR switcher, localized links and noindex 404)
+were reviewed and regenerated for both win32 and Linux. The Linux baselines were
+verified in the pinned Playwright v1.65.2 Noble image; normal integration commands
+refuse to update snapshots.
