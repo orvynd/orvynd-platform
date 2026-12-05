@@ -72,3 +72,18 @@ export {
   type RoleDefinition,
   type RoleId,
 } from './access.js';
+
+export {
+  auditActions,
+  auditOutcomes,
+  isAuditAction,
+  isAuditCorrelationId,
+  isAuditOutcome,
+  maxAuditMetadataBytes,
+  normalizeAuditCorrelationId,
+  sanitizeAuditMetadata,
+  type AuditAction,
+  type AuditMetadata,
+  type AuditOutcome,
+  type AuditPrimitive,
+} from './audit.js';

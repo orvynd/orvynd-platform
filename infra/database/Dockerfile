@@ -10,6 +10,7 @@ FROM base AS build
 COPY . .
 RUN pnpm install --frozen-lockfile \
   && pnpm --filter @orvynd/config build \
+  && pnpm --filter @orvynd/core build \
   && pnpm --filter @orvynd/database build \
   && pnpm --filter @orvynd/database deploy --prod --legacy /out/database \
   && rm -rf /out/database/src /out/database/dist /out/database/drizzle \

@@ -19,7 +19,8 @@ import {
   adminTotpFactors,
   adminUsers,
   adminWebauthnCredentials,
-  auditLogs,
+  appendAuditLog,
+  type AuditExecutor,
 } from '@orvynd/database';
 
 import { ADMIN_AUTH_CONFIG, ADMIN_DATABASE, ADMIN_REDIS, AdminRedisService, type AdminDatabase } from './auth.data.js';
@@ -150,16 +151,12 @@ export class AuthService {
       targetId?: string | null;
       metadata?: Record<string, string | number | boolean | null>;
     } = {},
-  ): Promise<unknown> {
-    return this.db.insert(auditLogs).values({
-      actorType: detail.actorType ?? 'system',
-      actorId: detail.actorId ?? null,
+  ): Promise<void> {
+    return appendAuditLog(this.db as unknown as AuditExecutor, {
+      ...detail,
       action,
       outcome,
-      targetType: detail.targetType ?? null,
-      targetId: detail.targetId ?? null,
       correlationId: context.correlationId,
-      metadata: detail.metadata ?? {},
     });
   }
 

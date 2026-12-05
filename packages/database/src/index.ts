@@ -16,5 +16,6 @@ export {
   schemaMetadata,
 } from './schema.js';
 export { runMigrations, type MigrationOptions } from './migrate.js';
+export { appendAuditLog, type AppendAuditEvent, type AuditExecutor } from './audit.js';
 export { provisionRuntimeRoles, type RuntimeRolePasswords } from './provision.js';
 export { assertSha256Verifier, renderRedisAcl, sha256Verifier, type RedisAclVerifiers } from './redis-acl.js';
