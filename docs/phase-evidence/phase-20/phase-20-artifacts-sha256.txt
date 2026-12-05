@@ -45,8 +45,8 @@ e56e793d04f31cbd7c2be0245ff6e2abe25308f13776078543df228ce25e05a9  docs/phase-evi
 9d3c567ddaf9da276cca6c84a4848636dce26eb2c130af18c08499a109f43098  docs/phase-evidence/phase-20/local-static-ci.txt
 51047a2bc4ce760df02030aa5de766b28fd1bf5ca2eaea01d5c6016a36c135d6  docs/phase-evidence/phase-20/local-test.txt
 36c0d006459066da0c21fd9963d5fd2532f3b95ec6f47d39cc0a5547ca6e1ac3  docs/phase-evidence/phase-20/local-typecheck.txt
-b059f80365489365583519bc12f20a13658d9aa4158546f7e4e9722b783bb179  docs/phase-evidence/phase-20/phase-20-validation.json
-d2bdd8680fac5ff0322abe16a43415aa62c051de2a6d17a1ab2d3c3fc2b9474e  docs/phase-evidence/phase-20/phase-20.md
+b131f34acaf749c71f340bf27137cc1cea9883d5ca593554ab007a24c3451c9a  docs/phase-evidence/phase-20/phase-20-validation.json
+18d62517368fca601905eab90e3a3ce2e0b6299e5657021bade359be38e79d2f  docs/phase-evidence/phase-20/phase-20.md
 76f3b0d7ff44f9b1188a0d3b85852c4d19b1b93b2b29a43aee101b3f0130d030  docs/phase-evidence/phase-20/PHASE20_EVIDENCE_PASS
 2a2bc69a07d07f31787bcc00bbf3bb0262c4c96e2358e0d9a0f7840745d8f799  infra/runtime/env/web.env
 90543dee886fc8175f17ad44187ca55771c77620a47d5fd968fe7c98ac74e0e8  package.json
@@ -71,4 +71,5 @@ d9e241c2a662d68bd09a72f6fc36efdd759c1814c987679f114d69fa6a4cf282  scripts/tests/
 7814ccd9539704bc072191f50c2ec90de50320f639273e93caa7362de80b2d8a  scripts/tests/phase20-integration.test.mjs
 8acb90190f2f3a6de30155ca794a64d2f1669b66fa10e4cc30cb7843da2e618f  scripts/tests/phase20-runtime.test.mjs
 70c89a24cc4a26e67edb636eae88e4a9a282d3e7698610b5e19a84fb7b8f8668  scripts/verify-ci-config.mjs
+766a4cc0152c87a7c06324a1fc61637fd784eeca3e97877d64e454d00b75e64b  tests/ui/__screenshots__/phase12.spec.mjs/not-found-dark-desktop-public-chromium-linux.png
 c2d2539cfe3b4b952220c8d41a4ac506916dd8d44e2e75f5eb8e2b4f3a92fec0  tests/ui/__screenshots__/phase12.spec.mjs/not-found-dark-desktop-public-chromium-win32.png

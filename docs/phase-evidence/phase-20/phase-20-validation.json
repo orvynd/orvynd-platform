@@ -63,7 +63,10 @@
   "Phase15Regression": "3/3 PASS",
   "Phase16Regression": "2/2 PASS",
   "AxeViolations": 0,
-  "VisualBaselineUpdated": ["not-found-dark-desktop-public-chromium-win32.png"],
+  "VisualBaselineUpdated": [
+    "not-found-dark-desktop-public-chromium-win32.png",
+    "not-found-dark-desktop-public-chromium-linux.png"
+  ],
   "PublicAdminExposure": false,
   "WorkerHttpListener": false,
   "ProductionDeployment": false,

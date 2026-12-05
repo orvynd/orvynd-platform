@@ -60,8 +60,9 @@ yoktur.
   kullanıcılı RBAC/invitation/object-scope/escalation regresyonları PASS.
 - Faz 11 14/14, Faz 12 9/9, Faz 13 11/11, Faz 14 6/6, Faz 15 3/3 ve Faz 16
   2/2 gerçek Chromium regresyonları PASS; axe ihlali yoktur. Fail-closed 404
-  için yalnız `not-found-dark-desktop-public-chromium-win32.png` baseline'ı
-  bilinçli güncellendi.
+  için `not-found-dark-desktop-public-chromium-win32.png` ve
+  `not-found-dark-desktop-public-chromium-linux.png` baseline'ları bilinçli
+  güncellendi; Linux baseline'ı CI Chromium çıktısından alındı.
 - `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`,
   `pnpm build`, `pnpm test:ci`, `pnpm check:secrets`,
   `pnpm check:boundaries` ve `pnpm audit --audit-level high` PASS. High/Critical
