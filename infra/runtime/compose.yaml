@@ -140,6 +140,11 @@ services:
         uid: '1000'
         gid: '1000'
         mode: 0400
+      - source: api_admin_setup_token
+        target: admin_setup_token
+        uid: '1000'
+        gid: '1000'
+        mode: 0400
       - source: api_admin_database_url
         target: database_url
         uid: '1000'
@@ -219,6 +224,8 @@ secrets:
     file: ${ORVYND_RUNTIME_SECRET_ROOT:-/etc/orvynd/runtime}/api-admin/admin-session
   api_admin_mfa_master_key:
     file: ${ORVYND_RUNTIME_SECRET_ROOT:-/etc/orvynd/runtime}/api-admin/mfa-master-key
+  api_admin_setup_token:
+    file: ${ORVYND_RUNTIME_SECRET_ROOT:-/etc/orvynd/runtime}/api-admin/setup-token
   api_admin_database_url:
     file: ${ORVYND_RUNTIME_SECRET_ROOT:-/etc/orvynd/runtime}/api-admin/database-url
   api_admin_redis_url:

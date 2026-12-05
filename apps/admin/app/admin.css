@@ -1,3 +1,144 @@
+.orvynd-admin-auth-shell {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  place-items: center;
+  background: radial-gradient(circle at 85% 0%, rgb(157 184 255 / 0.12), transparent 34rem), var(--orvynd-color-canvas);
+  padding: var(--orvynd-space-lg);
+}
+
+.orvynd-admin-auth-card {
+  display: grid;
+  width: min(100%, 38rem);
+  gap: var(--orvynd-space-lg);
+  border: 1px solid var(--orvynd-color-border);
+  border-radius: var(--orvynd-radius-lg);
+  background: var(--orvynd-color-surface-raised);
+  box-shadow: var(--orvynd-shadow-md);
+  padding: clamp(1.5rem, 5vw, 3rem);
+}
+
+.orvynd-admin-auth-card__heading {
+  display: grid;
+  gap: var(--orvynd-space-sm);
+}
+
+.orvynd-admin-auth-card__heading h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.orvynd-admin-auth-card__heading > p:last-child,
+.orvynd-admin-auth-card__note {
+  margin: 0;
+  color: var(--orvynd-color-text-muted);
+}
+
+.orvynd-admin-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--orvynd-space-xs);
+  margin: 0;
+  padding: 0;
+  color: var(--orvynd-color-text-muted);
+  font-size: var(--orvynd-font-size-sm);
+  list-style: none;
+}
+
+.orvynd-admin-steps li {
+  border-block-end: 3px solid var(--orvynd-color-border);
+  padding-block-end: var(--orvynd-space-xs);
+}
+
+.orvynd-admin-steps li[aria-current='step'] {
+  border-color: var(--orvynd-color-accent);
+  color: var(--orvynd-color-text);
+  font-weight: var(--orvynd-font-weight-bold);
+}
+
+.orvynd-admin-form {
+  display: grid;
+  gap: var(--orvynd-space-md);
+}
+
+.orvynd-admin-alert {
+  margin: 0;
+  border: 1px solid var(--orvynd-color-danger, #c44);
+  border-radius: var(--orvynd-radius-md);
+  background: color-mix(in srgb, var(--orvynd-color-danger, #c44) 10%, transparent);
+  padding: var(--orvynd-space-md);
+}
+
+.orvynd-admin-secret,
+.orvynd-admin-recovery {
+  display: grid;
+  gap: var(--orvynd-space-sm);
+  border: 1px solid var(--orvynd-color-border);
+  border-radius: var(--orvynd-radius-md);
+  background: var(--orvynd-color-surface);
+  padding: var(--orvynd-space-md);
+}
+
+.orvynd-admin-secret code {
+  overflow-wrap: anywhere;
+  font-size: var(--orvynd-font-size-lg);
+  font-weight: var(--orvynd-font-weight-bold);
+}
+
+.orvynd-admin-recovery ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--orvynd-space-sm);
+  padding-inline-start: 1.5rem;
+}
+
+.orvynd-admin-recovery code {
+  overflow-wrap: anywhere;
+}
+
+.orvynd-admin-check {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: var(--orvynd-space-sm);
+}
+
+.orvynd-admin-check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+}
+
+.orvynd-admin-fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--orvynd-space-md);
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.orvynd-admin-fieldset legend {
+  margin-block-end: var(--orvynd-space-sm);
+  font-weight: var(--orvynd-font-weight-medium);
+}
+
+@media (max-width: 36rem) {
+  .orvynd-admin-auth-shell {
+    padding: var(--orvynd-space-md);
+  }
+
+  .orvynd-admin-recovery ol {
+    grid-template-columns: 1fr;
+  }
+
+  .orvynd-admin-steps {
+    font-size: 0.75rem;
+  }
+}
+
 .orvynd-admin-shell {
   min-height: 100vh;
   min-height: 100dvh;

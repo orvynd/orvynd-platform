@@ -1,5 +1,17 @@
 import { sql } from 'drizzle-orm';
-import { index, jsonb, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import {
+  boolean,
+  check,
+  index,
+  bigint,
+  integer,
+  jsonb,
+  pgTable,
+  text,
+  timestamp,
+  uniqueIndex,
+  uuid,
+} from 'drizzle-orm/pg-core';
 
 export const schemaMetadata = pgTable('schema_metadata', {
   key: text('key').primaryKey(),
@@ -30,5 +42,125 @@ export const auditLogs = pgTable(
     index('audit_logs_occurred_at_idx').on(table.occurredAt),
     index('audit_logs_actor_idx').on(table.actorType, table.actorId),
     index('audit_logs_target_idx').on(table.targetType, table.targetId),
+  ],
+);
+
+export const adminUsers = pgTable(
+  'admin_users',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`gen_random_uuid()`),
+    username: text('username').notNull().unique(),
+    displayName: text('display_name').notNull(),
+    status: text('status').notNull().default('active'),
+    failedLoginCount: integer('failed_login_count').notNull().default(0),
+    lockedUntil: timestamp('locked_until', { withTimezone: true }),
+    lastLoginAt: timestamp('last_login_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    check('admin_users_username_normalized', sql`${table.username} = lower(${table.username})`),
+    check('admin_users_status_valid', sql`${table.status} in ('pending', 'active', 'disabled')`),
+    index('admin_users_status_idx').on(table.status),
+  ],
+);
+
+export const adminWebauthnCredentials = pgTable(
+  'admin_webauthn_credentials',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`gen_random_uuid()`),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => adminUsers.id, { onDelete: 'cascade' }),
+    credentialId: text('credential_id').notNull().unique(),
+    publicKey: text('public_key').notNull(),
+    counter: bigint('counter', { mode: 'number' }).notNull().default(0),
+    transports: text('transports')
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
+    deviceType: text('device_type').notNull(),
+    backedUp: boolean('backed_up').notNull().default(false),
+    name: text('name').notNull().default('Passkey'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    lastUsedAt: timestamp('last_used_at', { withTimezone: true }),
+  },
+  (table) => [
+    index('admin_webauthn_credentials_user_idx').on(table.userId),
+    check('admin_webauthn_credentials_counter_nonnegative', sql`${table.counter} >= 0`),
+  ],
+);
+
+export const adminTotpFactors = pgTable(
+  'admin_totp_factors',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`gen_random_uuid()`),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => adminUsers.id, { onDelete: 'cascade' }),
+    state: text('state').notNull().default('pending'),
+    secretCiphertext: text('secret_ciphertext').notNull(),
+    secretIv: text('secret_iv').notNull(),
+    secretTag: text('secret_tag').notNull(),
+    keyVersion: integer('key_version').notNull().default(1),
+    lastUsedCounter: integer('last_used_counter'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex('admin_totp_factors_user_unique').on(table.userId),
+    check('admin_totp_factors_state_valid', sql`${table.state} in ('pending', 'active', 'revoked')`),
+    check('admin_totp_factors_key_version_positive', sql`${table.keyVersion} > 0`),
+  ],
+);
+
+export const adminRecoveryCodes = pgTable(
+  'admin_recovery_codes',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`gen_random_uuid()`),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => adminUsers.id, { onDelete: 'cascade' }),
+    batchId: uuid('batch_id').notNull(),
+    codeHash: text('code_hash').notNull().unique(),
+    usedAt: timestamp('used_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index('admin_recovery_codes_user_idx').on(table.userId, table.usedAt)],
+);
+
+export const adminSessions = pgTable(
+  'admin_sessions',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`gen_random_uuid()`),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => adminUsers.id, { onDelete: 'cascade' }),
+    tokenHash: text('token_hash').notNull().unique(),
+    csrfTokenHash: text('csrf_token_hash'),
+    state: text('state').notNull(),
+    rotatedFrom: uuid('rotated_from'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+    lastSeenAt: timestamp('last_seen_at', { withTimezone: true }).notNull().defaultNow(),
+    idleExpiresAt: timestamp('idle_expires_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
+    revokeReason: text('revoke_reason'),
+  },
+  (table) => [
+    index('admin_sessions_user_idx').on(table.userId, table.state),
+    index('admin_sessions_expiry_idx').on(table.expiresAt),
+    check('admin_sessions_state_valid', sql`${table.state} in ('pending_mfa', 'active', 'revoked')`),
   ],
 );

@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 
 import { ThemeToggle } from '@orvynd/ui';
 
+import { AuthenticatedSecurityLink } from './authenticated-security-link';
+
 const navigation = [
   { href: '/', label: 'Overview' },
   { href: '/system', label: 'System status' },
@@ -15,6 +17,7 @@ function NavigationLinks({ mobile = false }: Readonly<{ mobile?: boolean }>) {
           {item.label}
         </a>
       ))}
+      <AuthenticatedSecurityLink />
       {mobile ? null : <span className="orvynd-admin-nav__note">Private control plane</span>}
     </>
   );
