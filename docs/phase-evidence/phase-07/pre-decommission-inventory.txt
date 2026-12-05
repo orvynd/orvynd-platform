@@ -1,0 +1,855 @@
+
+## identity-and-os
+2026-12-05T00:27:29Z
+31-57-187-104
+ Static hostname: 31-57-187-104
+       Icon name: computer-vm
+         Chassis: vm 🖴
+      Machine ID: 7ecdb1b69c3043b2bcc13b251d6a440d
+         Boot ID: 0f0be8587b674590b059b5ad33162144
+  Virtualization: vmware
+Operating System: Ubuntu 24.04 LTS
+          Kernel: Linux 6.8.0-151-generic
+    Architecture: x86-64
+ Hardware Vendor: VMware, Inc.
+  Hardware Model: VMware Virtual Platform
+Firmware Version: 6.00
+   Firmware Date: Thu 2020-11-12
+    Firmware Age: 6y 3w 1d
+kernel=6.8.0-151-generic
+architecture=x86_64
+cpu_count=4
+memory_bytes=8326926336
+root_filesystem=Filesystem     Type   1B-blocks        Used       Avail Use% Mounted on
+/dev/sda2      ext4 63289004032 28234981376 32299540480  47% /
+uptime=up 25 minutes
+
+## network-addresses-and-routes
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens192           UP             31.57.187.104/24 fe80::250:56ff:fe84:a920/64 
+tailscale0       UNKNOWN        100.77.39.120/32 fd7a:115c:a1e0::604b:2779/128 fe80::56e9:f633:40af:94e8/64 
+docker0          DOWN           172.17.0.1/16 
+br-4f0d32993c32  UP             172.19.0.1/16 fe80::3021:f2ff:fef0:3f74/64 
+br-c795634f2c04  UP             172.21.0.1/16 fe80::b4d7:baff:fed0:1880/64 
+br-d92c89f9d486  UP             172.20.0.1/16 fe80::d887:81ff:fea4:9648/64 
+br-dbd64ac1c15c  UP             172.23.0.1/24 fe80::10be:c5ff:fe83:c7a/64 
+br-e9e62135dc19  UP             172.18.0.1/16 fe80::6cdd:60ff:fe93:3adf/64 
+br-2258e7b19833  UP             172.22.0.1/24 fe80::c48c:6fff:fe7d:ab9c/64 
+veth2dc1fe3@if2  UP             fe80::107c:11ff:fef0:5c35/64 
+vethc206b58@if2  UP             fe80::1091:c8ff:fe40:cfac/64 
+vethb76598a@if2  UP             fe80::205f:b6ff:fe53:9e90/64 
+vethd950093@if2  UP             fe80::3842:1aff:fe31:3264/64 
+veth8fdb10d@if2  UP             fe80::a018:61ff:fea9:5937/64 
+vethdc79112@if3  UP             fe80::d898:f7ff:fe01:6814/64 
+veth3f4a3c0@if3  UP             fe80::4c14:3cff:fe06:9823/64 
+veth4b7ca23@if3  UP             fe80::f8f0:56ff:fe8e:9f90/64 
+veth56a7d25@if2  UP             fe80::381c:9fff:feee:62a1/64 
+veth21cbfe7@if2  UP             fe80::dc:69ff:fec2:dfce/64 
+vethae01e8d@if2  UP             fe80::682f:51ff:fedf:ea42/64 
+default via 31.57.187.1 dev ens192 proto static 
+31.57.187.0/24 dev ens192 proto kernel scope link src 31.57.187.104 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+172.18.0.0/16 dev br-e9e62135dc19 proto kernel scope link src 172.18.0.1 
+172.19.0.0/16 dev br-4f0d32993c32 proto kernel scope link src 172.19.0.1 
+172.20.0.0/16 dev br-d92c89f9d486 proto kernel scope link src 172.20.0.1 
+172.21.0.0/16 dev br-c795634f2c04 proto kernel scope link src 172.21.0.1 
+172.22.0.0/24 dev br-2258e7b19833 proto kernel scope link src 172.22.0.1 
+172.23.0.0/24 dev br-dbd64ac1c15c proto kernel scope link src 172.23.0.1 
+
+## listening-sockets
+Netid State  Recv-Q Send-Q                          Local Address:Port  Peer Address:PortProcess                                                
+udp   UNCONN 0      0                               100.77.39.120:53         0.0.0.0:*    users:(("docker-proxy",pid=2467,fd=8))                
+udp   UNCONN 0      0                                  127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=748,fd=16))             
+udp   UNCONN 0      0                               127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=748,fd=14))             
+udp   UNCONN 0      0                                     0.0.0.0:41641      0.0.0.0:*    users:(("tailscaled",pid=940,fd=29))                  
+udp   UNCONN 0      0                                     0.0.0.0:41641      0.0.0.0:*    users:(("tailscaled",pid=940,fd=28))                  
+udp   UNCONN 0      0                                     0.0.0.0:41641      0.0.0.0:*    users:(("tailscaled",pid=940,fd=26))                  
+udp   UNCONN 0      0                                     0.0.0.0:41641      0.0.0.0:*    users:(("tailscaled",pid=940,fd=21))                  
+udp   UNCONN 0      0                                        [::]:41641         [::]:*    users:(("tailscaled",pid=940,fd=22))                  
+udp   UNCONN 0      0                                        [::]:41641         [::]:*    users:(("tailscaled",pid=940,fd=23))                  
+udp   UNCONN 0      0                                        [::]:41641         [::]:*    users:(("tailscaled",pid=940,fd=24))                  
+udp   UNCONN 0      0                                        [::]:41641         [::]:*    users:(("tailscaled",pid=940,fd=25))                  
+tcp   LISTEN 0      4096                            31.57.187.104:80         0.0.0.0:*    users:(("docker-proxy",pid=2427,fd=8))                
+tcp   LISTEN 0      4096                                  0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=2980,fd=3),("systemd",pid=1,fd=89))
+tcp   LISTEN 0      4096                                127.0.0.1:25577      0.0.0.0:*    users:(("docker-proxy",pid=1941,fd=8))                
+tcp   LISTEN 0      4096                            31.57.187.104:443        0.0.0.0:*    users:(("docker-proxy",pid=2433,fd=8))                
+tcp   LISTEN 0      4096                               127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=748,fd=17))             
+tcp   LISTEN 0      4096                 100.77.39.120%tailscale0:36074      0.0.0.0:*    users:(("tailscaled",pid=940,fd=30))                  
+tcp   LISTEN 0      4096                            127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=748,fd=15))             
+tcp   LISTEN 0      4096                            100.77.39.120:443        0.0.0.0:*    users:(("docker-proxy",pid=2558,fd=8))                
+tcp   LISTEN 0      4096                                127.0.0.1:3000       0.0.0.0:*    users:(("docker-proxy",pid=1974,fd=8))                
+tcp   LISTEN 0      4096                            100.77.39.120:53         0.0.0.0:*    users:(("docker-proxy",pid=2461,fd=8))                
+tcp   LISTEN 0      4096                                     [::]:22            [::]:*    users:(("sshd",pid=2980,fd=4),("systemd",pid=1,fd=90))
+tcp   LISTEN 0      4096   [fd7a:115c:a1e0::604b:2779]%tailscale0:49358         [::]:*    users:(("tailscaled",pid=940,fd=31))                  
+
+## firewall-status
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp on tailscale0       ALLOW IN    Anywhere                   # Orvynd owner SSH over Tailscale
+41641/udp                  ALLOW IN    Anywhere                   # Tailscale WireGuard direct path
+22/tcp (v6) on tailscale0  ALLOW IN    Anywhere (v6)              # Orvynd owner SSH over Tailscale
+41641/udp (v6)             ALLOW IN    Anywhere (v6)              # Tailscale WireGuard direct path
+
+nftables_ruleset_begin
+table ip filter {
+	chain ufw-before-logging-input {
+	}
+
+	chain ufw-before-logging-output {
+	}
+
+	chain ufw-before-logging-forward {
+	}
+
+	chain ufw-before-input {
+		iifname "lo" counter packets 210 bytes 44684 accept
+		ct state related,established counter packets 698 bytes 2166547 accept
+		ct state invalid counter packets 2 bytes 104 jump ufw-logging-deny
+		ct state invalid counter packets 2 bytes 104 drop
+		ip protocol icmp icmp type destination-unreachable counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type time-exceeded counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type parameter-problem counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type echo-request counter packets 10 bytes 562 accept
+		udp sport 67 udp dport 68 counter packets 0 bytes 0 accept
+		counter packets 43509 bytes 3856779 jump ufw-not-local
+		ip daddr 224.0.0.251 udp dport 5353 counter packets 0 bytes 0 accept
+		ip daddr 239.255.255.250 udp dport 1900 counter packets 0 bytes 0 accept
+		counter packets 43509 bytes 3856779 jump ufw-user-input
+	}
+
+	chain ufw-before-output {
+		oifname "lo" counter packets 226 bytes 46344 accept
+		ct state related,established counter packets 2207 bytes 415837 accept
+		counter packets 396 bytes 36330 jump ufw-user-output
+	}
+
+	chain ufw-before-forward {
+		ct state related,established counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type destination-unreachable counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type time-exceeded counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type parameter-problem counter packets 0 bytes 0 accept
+		ip protocol icmp icmp type echo-request counter packets 0 bytes 0 accept
+		counter packets 0 bytes 0 jump ufw-user-forward
+	}
+
+	chain ufw-after-input {
+		udp dport 137 counter packets 37734 bytes 2944152 jump ufw-skip-to-policy-input
+		udp dport 138 counter packets 3060 bytes 707210 jump ufw-skip-to-policy-input
+		tcp dport 139 counter packets 0 bytes 0 jump ufw-skip-to-policy-input
+		tcp dport 445 counter packets 3 bytes 156 jump ufw-skip-to-policy-input
+		udp dport 67 counter packets 8 bytes 2624 jump ufw-skip-to-policy-input
+		udp dport 68 counter packets 0 bytes 0 jump ufw-skip-to-policy-input
+		fib daddr type broadcast counter packets 2443 bytes 186897 jump ufw-skip-to-policy-input
+	}
+
+	chain ufw-after-output {
+	}
+
+	chain ufw-after-forward {
+	}
+
+	chain ufw-after-logging-input {
+		limit rate 3/minute burst 10 packets counter packets 84 bytes 4200 log prefix "[UFW BLOCK] "
+	}
+
+	chain ufw-after-logging-output {
+	}
+
+	chain ufw-after-logging-forward {
+		limit rate 3/minute burst 10 packets counter packets 0 bytes 0 log prefix "[UFW BLOCK] "
+	}
+
+	chain ufw-reject-input {
+	}
+
+	chain ufw-reject-output {
+	}
+
+	chain ufw-reject-forward {
+	}
+
+	chain ufw-track-input {
+	}
+
+	chain ufw-track-output {
+		ip protocol tcp ct state new counter packets 8 bytes 480 accept
+		ip protocol udp ct state new counter packets 414 bytes 37690 accept
+	}
+
+	chain ufw-track-forward {
+	}
+
+	chain INPUT {
+		type filter hook input priority filter; policy drop;
+		counter packets 45922 bytes 6291490 jump ts-input
+		counter packets 44509 bytes 6074596 jump ufw-before-logging-input
+		counter packets 44509 bytes 6074596 jump ufw-before-input
+		counter packets 43587 bytes 3862395 jump ufw-after-input
+		counter packets 339 bytes 21356 jump ufw-after-logging-input
+		counter packets 339 bytes 21356 jump ufw-reject-input
+		counter packets 339 bytes 21356 jump ufw-track-input
+	}
+
+	chain OUTPUT {
+		type filter hook output priority filter; policy accept;
+		counter packets 2909 bytes 504431 jump ufw-before-logging-output
+		counter packets 2909 bytes 504431 jump ufw-before-output
+		counter packets 476 bytes 42250 jump ufw-after-output
+		counter packets 476 bytes 42250 jump ufw-after-logging-output
+		counter packets 476 bytes 42250 jump ufw-reject-output
+		counter packets 476 bytes 42250 jump ufw-track-output
+	}
+
+	chain FORWARD {
+		type filter hook forward priority filter; policy drop;
+		counter packets 245 bytes 41517 jump DOCKER-USER
+		counter packets 227 bytes 40553 jump DOCKER-FORWARD
+		counter packets 0 bytes 0 jump ts-forward
+		counter packets 0 bytes 0 jump ufw-before-logging-forward
+		counter packets 0 bytes 0 jump ufw-before-forward
+		counter packets 0 bytes 0 jump ufw-after-forward
+		counter packets 0 bytes 0 jump ufw-after-logging-forward
+		counter packets 0 bytes 0 jump ufw-reject-forward
+		counter packets 0 bytes 0 jump ufw-track-forward
+	}
+
+	chain ufw-logging-deny {
+		ct state invalid limit rate 3/minute burst 10 packets counter packets 2 bytes 104 return
+		limit rate 3/minute burst 10 packets counter packets 0 bytes 0 log prefix "[UFW BLOCK] "
+	}
+
+	chain ufw-logging-allow {
+		limit rate 3/minute burst 10 packets counter packets 0 bytes 0 log prefix "[UFW ALLOW] "
+	}
+
+	chain ufw-skip-to-policy-input {
+		counter packets 43248 bytes 3841039 drop
+	}
+
+	chain ufw-skip-to-policy-output {
+		counter packets 0 bytes 0 accept
+	}
+
+	chain ufw-skip-to-policy-forward {
+		counter packets 0 bytes 0 drop
+	}
+
+	chain ufw-not-local {
+		fib daddr type local counter packets 262 bytes 15824 return
+		fib daddr type multicast counter packets 2 bytes 72 return
+		fib daddr type broadcast counter packets 43245 bytes 3840883 return
+		limit rate 3/minute burst 10 packets counter packets 0 bytes 0 jump ufw-logging-deny
+		counter packets 0 bytes 0 drop
+	}
+
+	chain ufw-user-input {
+		iifname "tailscale0" tcp dport 22 counter packets 0 bytes 0 accept
+		udp dport 41641 counter packets 2 bytes 304 accept
+	}
+
+	chain ufw-user-output {
+	}
+
+	chain ufw-user-forward {
+	}
+
+	chain ufw-user-logging-input {
+	}
+
+	chain ufw-user-logging-output {
+	}
+
+	chain ufw-user-logging-forward {
+	}
+
+	chain ufw-user-limit {
+		limit rate 3/minute burst 5 packets counter packets 0 bytes 0 log prefix "[UFW LIMIT BLOCK] "
+		counter packets 0 bytes 0 reject
+	}
+
+	chain ufw-user-limit-accept {
+		counter packets 0 bytes 0 accept
+	}
+
+	chain DOCKER-USER {
+		 counter packets 245 bytes 41517 jump ORVYND-INGRESS-B
+		counter packets 227 bytes 40553 return
+	}
+
+	chain ORVYND-INGRESS-A {
+	}
+
+	chain ORVYND-INGRESS-B {
+		ct state related,established counter packets 213 bytes 39739 return
+		iifname "lo" counter packets 0 bytes 0 return
+		ip saddr 173.245.48.0/20 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8080 counter packets 0 bytes 0 return
+		ip saddr 173.245.48.0/20 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8443 counter packets 0 bytes 0 return
+		ip saddr 103.21.244.0/22 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8080 counter packets 0 bytes 0 return
+		ip saddr 103.21.244.0/22 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8443 counter packets 0 bytes 0 return
+		ip saddr 103.22.200.0/22 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8080 counter packets 0 bytes 0 return
+		ip saddr 103.22.200.0/22 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8443 counter packets 0 bytes 0 return
+		ip saddr 103.31.4.0/22 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8080 counter packets 0 bytes 0 return
+		ip saddr 103.31.4.0/22 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8443 counter packets 0 bytes 0 return
+		ip saddr 141.101.64.0/18 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8080 counter packets 0 bytes 0 return
+		ip saddr 141.101.64.0/18 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8443 counter packets 0 bytes 0 return
+		ip saddr 108.162.192.0/18 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8080 counter packets 0 bytes 0 return
+		ip saddr 108.162.192.0/18 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8443 counter packets 0 bytes 0 return
+		ip saddr 190.93.240.0/20 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8080 counter packets 0 bytes 0 return
+		ip saddr 190.93.240.0/20 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8443 counter packets 0 bytes 0 return
+		ip saddr 188.114.96.0/20 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8080 counter packets 0 bytes 0 return
+		ip saddr 188.114.96.0/20 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8443 counter packets 0 bytes 0 return
+		ip saddr 197.234.240.0/22 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8080 counter packets 0 bytes 0 return
+		ip saddr 197.234.240.0/22 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8443 counter packets 0 bytes 0 return
+		ip saddr 198.41.128.0/17 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8080 counter packets 0 bytes 0 return
+		ip saddr 198.41.128.0/17 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8443 counter packets 0 bytes 0 return
+		ip saddr 162.158.0.0/15 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8080 counter packets 0 bytes 0 return
+		ip saddr 162.158.0.0/15 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8443 counter packets 0 bytes 0 return
+		ip saddr 104.16.0.0/13 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8080 counter packets 0 bytes 0 return
+		ip saddr 104.16.0.0/13 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8443 counter packets 0 bytes 0 return
+		ip saddr 104.24.0.0/14 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8080 counter packets 0 bytes 0 return
+		ip saddr 104.24.0.0/14 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8443 counter packets 0 bytes 0 return
+		ip saddr 172.64.0.0/13 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8080 counter packets 0 bytes 0 return
+		ip saddr 172.64.0.0/13 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8443 counter packets 0 bytes 0 return
+		ip saddr 131.0.72.0/22 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8080 counter packets 0 bytes 0 return
+		ip saddr 131.0.72.0/22 ip daddr 172.22.0.10 iifname "ens192" tcp dport 8443 counter packets 0 bytes 0 return
+		ip daddr 172.23.0.20 iifname "tailscale0" udp dport 5353 counter packets 7 bytes 434 return
+		ip daddr 172.23.0.20 iifname "tailscale0" tcp dport 5353 counter packets 1 bytes 52 return
+		ip daddr 172.23.0.10 iifname "tailscale0" tcp dport 8443 counter packets 4 bytes 208 return
+		iifname "ens192" counter packets 18 bytes 964 drop
+		iifname "tailscale0" counter packets 0 bytes 0 drop
+		counter packets 2 bytes 120 return
+	}
+
+	chain ts-input {
+		ip saddr 100.77.39.120 iifname "lo" counter packets 0 bytes 0 accept
+		iifname "tailscale0" counter packets 231 bytes 42734 accept
+		udp dport 41641 counter packets 1405 bytes 213164 accept
+		ip saddr 100.115.92.0/23 iifname != "tailscale0" counter packets 0 bytes 0 return
+		ip saddr 100.64.0.0/10 iifname != "tailscale0" counter packets 0 bytes 0 drop
+	}
+
+	chain ts-forward {
+		iifname "tailscale0" counter packets 0 bytes 0 meta mark set mark and 0xff00ffff xor 0x40000
+		meta mark & 0x00ff0000 == 0x00040000 counter packets 0 bytes 0 accept
+		ip saddr 100.64.0.0/10 oifname "tailscale0" counter packets 0 bytes 0 drop
+		oifname "tailscale0" counter packets 0 bytes 0 accept
+	}
+
+	chain DOCKER {
+		ip daddr 172.23.0.10 iifname != "br-dbd64ac1c15c" oifname "br-dbd64ac1c15c" tcp dport 8443 counter packets 4 bytes 208 accept
+		ip daddr 172.23.0.20 iifname != "br-dbd64ac1c15c" oifname "br-dbd64ac1c15c" udp dport 5353 counter packets 7 bytes 434 accept
+		ip daddr 172.23.0.20 iifname != "br-dbd64ac1c15c" oifname "br-dbd64ac1c15c" tcp dport 5353 counter packets 1 bytes 52 accept
+		ip daddr 172.22.0.10 iifname != "br-2258e7b19833" oifname "br-2258e7b19833" tcp dport 8443 counter packets 0 bytes 0 accept
+		ip daddr 172.22.0.10 iifname != "br-2258e7b19833" oifname "br-2258e7b19833" tcp dport 8080 counter packets 0 bytes 0 accept
+		ip daddr 172.21.0.3 iifname != "br-c795634f2c04" oifname "br-c795634f2c04" tcp dport 3000 counter packets 0 bytes 0 accept
+		ip daddr 172.21.0.2 iifname != "br-c795634f2c04" oifname "br-c795634f2c04" tcp dport 25577 counter packets 0 bytes 0 accept
+		iifname != "br-c795634f2c04" oifname "br-c795634f2c04" counter packets 0 bytes 0 drop
+		iifname != "br-dbd64ac1c15c" oifname "br-dbd64ac1c15c" counter packets 0 bytes 0 drop
+		iifname != "br-2258e7b19833" oifname "br-2258e7b19833" counter packets 0 bytes 0 drop
+		iifname != "docker0" oifname "docker0" counter packets 0 bytes 0 drop
+	}
+
+	chain DOCKER-FORWARD {
+		counter packets 227 bytes 40553 jump DOCKER-CT
+		counter packets 125 bytes 22273 jump DOCKER-INTERNAL
+		counter packets 125 bytes 22273 jump DOCKER-BRIDGE
+		iifname "br-4f0d32993c32" oifname "br-4f0d32993c32" counter packets 0 bytes 0 accept
+		iifname "br-c795634f2c04" counter packets 21 bytes 5991 accept
+		iifname "br-d92c89f9d486" oifname "br-d92c89f9d486" counter packets 0 bytes 0 accept
+		iifname "br-dbd64ac1c15c" counter packets 92 bytes 15588 accept
+		iifname "br-e9e62135dc19" oifname "br-e9e62135dc19" counter packets 0 bytes 0 accept
+		iifname "br-2258e7b19833" counter packets 0 bytes 0 accept
+		iifname "docker0" counter packets 0 bytes 0 accept
+	}
+
+	chain DOCKER-BRIDGE {
+		oifname "br-c795634f2c04" counter packets 0 bytes 0 jump DOCKER
+		oifname "br-dbd64ac1c15c" counter packets 12 bytes 694 jump DOCKER
+		oifname "br-2258e7b19833" counter packets 0 bytes 0 jump DOCKER
+		oifname "docker0" counter packets 0 bytes 0 jump DOCKER
+	}
+
+	chain DOCKER-CT {
+		oifname "br-c795634f2c04" ct state related,established counter packets 22 bytes 8496 accept
+		oifname "br-dbd64ac1c15c" ct state related,established counter packets 80 bytes 9784 accept
+		oifname "br-2258e7b19833" ct state related,established counter packets 0 bytes 0 accept
+		oifname "docker0" ct state related,established counter packets 0 bytes 0 accept
+	}
+
+	chain DOCKER-INTERNAL {
+		ip saddr != 172.18.0.0/16 oifname "br-e9e62135dc19" counter packets 0 bytes 0 drop
+		ip daddr != 172.18.0.0/16 iifname "br-e9e62135dc19" counter packets 0 bytes 0 drop
+		ip saddr != 172.20.0.0/16 oifname "br-d92c89f9d486" counter packets 0 bytes 0 drop
+		ip daddr != 172.20.0.0/16 iifname "br-d92c89f9d486" counter packets 0 bytes 0 drop
+		ip saddr != 172.19.0.0/16 oifname "br-4f0d32993c32" counter packets 0 bytes 0 drop
+		ip daddr != 172.19.0.0/16 iifname "br-4f0d32993c32" counter packets 0 bytes 0 drop
+	}
+}
+table ip6 filter {
+	chain ufw6-before-logging-input {
+	}
+
+	chain ufw6-before-logging-output {
+	}
+
+	chain ufw6-before-logging-forward {
+	}
+
+	chain ufw6-before-input {
+		iifname "lo" counter packets 2 bytes 140 accept
+		rt type 0 counter packets 0 bytes 0 drop
+		ct state related,established counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp icmpv6 type echo-reply counter packets 0 bytes 0 accept
+		ct state invalid counter packets 0 bytes 0 jump ufw6-logging-deny
+		ct state invalid counter packets 0 bytes 0 drop
+		meta l4proto ipv6-icmp icmpv6 type destination-unreachable counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp icmpv6 type packet-too-big counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp icmpv6 type time-exceeded counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp icmpv6 type parameter-problem counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp icmpv6 type echo-request counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp icmpv6 type nd-router-solicit ip6 hoplimit 255 counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp icmpv6 type nd-router-advert ip6 hoplimit 255 counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp icmpv6 type nd-neighbor-solicit ip6 hoplimit 255 counter packets 2 bytes 144 accept
+		meta l4proto ipv6-icmp icmpv6 type nd-neighbor-advert ip6 hoplimit 255 counter packets 2 bytes 128 accept
+		meta l4proto ipv6-icmp xt match "icmp6" ip6 hoplimit 255 counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp xt match "icmp6" ip6 hoplimit 255 counter packets 0 bytes 0 accept
+		ip6 saddr fe80::/10 meta l4proto ipv6-icmp icmpv6 type mld-listener-query counter packets 0 bytes 0 accept
+		ip6 saddr fe80::/10 meta l4proto ipv6-icmp icmpv6 type mld-listener-report counter packets 0 bytes 0 accept
+		ip6 saddr fe80::/10 meta l4proto ipv6-icmp icmpv6 type mld-listener-done counter packets 0 bytes 0 accept
+		ip6 saddr fe80::/10 meta l4proto ipv6-icmp xt match "icmp6" counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp xt match "icmp6" ip6 hoplimit 255 counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp xt match "icmp6" ip6 hoplimit 255 counter packets 0 bytes 0 accept
+		ip6 saddr fe80::/10 meta l4proto ipv6-icmp xt match "icmp6" ip6 hoplimit 1 counter packets 0 bytes 0 accept
+		ip6 saddr fe80::/10 meta l4proto ipv6-icmp xt match "icmp6" ip6 hoplimit 1 counter packets 0 bytes 0 accept
+		ip6 saddr fe80::/10 meta l4proto ipv6-icmp xt match "icmp6" ip6 hoplimit 1 counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp xt match "icmp6" counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp xt match "icmp6" counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp xt match "icmp6" counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp xt match "icmp6" counter packets 0 bytes 0 accept
+		ip6 saddr fe80::/10 ip6 daddr fe80::/10 udp sport 547 udp dport 546 counter packets 0 bytes 0 accept
+		ip6 daddr ff02::fb udp dport 5353 counter packets 0 bytes 0 accept
+		ip6 daddr ff02::f udp dport 1900 counter packets 0 bytes 0 accept
+		counter packets 0 bytes 0 jump ufw6-user-input
+	}
+
+	chain ufw6-before-output {
+		oifname "lo" counter packets 2 bytes 140 accept
+		rt type 0 counter packets 0 bytes 0 drop
+		ct state related,established counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp icmpv6 type destination-unreachable counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp icmpv6 type packet-too-big counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp icmpv6 type time-exceeded counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp icmpv6 type parameter-problem counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp icmpv6 type echo-request counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp icmpv6 type echo-reply counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp icmpv6 type nd-router-solicit ip6 hoplimit 255 counter packets 117 bytes 6480 accept
+		meta l4proto ipv6-icmp icmpv6 type nd-neighbor-advert ip6 hoplimit 255 counter packets 2 bytes 128 accept
+		meta l4proto ipv6-icmp icmpv6 type nd-neighbor-solicit ip6 hoplimit 255 counter packets 20 bytes 1440 accept
+		meta l4proto ipv6-icmp icmpv6 type nd-router-advert ip6 hoplimit 255 counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp xt match "icmp6" ip6 hoplimit 255 counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp xt match "icmp6" ip6 hoplimit 255 counter packets 0 bytes 0 accept
+		ip6 saddr fe80::/10 meta l4proto ipv6-icmp icmpv6 type mld-listener-query counter packets 0 bytes 0 accept
+		ip6 saddr fe80::/10 meta l4proto ipv6-icmp icmpv6 type mld-listener-report counter packets 0 bytes 0 accept
+		ip6 saddr fe80::/10 meta l4proto ipv6-icmp icmpv6 type mld-listener-done counter packets 0 bytes 0 accept
+		ip6 saddr fe80::/10 meta l4proto ipv6-icmp xt match "icmp6" counter packets 36 bytes 2976 accept
+		meta l4proto ipv6-icmp xt match "icmp6" ip6 hoplimit 255 counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp xt match "icmp6" ip6 hoplimit 255 counter packets 0 bytes 0 accept
+		ip6 saddr fe80::/10 meta l4proto ipv6-icmp xt match "icmp6" ip6 hoplimit 1 counter packets 0 bytes 0 accept
+		ip6 saddr fe80::/10 meta l4proto ipv6-icmp xt match "icmp6" ip6 hoplimit 1 counter packets 0 bytes 0 accept
+		ip6 saddr fe80::/10 meta l4proto ipv6-icmp xt match "icmp6" ip6 hoplimit 1 counter packets 0 bytes 0 accept
+		counter packets 36 bytes 2976 jump ufw6-user-output
+	}
+
+	chain ufw6-before-forward {
+		rt type 0 counter packets 0 bytes 0 drop
+		ct state related,established counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp icmpv6 type destination-unreachable counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp icmpv6 type packet-too-big counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp icmpv6 type time-exceeded counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp icmpv6 type parameter-problem counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp icmpv6 type echo-request counter packets 0 bytes 0 accept
+		meta l4proto ipv6-icmp icmpv6 type echo-reply counter packets 0 bytes 0 accept
+		counter packets 0 bytes 0 jump ufw6-user-forward
+	}
+
+	chain ufw6-after-input {
+		udp dport 137 counter packets 0 bytes 0 jump ufw6-skip-to-policy-input
+		udp dport 138 counter packets 0 bytes 0 jump ufw6-skip-to-policy-input
+		tcp dport 139 counter packets 0 bytes 0 jump ufw6-skip-to-policy-input
+		tcp dport 445 counter packets 0 bytes 0 jump ufw6-skip-to-policy-input
+		udp dport 546 counter packets 0 bytes 0 jump ufw6-skip-to-policy-input
+		udp dport 547 counter packets 0 bytes 0 jump ufw6-skip-to-policy-input
+	}
+
+	chain ufw6-after-output {
+	}
+
+	chain ufw6-after-forward {
+	}
+
+	chain ufw6-after-logging-input {
+		limit rate 3/minute burst 10 packets counter packets 0 bytes 0 log prefix "[UFW BLOCK] "
+	}
+
+	chain ufw6-after-logging-output {
+	}
+
+	chain ufw6-after-logging-forward {
+		limit rate 3/minute burst 10 packets counter packets 0 bytes 0 log prefix "[UFW BLOCK] "
+	}
+
+	chain ufw6-reject-input {
+	}
+
+	chain ufw6-reject-output {
+	}
+
+	chain ufw6-reject-forward {
+	}
+
+	chain ufw6-track-input {
+	}
+
+	chain ufw6-track-output {
+		meta l4proto tcp ct state new counter packets 0 bytes 0 accept
+		meta l4proto udp ct state new counter packets 0 bytes 0 accept
+	}
+
+	chain ufw6-track-forward {
+	}
+
+	chain INPUT {
+		type filter hook input priority filter; policy drop;
+		counter packets 6 bytes 412 jump ts-input
+		counter packets 6 bytes 412 jump ufw6-before-logging-input
+		counter packets 6 bytes 412 jump ufw6-before-input
+		counter packets 0 bytes 0 jump ufw6-after-input
+		counter packets 0 bytes 0 jump ufw6-after-logging-input
+		counter packets 0 bytes 0 jump ufw6-reject-input
+		counter packets 0 bytes 0 jump ufw6-track-input
+	}
+
+	chain OUTPUT {
+		type filter hook output priority filter; policy accept;
+		counter packets 213 bytes 14140 jump ufw6-before-logging-output
+		counter packets 213 bytes 14140 jump ufw6-before-output
+		counter packets 36 bytes 2976 jump ufw6-after-output
+		counter packets 36 bytes 2976 jump ufw6-after-logging-output
+		counter packets 36 bytes 2976 jump ufw6-reject-output
+		counter packets 36 bytes 2976 jump ufw6-track-output
+	}
+
+	chain FORWARD {
+		type filter hook forward priority filter; policy drop;
+		counter packets 0 bytes 0 jump DOCKER-USER
+		counter packets 0 bytes 0 jump DOCKER-FORWARD
+		counter packets 0 bytes 0 jump ts-forward
+		counter packets 0 bytes 0 jump ufw6-before-logging-forward
+		counter packets 0 bytes 0 jump ufw6-before-forward
+		counter packets 0 bytes 0 jump ufw6-after-forward
+		counter packets 0 bytes 0 jump ufw6-after-logging-forward
+		counter packets 0 bytes 0 jump ufw6-reject-forward
+		counter packets 0 bytes 0 jump ufw6-track-forward
+	}
+
+	chain ufw6-logging-deny {
+		ct state invalid limit rate 3/minute burst 10 packets counter packets 0 bytes 0 return
+		limit rate 3/minute burst 10 packets counter packets 0 bytes 0 log prefix "[UFW BLOCK] "
+	}
+
+	chain ufw6-logging-allow {
+		limit rate 3/minute burst 10 packets counter packets 0 bytes 0 log prefix "[UFW ALLOW] "
+	}
+
+	chain ufw6-skip-to-policy-input {
+		counter packets 0 bytes 0 drop
+	}
+
+	chain ufw6-skip-to-policy-output {
+		counter packets 0 bytes 0 accept
+	}
+
+	chain ufw6-skip-to-policy-forward {
+		counter packets 0 bytes 0 drop
+	}
+
+	chain ufw6-user-input {
+		iifname "tailscale0" tcp dport 22 counter packets 0 bytes 0 accept
+		udp dport 41641 counter packets 0 bytes 0 accept
+	}
+
+	chain ufw6-user-output {
+	}
+
+	chain ufw6-user-forward {
+	}
+
+	chain ufw6-user-logging-input {
+	}
+
+	chain ufw6-user-logging-output {
+	}
+
+	chain ufw6-user-logging-forward {
+	}
+
+	chain ufw6-user-limit {
+		limit rate 3/minute burst 5 packets counter packets 0 bytes 0 log prefix "[UFW LIMIT BLOCK] "
+		counter packets 0 bytes 0 reject
+	}
+
+	chain ufw6-user-limit-accept {
+		counter packets 0 bytes 0 accept
+	}
+
+	chain DOCKER-USER {
+		 counter packets 0 bytes 0 jump ORVYND-INGRESS-B
+		counter packets 0 bytes 0 return
+	}
+
+	chain ORVYND-INGRESS-A {
+	}
+
+	chain ORVYND-INGRESS-B {
+		ct state related,established counter packets 0 bytes 0 return
+		iifname "lo" counter packets 0 bytes 0 return
+		iifname "ens192" counter packets 0 bytes 0 drop
+		iifname "tailscale0" counter packets 0 bytes 0 drop
+		counter packets 0 bytes 0 return
+	}
+
+	chain ts-input {
+		ip6 saddr fd7a:115c:a1e0::604b:2779 iifname "lo" counter packets 0 bytes 0 accept
+		iifname "tailscale0" counter packets 0 bytes 0 accept
+		udp dport 41641 counter packets 0 bytes 0 accept
+	}
+
+	chain ts-forward {
+		iifname "tailscale0" counter packets 0 bytes 0 meta mark set mark and 0xff00ffff xor 0x40000
+		meta mark & 0x00ff0000 == 0x00040000 counter packets 0 bytes 0 accept
+		oifname "tailscale0" counter packets 0 bytes 0 accept
+	}
+
+	chain DOCKER {
+	}
+
+	chain DOCKER-FORWARD {
+		counter packets 0 bytes 0 jump DOCKER-CT
+		counter packets 0 bytes 0 jump DOCKER-INTERNAL
+		counter packets 0 bytes 0 jump DOCKER-BRIDGE
+	}
+
+	chain DOCKER-BRIDGE {
+	}
+
+	chain DOCKER-CT {
+	}
+
+	chain DOCKER-INTERNAL {
+	}
+}
+table ip nat {
+	chain ts-postrouting {
+		meta mark & 0x00ff0000 == 0x00040000 counter packets 0 bytes 0 masquerade
+	}
+
+	chain POSTROUTING {
+		type nat hook postrouting priority srcnat; policy accept;
+		ip saddr 172.17.0.0/16 oifname != "docker0" counter packets 0 bytes 0 masquerade
+		ip saddr 172.22.0.0/24 oifname != "br-2258e7b19833" counter packets 0 bytes 0 masquerade
+		ip saddr 172.23.0.0/24 oifname != "br-dbd64ac1c15c" counter packets 0 bytes 0 masquerade
+		ip saddr 172.21.0.0/16 oifname != "br-c795634f2c04" counter packets 2 bytes 120 masquerade
+		counter packets 366 bytes 30015 jump ts-postrouting
+	}
+
+	chain DOCKER {
+		ip daddr 127.0.0.1 iifname != "br-c795634f2c04" tcp dport 25577 counter packets 0 bytes 0 dnat to 172.21.0.2:25577
+		ip daddr 127.0.0.1 iifname != "br-c795634f2c04" tcp dport 3000 counter packets 0 bytes 0 dnat to 172.21.0.3:3000
+		ip daddr 31.57.187.104 iifname != "br-2258e7b19833" tcp dport 80 counter packets 7 bytes 344 dnat to 172.22.0.10:8080
+		ip daddr 31.57.187.104 iifname != "br-2258e7b19833" tcp dport 443 counter packets 11 bytes 620 dnat to 172.22.0.10:8443
+		ip daddr 100.77.39.120 iifname != "br-dbd64ac1c15c" tcp dport 53 counter packets 1 bytes 52 dnat to 172.23.0.20:5353
+		ip daddr 100.77.39.120 iifname != "br-dbd64ac1c15c" udp dport 53 counter packets 7 bytes 434 dnat to 172.23.0.20:5353
+		ip daddr 100.77.39.120 iifname != "br-dbd64ac1c15c" tcp dport 443 counter packets 6 bytes 328 dnat to 172.23.0.10:8443
+	}
+
+	chain PREROUTING {
+		type nat hook prerouting priority dstnat; policy accept;
+		fib daddr type local counter packets 314 bytes 21232 jump DOCKER
+	}
+
+	chain OUTPUT {
+		type nat hook output priority dstnat; policy accept;
+		ip daddr != 127.0.0.0/8 fib daddr type local counter packets 2 bytes 120 jump DOCKER
+	}
+}
+table ip6 nat {
+	chain ts-postrouting {
+		meta mark & 0x00ff0000 == 0x00040000 counter packets 0 bytes 0 xt target "MASQUERADE"
+	}
+
+	chain POSTROUTING {
+		type nat hook postrouting priority srcnat; policy accept;
+		counter packets 1 bytes 80 jump ts-postrouting
+	}
+
+	chain DOCKER {
+	}
+
+	chain PREROUTING {
+		type nat hook prerouting priority dstnat; policy accept;
+		fib daddr type local counter packets 0 bytes 0 jump DOCKER
+	}
+
+	chain OUTPUT {
+		type nat hook output priority dstnat; policy accept;
+		ip6 daddr != ::1 fib daddr type local counter packets 0 bytes 0 jump DOCKER
+	}
+}
+table ip mangle {
+	chain PREROUTING {
+		type filter hook prerouting priority mangle; policy accept;
+		ct state related,established ct mark and 0xff0000 != 0x0 counter packets 606 bytes 67303 meta mark set ct mark and 0xff0000
+	}
+
+	chain OUTPUT {
+		type route hook output priority mangle; policy accept;
+		ct state new meta mark & 0x00ff0000 != 0x00000000 counter packets 307 bytes 30604 ct mark set mark and 0xff0000
+	}
+}
+table ip6 mangle {
+	chain PREROUTING {
+		type filter hook prerouting priority mangle; policy accept;
+		ct state related,established ct mark and 0xff0000 != 0x0 counter packets 0 bytes 0 meta mark set ct mark and 0xff0000
+	}
+
+	chain OUTPUT {
+		type route hook output priority mangle; policy accept;
+		ct state new meta mark & 0x00ff0000 != 0x00000000 counter packets 0 bytes 0 ct mark set mark and 0xff0000
+	}
+}
+table ip raw {
+	chain PREROUTING {
+		type filter hook prerouting priority raw; policy accept;
+		ip daddr 172.21.0.2 iifname != "br-c795634f2c04" counter packets 0 bytes 0 drop
+		ip daddr 172.21.0.3 iifname != "br-c795634f2c04" counter packets 0 bytes 0 drop
+		ip daddr 127.0.0.1 iifname != "lo" tcp dport 25577 counter packets 0 bytes 0 drop
+		ip daddr 127.0.0.1 iifname != "lo" tcp dport 3000 counter packets 0 bytes 0 drop
+		ip daddr 172.22.0.10 iifname != "br-2258e7b19833" counter packets 0 bytes 0 drop
+		ip daddr 172.23.0.20 iifname != "br-dbd64ac1c15c" counter packets 0 bytes 0 drop
+		ip daddr 172.23.0.10 iifname != "br-dbd64ac1c15c" counter packets 0 bytes 0 drop
+	}
+}
+nftables_ruleset_end
+
+## effective-ssh-security
+port 22
+addressfamily any
+listenaddress [::]:22
+listenaddress 0.0.0.0:22
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+kbdinteractiveauthentication no
+x11forwarding no
+permitemptypasswords no
+authorizedkeysfile .ssh/authorized_keys .ssh/authorized_keys2
+allowusers orvynd
+sudo_group=sudo:x:27:orvynd
+human_users=orvynd:1000:/bin/bash
+
+## tailscale-presence
+/usr/bin/tailscale
+/usr/sbin/tailscaled
+enabled
+active
+
+## docker-versions-and-info
+server=29.10.1 api=1.57
+Docker Compose version v5.8.1
+storage_driver=overlayfs cgroup_driver=systemd cgroup_version=2 docker_root=/var/lib/docker containers=8 running=8 images=8
+
+## compose-projects
+[{"Name":"orvynd-infra","Status":"running(3)","ConfigFiles":"/opt/orvynd-infra/compose/compose.yaml"},{"Name":"orvynd-staging","Status":"running(5)","ConfigFiles":"C:\\Users\\omurk\\Downloads\\M-O-D\\deploy\\staging\\compose.yaml"}]
+
+## containers
+{"Command":"\"caddy run --config /etc/caddy/Caddyfile --adapter caddyfile\"","CreatedAt":"2026-12-04 23:59:32 +0000 UTC","HealthStatus":"healthy","ID":"8908c46891798bc84b6517995ebdb2d1209d3d6af2be946dbdba216c9af3dbe0","Image":"orvynd/caddy-cloudflare:2.11.9-cloudflare0.2.4","Labels":"com.docker.compose.config-hash=c2268b8f6bb522864e2ed61c496d8153e29cdc12088f042bcafa8c7af0f5ca89,com.docker.compose.container-number=1,com.docker.compose.depends_on=private-dns:service_started:false,com.docker.compose.image=sha256:db501bd893b14075474b4835c946b50edae3a422c169f325426547325fa3202e,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/opt/orvynd-infra/compose/compose.yaml,com.docker.compose.project.working_dir=/opt/orvynd-infra/compose,com.docker.compose.project=orvynd-infra,com.docker.compose.replace=caddy-admin-1,com.docker.compose.service=caddy-admin,com.docker.compose.version=5.8.1,org.opencontainers.image.description=a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go,org.opencontainers.image.documentation=https://caddyserver.com/docs,org.opencontainers.image.licenses=Apache-2.0,org.opencontainers.image.source=https://github.com/caddyserver/caddy-docker,org.opencontainers.image.title=Caddy,org.opencontainers.image.url=https://caddyserver.com,org.opencontainers.image.vendor=Light Code Labs,org.opencontainers.image.version=v2.11.9","LocalVolumes":"2","Mounts":"orvynd-infra_caddy-admin-config,orvynd-infra_caddy-admin-data,/etc/orvynd/caddy-admin/Caddyfile","Names":"orvynd-infra-caddy-admin-1","Networks":"orvynd-infra_admin-edge","Platform":{"architecture":"amd64","os":"linux"},"Ports":"80/tcp, 443/tcp, 2019/tcp, 8080/tcp, 443/udp, 100.77.39.120:443-\u003e8443/tcp","RunningFor":"27 minutes ago","Size":"8.19kB (virtual 172MB)","State":"running","Status":"Up 24 minutes (healthy)"}
+{"Command":"\"caddy run --config /etc/caddy/Caddyfile --adapter caddyfile\"","CreatedAt":"2026-12-04 23:30:21 +0000 UTC","HealthStatus":"healthy","ID":"ee91e071a0500eef8c63def4d60f305195e68d1d9e93968b9373681a1cc80e77","Image":"orvynd/caddy-cloudflare:2.11.9-cloudflare0.2.4","Labels":"com.docker.compose.config-hash=dc56e04aa222c3d2578cbc41654673a305c2d3e2e1df7450d016ee42094de778,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:db501bd893b14075474b4835c946b50edae3a422c169f325426547325fa3202e,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/opt/orvynd-infra/compose/compose.yaml,com.docker.compose.project.working_dir=/opt/orvynd-infra/compose,com.docker.compose.project=orvynd-infra,com.docker.compose.replace=caddy-public-1,com.docker.compose.service=caddy-public,com.docker.compose.version=5.8.1,org.opencontainers.image.description=a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go,org.opencontainers.image.documentation=https://caddyserver.com/docs,org.opencontainers.image.licenses=Apache-2.0,org.opencontainers.image.source=https://github.com/caddyserver/caddy-docker,org.opencontainers.image.title=Caddy,org.opencontainers.image.url=https://caddyserver.com,org.opencontainers.image.vendor=Light Code Labs,org.opencontainers.image.version=v2.11.9","LocalVolumes":"2","Mounts":"orvynd-infra_caddy-public-config,orvynd-infra_caddy-public-data,/etc/orvynd/caddy-public/Caddyfile,/opt/orvynd-infra/caddy-public/cloudflare-trusted-proxies.caddy","Names":"orvynd-infra-caddy-public-1","Networks":"orvynd-infra_public-edge","Platform":{"architecture":"amd64","os":"linux"},"Ports":"80/tcp, 443/tcp, 2019/tcp, 443/udp, 31.57.187.104:80-\u003e8080/tcp, 31.57.187.104:443-\u003e8443/tcp","RunningFor":"57 minutes ago","Size":"20.5kB (virtual 172MB)","State":"running","Status":"Up 24 minutes (healthy)"}
+{"Command":"\"/coredns -conf /etc/coredns/Corefile\"","CreatedAt":"2026-12-04 23:27:05 +0000 UTC","HealthStatus":"healthy","ID":"cfff33e5d48e4fec714ee425cba3b2b63e50334a1c3e1db7cf8be9efe0324308","Image":"sha256:81e468bcb2ae43a2c140809b7507d2cab46e54daac58c124c2753b2d34d29a1b","Labels":"com.docker.compose.config-hash=726868d6f2098a317c51f1a6b73acea398760032a3d8c27a81098bb7d87525f9,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:a9c45e7a5eab79bec89bf9588167ea86e101b2bed1e2b07596fa429a2f2794c7,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/opt/orvynd-infra/compose/compose.yaml,com.docker.compose.project.working_dir=/opt/orvynd-infra/compose,com.docker.compose.project=orvynd-infra,com.docker.compose.replace=private-dns-1,com.docker.compose.service=private-dns,com.docker.compose.version=5.8.1","LocalVolumes":"0","Mounts":"/etc/orvynd/private-dns/Corefile","Names":"orvynd-infra-private-dns-1","Networks":"orvynd-infra_admin-edge","Platform":{"architecture":"amd64","os":"linux"},"Ports":"53/tcp, 53/udp, 100.77.39.120:53-\u003e5353/tcp, 100.77.39.120:53-\u003e5353/udp","RunningFor":"About an hour ago","Size":"16.4kB (virtual 155MB)","State":"running","Status":"Up 24 minutes (healthy)"}
+{"Command":"\"/opt/orvynd/entrypoint.sh\"","CreatedAt":"2026-12-04 01:36:55 +0000 UTC","HealthStatus":"healthy","ID":"fb7c8129c1be5829208406c02a30b60f97c19fbfc1345357fc8551e2e97a402b","Image":"orvynd-staging-velocity","Labels":"com.docker.compose.config-hash=d107d42afa042097cbd66a4c6e10ec95577f18f02b13eece0245aba5e32f46b9,com.docker.compose.container-number=1,com.docker.compose.depends_on=minestom:service_healthy:false,com.docker.compose.image=sha256:c8593c46588efc315b7a449b3bb5a3064d8f8eeed6bd13c9e79001e0dcbf9e2d,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\Users\\omurk\\Downloads\\M-O-D\\deploy\\staging\\compose.yaml,com.docker.compose.project.environment_file=C:\\Users\\omurk\\Downloads\\M-O-D\\.tools\\staging\\.env,com.docker.compose.project.working_dir=C:\\Users\\omurk\\Downloads\\M-O-D,com.docker.compose.project=orvynd-staging,com.docker.compose.replace=velocity-1,com.docker.compose.service=velocity,com.docker.compose.version=5.3.0","LocalVolumes":"0","Mounts":"","Names":"orvynd-staging-velocity-1","Networks":"orvynd-staging_edge,orvynd-staging_runtime","Platform":{"architecture":"amd64","os":"linux"},"Ports":"127.0.0.1:25577-\u003e25577/tcp","RunningFor":"23 hours ago","Size":"618kB (virtual 279MB)","State":"running","Status":"Up 24 minutes (healthy)"}
+{"Command":"\"/app/bin/server\"","CreatedAt":"2026-12-04 01:36:54 +0000 UTC","HealthStatus":"healthy","ID":"8c33a24e75d7d82a18327ba767286e8c4c26eb5545950e33f5d34be799a0334e","Image":"orvynd-staging-minestom","Labels":"com.docker.compose.config-hash=f054e4cd65a461d856804a540bdda00eb8b2b2709413212a028c49f8a18766ff,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:b7b74cfd611aacbe2146afb0b688b1d59fc947eb73872d99b87321be07ca0d6f,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\Users\\omurk\\Downloads\\M-O-D\\deploy\\staging\\compose.yaml,com.docker.compose.project.environment_file=C:\\Users\\omurk\\Downloads\\M-O-D\\.tools\\staging\\.env,com.docker.compose.project.working_dir=C:\\Users\\omurk\\Downloads\\M-O-D,com.docker.compose.project=orvynd-staging,com.docker.compose.replace=minestom-1,com.docker.compose.service=minestom,com.docker.compose.version=5.3.0","LocalVolumes":"0","Mounts":"","Names":"orvynd-staging-minestom-1","Networks":"orvynd-staging_runtime","Platform":{"architecture":"amd64","os":"linux"},"Ports":"25565/tcp","RunningFor":"23 hours ago","Size":"61.4kB (virtual 268MB)","State":"running","Status":"Up 24 minutes (healthy)"}
+{"Command":"\"docker-entrypoint.sh node server.js\"","CreatedAt":"2026-12-04 01:36:54 +0000 UTC","HealthStatus":"healthy","ID":"2f77ca1ecc36eac43b8824b16f94b93e1a608e6512612b2e3e9ebec7d6bfe32f","Image":"sha256:e516934e77e415f41f3ddceb5066b16d020709241cf7682ca44f034b9bcdae79","Labels":"com.docker.compose.config-hash=7a1cb90c49ba1d6ca0b86bc8613ec1a228bdc4775e53312b1d91520af009fd44,com.docker.compose.container-number=1,com.docker.compose.depends_on=backend:service_healthy:false,com.docker.compose.image=sha256:e516934e77e415f41f3ddceb5066b16d020709241cf7682ca44f034b9bcdae79,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\Users\\omurk\\Downloads\\M-O-D\\deploy\\staging\\compose.yaml,com.docker.compose.project.environment_file=C:\\Users\\omurk\\Downloads\\M-O-D\\.tools\\staging\\.env,com.docker.compose.project.working_dir=C:\\Users\\omurk\\Downloads\\M-O-D,com.docker.compose.project=orvynd-staging,com.docker.compose.replace=web-1,com.docker.compose.service=web,com.docker.compose.version=5.3.0","LocalVolumes":"0","Mounts":"","Names":"orvynd-staging-web-1","Networks":"orvynd-staging_backend,orvynd-staging_edge","Platform":{"architecture":"amd64","os":"linux"},"Ports":"127.0.0.1:3000-\u003e3000/tcp","RunningFor":"23 hours ago","Size":"81.9kB (virtual 287MB)","State":"running","Status":"Up 24 minutes (healthy)"}
+{"Command":"\"/opt/java/openjdk/bin/java -jar /app/app.jar\"","CreatedAt":"2026-12-04 01:36:54 +0000 UTC","HealthStatus":"healthy","ID":"b1b8220a0d83367b0e6f6776ea0eb49f53e372532f837b1da9cd5952181c7d67","Image":"orvynd-staging-backend","Labels":"com.docker.compose.config-hash=27f528f7392bf2d7144c4c302c0242c45ed4ef2bbe51584ca317b5e305eb58f3,com.docker.compose.container-number=1,com.docker.compose.depends_on=postgres:service_healthy:false,com.docker.compose.image=sha256:dd364e6fd7d55c5486e8a3564783bdbe37130efc4912625ce6698698effe1d64,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\Users\\omurk\\Downloads\\M-O-D\\deploy\\staging\\compose.yaml,com.docker.compose.project.environment_file=C:\\Users\\omurk\\Downloads\\M-O-D\\.tools\\staging\\.env,com.docker.compose.project.working_dir=C:\\Users\\omurk\\Downloads\\M-O-D,com.docker.compose.project=orvynd-staging,com.docker.compose.replace=backend-1,com.docker.compose.service=backend,com.docker.compose.version=5.3.0","LocalVolumes":"0","Mounts":"","Names":"orvynd-staging-backend-1","Networks":"orvynd-staging_backend,orvynd-staging_data","Platform":{"architecture":"amd64","os":"linux"},"Ports":"8080/tcp","RunningFor":"23 hours ago","Size":"180kB (virtual 268MB)","State":"running","Status":"Up 24 minutes (healthy)"}
+{"Command":"\"docker-entrypoint.sh postgres\"","CreatedAt":"2026-12-04 00:04:45 +0000 UTC","HealthStatus":"healthy","ID":"29ac682372fd730aa1f6db29144ecdecef8ebeef6319029432590f2b7a395154","Image":"postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71","Labels":"com.docker.compose.config-hash=cfb0f398e78c427849fa8ae5cae3c533a35c777d4d21faed01b4ae9de8db07b3,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=C:\\Users\\omurk\\Downloads\\M-O-D\\deploy\\staging\\compose.yaml,com.docker.compose.project.environment_file=C:\\Users\\omurk\\Downloads\\M-O-D\\.tools\\staging\\.env,com.docker.compose.project.working_dir=C:\\Users\\omurk\\Downloads\\M-O-D,com.docker.compose.project=orvynd-staging,com.docker.compose.service=postgres,com.docker.compose.version=5.3.0","LocalVolumes":"1","Mounts":"orvynd-staging_postgres-data","Names":"orvynd-staging-postgres-1","Networks":"orvynd-staging_data","Platform":{"architecture":"amd64","os":"linux"},"Ports":"5432/tcp","RunningFor":"24 hours ago","Size":"20.5kB (virtual 313MB)","State":"running","Status":"Up 24 minutes (healthy)"}
+/orvynd-staging-velocity-1|id=fb7c8129c1be5829208406c02a30b60f97c19fbfc1345357fc8551e2e97a402b|image=orvynd-staging-velocity|status=running|started=2026-12-05T00:02:35.863921424Z|restart=unless-stopped|ports={"25577/tcp":[{"HostIp":"127.0.0.1","HostPort":"25577"}]}|mounts=|networks=orvynd-staging_edge;orvynd-staging_runtime;|compose_project=orvynd-staging|compose_service=velocity|working_dir=C:\Users\omurk\Downloads\M-O-D|config_files=C:\Users\omurk\Downloads\M-O-D\deploy\staging\compose.yaml
+/orvynd-staging-minestom-1|id=8c33a24e75d7d82a18327ba767286e8c4c26eb5545950e33f5d34be799a0334e|image=orvynd-staging-minestom|status=running|started=2026-12-05T00:02:35.863042631Z|restart=unless-stopped|ports={}|mounts=|networks=orvynd-staging_runtime;|compose_project=orvynd-staging|compose_service=minestom|working_dir=C:\Users\omurk\Downloads\M-O-D|config_files=C:\Users\omurk\Downloads\M-O-D\deploy\staging\compose.yaml
+/orvynd-staging-web-1|id=2f77ca1ecc36eac43b8824b16f94b93e1a608e6512612b2e3e9ebec7d6bfe32f|image=orvynd-staging-web|status=running|started=2026-12-05T00:02:35.865003472Z|restart=unless-stopped|ports={"3000/tcp":[{"HostIp":"127.0.0.1","HostPort":"3000"}]}|mounts=|networks=orvynd-staging_backend;orvynd-staging_edge;|compose_project=orvynd-staging|compose_service=web|working_dir=C:\Users\omurk\Downloads\M-O-D|config_files=C:\Users\omurk\Downloads\M-O-D\deploy\staging\compose.yaml
+/orvynd-staging-backend-1|id=b1b8220a0d83367b0e6f6776ea0eb49f53e372532f837b1da9cd5952181c7d67|image=orvynd-staging-backend|status=running|started=2026-12-05T00:02:35.864607528Z|restart=unless-stopped|ports={}|mounts=|networks=orvynd-staging_backend;orvynd-staging_data;|compose_project=orvynd-staging|compose_service=backend|working_dir=C:\Users\omurk\Downloads\M-O-D|config_files=C:\Users\omurk\Downloads\M-O-D\deploy\staging\compose.yaml
+/orvynd-staging-postgres-1|id=29ac682372fd730aa1f6db29144ecdecef8ebeef6319029432590f2b7a395154|image=postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71|status=running|started=2026-12-05T00:02:35.866038156Z|restart=unless-stopped|ports={}|mounts=volume,orvynd-staging_postgres-data,/var/lib/docker/volumes/orvynd-staging_postgres-data/_data,/var/lib/postgresql,rw=true;|networks=orvynd-staging_data;|compose_project=orvynd-staging|compose_service=postgres|working_dir=C:\Users\omurk\Downloads\M-O-D|config_files=C:\Users\omurk\Downloads\M-O-D\deploy\staging\compose.yaml
+
+## volumes
+DRIVER    VOLUME NAME
+local     orvynd-infra_caddy-admin-config
+local     orvynd-infra_caddy-admin-data
+local     orvynd-infra_caddy-public-config
+local     orvynd-infra_caddy-public-data
+local     orvynd-staging_postgres-data
+orvynd-infra_caddy-admin-config|driver=local|mountpoint=/var/lib/docker/volumes/orvynd-infra_caddy-admin-config/_data|labels={"com.docker.compose.config-hash":"9364a7ceefc980e09e406bfdc58abf7e851d05c5d2694d35cd03e282ee90ac3f","com.docker.compose.project":"orvynd-infra","com.docker.compose.version":"5.8.1","com.docker.compose.volume":"caddy-admin-config"}
+orvynd-infra_caddy-admin-data|driver=local|mountpoint=/var/lib/docker/volumes/orvynd-infra_caddy-admin-data/_data|labels={"com.docker.compose.config-hash":"f7ad4d187ea39b70b44d7dbcc18367425cebbe392e145c18372a01b96d283668","com.docker.compose.project":"orvynd-infra","com.docker.compose.version":"5.8.1","com.docker.compose.volume":"caddy-admin-data"}
+orvynd-infra_caddy-public-config|driver=local|mountpoint=/var/lib/docker/volumes/orvynd-infra_caddy-public-config/_data|labels={"com.docker.compose.config-hash":"7e84bb59551c93f7bcd0178e77acd8a2936469425fbb3f20f88296c43fad2a43","com.docker.compose.project":"orvynd-infra","com.docker.compose.version":"5.8.1","com.docker.compose.volume":"caddy-public-config"}
+orvynd-infra_caddy-public-data|driver=local|mountpoint=/var/lib/docker/volumes/orvynd-infra_caddy-public-data/_data|labels={"com.docker.compose.config-hash":"2279f0454b01094abbf4a68951a566020c73ad181d0345551b5d0ab820839399","com.docker.compose.project":"orvynd-infra","com.docker.compose.version":"5.8.1","com.docker.compose.volume":"caddy-public-data"}
+orvynd-staging_postgres-data|driver=local|mountpoint=/var/lib/docker/volumes/orvynd-staging_postgres-data/_data|labels={"com.docker.compose.config-hash":"7270db8d759be69a091b9245d9cde4b5765e53a5ae63efa3fe0f5747c286f5f7","com.docker.compose.project":"orvynd-staging","com.docker.compose.version":"5.3.0","com.docker.compose.volume":"postgres-data"}
+volume_usage_begin
+orvynd-infra_caddy-admin-config|bytes=12288
+orvynd-infra_caddy-admin-data|bytes=122880
+orvynd-infra_caddy-public-config|bytes=12288
+orvynd-infra_caddy-public-data|bytes=73728
+orvynd-staging_postgres-data|bytes=65839104
+volume_usage_end
+
+## networks
+NETWORK ID     NAME                       DRIVER    SCOPE
+858c38716d1d   bridge                     bridge    local
+ed59b4607252   host                       host      local
+18a7f9493dd3   none                       null      local
+dbd64ac1c15c   orvynd-infra_admin-edge    bridge    local
+2258e7b19833   orvynd-infra_public-edge   bridge    local
+e9e62135dc19   orvynd-staging_backend     bridge    local
+4f0d32993c32   orvynd-staging_data        bridge    local
+c795634f2c04   orvynd-staging_edge        bridge    local
+d92c89f9d486   orvynd-staging_runtime     bridge    local
+bridge|id=858c38716d1d810e6c10be1db2806d2e7605efa071ad4e24fe08662e598c65db|driver=bridge|scope=local|internal=false|subnets=172.17.0.0/16;|containers=
+host|id=ed59b460725226f320c8520fe53e969116bd1570d1a8d872bcb1459d725b3609|driver=host|scope=local|internal=false|subnets=|containers=
+none|id=18a7f9493dd3258a25ab8fb182cc5b7b5992784a0f217f1c5909be53f827ffdb|driver=null|scope=local|internal=false|subnets=|containers=
+orvynd-infra_admin-edge|id=dbd64ac1c15cdbf06530d041e5c951940b7aacc840d1c69752332a9e62ed302d|driver=bridge|scope=local|internal=false|subnets=172.23.0.0/24;|containers=orvynd-infra-caddy-admin-1;orvynd-infra-private-dns-1;
+orvynd-infra_public-edge|id=2258e7b198339531ebbb202945457b2473d4c35633f572fea88ee48bbd077fd4|driver=bridge|scope=local|internal=false|subnets=172.22.0.0/24;|containers=orvynd-infra-caddy-public-1;
+orvynd-staging_backend|id=e9e62135dc19c1a0622e471d05d8fca689e350177ce92b0387b6169fa1b14a45|driver=bridge|scope=local|internal=true|subnets=172.18.0.0/16;|containers=orvynd-staging-web-1;orvynd-staging-backend-1;
+orvynd-staging_data|id=4f0d32993c32c4e69866b814fa5f98160906005292c5db42859fcfa94e2bb4a0|driver=bridge|scope=local|internal=true|subnets=172.19.0.0/16;|containers=orvynd-staging-postgres-1;orvynd-staging-backend-1;
+orvynd-staging_edge|id=c795634f2c04c75a94d3668f499cc10be865a3de5238449feea82ad17f4be100|driver=bridge|scope=local|internal=false|subnets=172.21.0.0/16;|containers=orvynd-staging-web-1;orvynd-staging-velocity-1;
+orvynd-staging_runtime|id=d92c89f9d48690d79c7022b96242039e0c3413548302be5f8f7b5e80c4963ea6|driver=bridge|scope=local|internal=true|subnets=172.20.0.0/16;|containers=orvynd-staging-minestom-1;orvynd-staging-velocity-1;
+
+## images
+{"Containers":"2","CreatedAt":"2026-12-04 23:30:16 +0000 UTC","CreatedSince":"57 minutes ago","Digest":"\u003cnone\u003e","ID":"sha256:fafbb22306a19a16e57329d91a089d6d45c8b39cc260c2a36d28be2e17c68208","Repository":"orvynd/caddy-cloudflare","SharedSize":"N/A","Size":"236MB","Tag":"2.11.9-cloudflare0.2.4","UniqueSize":"N/A"}
+{"Containers":"1","CreatedAt":"2026-12-04 23:26:58 +0000 UTC","CreatedSince":"About an hour ago","Digest":"\u003cnone\u003e","ID":"sha256:2a2be893983afb96f62b683e05c44f3b93563cfb1d699ead85f875393dbc734b","Repository":"orvynd/coredns","SharedSize":"N/A","Size":"201MB","Tag":"1.12.4-capability-free","UniqueSize":"N/A"}
+{"Containers":"0","CreatedAt":"2026-12-04 01:37:58 +0000 UTC","CreatedSince":"23 hours ago","Digest":"\u003cnone\u003e","ID":"sha256:ec8a7d8c8d3a81c10cee6dbd8dabb7a43426d57c821409ca898442e37a813707","Repository":"orvynd-staging-web","SharedSize":"N/A","Size":"379MB","Tag":"latest","UniqueSize":"N/A"}
+{"Containers":"1","CreatedAt":"2026-12-04 01:36:50 +0000 UTC","CreatedSince":"23 hours ago","Digest":"\u003cnone\u003e","ID":"sha256:dd364e6fd7d55c5486e8a3564783bdbe37130efc4912625ce6698698effe1d64","Repository":"orvynd-staging-backend","SharedSize":"N/A","Size":"374MB","Tag":"latest","UniqueSize":"N/A"}
+{"Containers":"1","CreatedAt":"2026-12-04 01:36:40 +0000 UTC","CreatedSince":"23 hours ago","Digest":"\u003cnone\u003e","ID":"sha256:b7b74cfd611aacbe2146afb0b688b1d59fc947eb73872d99b87321be07ca0d6f","Repository":"orvynd-staging-minestom","SharedSize":"N/A","Size":"375MB","Tag":"latest","UniqueSize":"N/A"}
+{"Containers":"1","CreatedAt":"2026-12-04 01:36:39 +0000 UTC","CreatedSince":"23 hours ago","Digest":"\u003cnone\u003e","ID":"sha256:c8593c46588efc315b7a449b3bb5a3064d8f8eeed6bd13c9e79001e0dcbf9e2d","Repository":"orvynd-staging-velocity","SharedSize":"N/A","Size":"395MB","Tag":"latest","UniqueSize":"N/A"}
+{"Containers":"1","CreatedAt":"2026-11-18 21:31:26 +0000 UTC","CreatedSince":"2 weeks ago","Digest":"","ID":"sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71","Repository":"postgres","SharedSize":"N/A","Size":"434MB","Tag":"\u003cnone\u003e","UniqueSize":"N/A"}
+{"Containers":"0","CreatedAt":"2025-09-09 00:12:56 +0000 UTC","CreatedSince":"15 months ago","Digest":"","ID":"sha256:986f04c2e15e147d00bdd51e8c51bcef3644b13ff806be7d2ff1b261d6dfbae1","Repository":"coredns/coredns","SharedSize":"N/A","Size":"104MB","Tag":"\u003cnone\u003e","UniqueSize":"N/A"}
+
+## docker-disk-usage
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          8         6         1.74GB    379.5MB (21%)
+Containers      8         8         1.008MB   0B (0%)
+Local Volumes   5         5         65.66MB   0B (0%)
+Build Cache     156       0         19.83GB   18.6GB
+
+## compose-file-metadata-only
+path=/opt/orvynd-infra/compose/compose.yaml|size=3304|modified=2026-12-04 23:39:30.000000000 +0000|mode=644|owner=root:root
+
+## inventory-complete

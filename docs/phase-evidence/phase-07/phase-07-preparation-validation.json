@@ -1,0 +1,30 @@
+{
+  "Status": "PASS",
+  "TimestampUtc": "2026-12-05T00:29:24Z",
+  "Phase": "07",
+  "Mode": "read-only-preparation",
+  "DecommissionExecuted": false,
+  "OwnerDataDecision": "No data retention required",
+  "BaselineInventory": "docs/phase-evidence/phase-01/vds-inventory.txt",
+  "FreshInventory": "docs/phase-evidence/phase-07/pre-decommission-inventory.txt",
+  "ExpectedContainers": [
+    "orvynd-staging-velocity-1",
+    "orvynd-staging-minestom-1",
+    "orvynd-staging-web-1",
+    "orvynd-staging-backend-1",
+    "orvynd-staging-postgres-1"
+  ],
+  "ExpectedVolume": "orvynd-staging_postgres-data",
+  "ExpectedVolumeBytes": 65839104,
+  "ExpectedNetworks": [
+    "orvynd-staging_backend",
+    "orvynd-staging_data",
+    "orvynd-staging_edge",
+    "orvynd-staging_runtime"
+  ],
+  "ExpectedImageCount": 5,
+  "WebContainerImageDrift": "e516934e... absent from image store; removal target remains ec8a7d8c...",
+  "PruneUsed": false,
+  "HighConfidenceSecretPatterns": "none",
+  "Failures": "none"
+}

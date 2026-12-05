@@ -1,0 +1,7 @@
+4e76767d7bce8bde146671b5116f2a21c7d2068ca5846ee1b9cc449aa3507de8  docs/phase-evidence/phase-07/phase-07.md
+b4b1666366e1fdabec207f1f0d5354636ef63532df320f74504967c9bbdc7a90  docs/phase-evidence/phase-07/phase-07-preparation-validation.json
+fd50d04a10246e60a8d37e1b9833d63b769cfc5e1fa8f293b875abc423120083  docs/phase-evidence/phase-07/pre-decommission-inventory.txt
+f085ee86d1629a43f98590112c6ee42d626b028a2ca6a089b06272c5979f5489  docs/runbooks/old-workload-decommission.md
+cebe6851a691ecec67c8b7879b9e95ba65fc303b02ebc6a73ec764ff38f861bf  infra/scripts/phase07-decommission.sh
+8fa9d5914d35e8d6addd36df7adf4fd321ed56266035a21f53f01d6ad3dd2b33  scripts/tests/old-workload-decommission.test.mjs
+6376934100c78585ec5a81dceb1d2afa1ea18ea233b7a6eef36c4334b1d3dd72  scripts/validate-phase-07.ps1

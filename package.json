@@ -14,7 +14,7 @@
     "lint": "eslint . --max-warnings=0",
     "test": "turbo run test && pnpm test:boundaries && pnpm test:ci",
     "test:boundaries": "node --test scripts/tests/boundaries.test.mjs",
-    "test:security": "node scripts/verify-security-architecture.mjs && node --test scripts/tests/security-architecture.test.mjs scripts/tests/phase05-hardening.test.mjs scripts/tests/phase06-network.test.mjs",
+    "test:security": "node scripts/verify-security-architecture.mjs && node --test scripts/tests/security-architecture.test.mjs scripts/tests/phase05-hardening.test.mjs scripts/tests/phase06-network.test.mjs scripts/tests/old-workload-decommission.test.mjs",
     "test:ci": "node scripts/verify-ci-config.mjs && node --test scripts/tests/ci-*.test.mjs && pnpm test:security",
     "format:check": "prettier --check .",
     "check:secrets": "node scripts/check-secrets.mjs",

@@ -57,6 +57,12 @@ Docker'ın varsayılan `bridge`, `host` ve `none` network'leri kapsam dışıdı
 
 Image'lar yalnız eski container'lar kaldırıldıktan ve başka hiçbir container tarafından kullanılmadığı doğrulandıktan sonra exact ID ile kaldırılabilir. Yeni platform bu image'ları veya PostgreSQL/Redis kaynaklarını yeniden kullanmaz.
 
+### Taze envanter image notu (2026-12-05)
+
+Faz 07 öncesi salt okunur taze envanterde `orvynd-staging-web-1` container'ının `sha256:e516934e77e415f41f3ddceb5066b16d020709241cf7682ca44f034b9bcdae79` image ID'sini kullandığı görüldü. Bu image Docker image store'da ayrıca mevcut değildir; container, image store'dan silinmiş eski bir image'ın writable layer'ı üzerinde çalışmaya devam etmektedir. Kaldırılacak güncel image `orvynd-staging-web:latest` (`sha256:ec8a7d8c8d3a81c10cee6dbd8dabb7a43426d57c821409ca898442e37a813707`) olarak baseline ile aynıdır. Kapsam genişletilmez; `e516934e…` ID'si silme listesine eklenmez. Taze envanter: [pre-decommission-inventory.txt](../phase-evidence/phase-07/pre-decommission-inventory.txt).
+
+Taze envanterde build cache yaklaşık **19.83 GB** olmuştur; baseline'daki **16.95 GB** değerinden farklıdır ancak build cache kapsam dışıdır ve dokunulmaz.
+
 ## Açıkça kapsam dışı olanlar
 
 - `docker system prune`, `docker system prune -a`, `docker volume prune`, `docker image prune -a` veya `docker builder prune` kullanılmaz.
@@ -96,6 +102,14 @@ Bu sıra Faz 07'ye kadar çalıştırılmaz:
 6. Image referanslarını yeniden kontrol et; yalnız yukarıdaki exact image ID'lerini kaldır.
 7. Hiçbir wildcard/prune komutu çalıştırma.
 8. Disk, listener ve kalan Docker resource doğrulamasını yap.
+
+## Guarded execution script'i
+
+`infra/scripts/phase07-decommission.sh` exact allowlist ve owner kapılarıyla bu sırayı uygular:
+
+- `verify`: yalnız salt okunur exact kimlik/mount/port/network/image/infra doğrulaması yapar.
+- `execute`: yalnız `ORVYND_PHASE07_OWNER_CONFIRMED=yes`, `ORVYND_PHASE07_DATA_DECISION=no-data-to-retain` ve `ORVYND_PHASE07_SCOPE=5c-1v-4n-5i` birlikte verildiğinde çalışır; önce aynı doğrulamayı tekrarlar.
+- Script wildcard, `docker compose down` veya herhangi bir prune işlemi içermez; statik negatif testler `scripts/tests/old-workload-decommission.test.mjs` altındadır.
 
 ## Doğrulama ve rollback
 
