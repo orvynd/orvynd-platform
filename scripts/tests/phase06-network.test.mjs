@@ -91,7 +91,7 @@ test('public Caddy uses explicit bind and Cloudflare-only trusted proxies', () =
 
 test('private Caddy is Tailscale-only and production uses DNS-01', () => {
   for (const config of [adminBootstrap, adminProduction]) {
-    assert.match(config, /https:\/\/admin\.orvynd\.com/);
+    assert.ok(config.split(/\r?\n/).includes('https://admin.orvynd.com {'));
     assert.match(config, /bind 172\.23\.0\.10/);
     assert.match(config, /protocols h1 h2/);
     assert.doesNotMatch(config, /0\.0\.0\.0|\[::\]|http:\/\/admin\.orvynd\.com/);
@@ -109,13 +109,16 @@ test('Cloudflare range file is the single versioned source for proxy and firewal
     .flatMap((line) => line.split(/\s+/).slice(2));
   assert.equal(cidrs.filter((cidr) => !cidr.includes(':')).length, 15);
   assert.equal(cidrs.filter((cidr) => cidr.includes(':')).length, 7);
-  assert.match(cloudflare, /https:\/\/www\.cloudflare\.com\/ips-v4/);
-  assert.match(cloudflare, /https:\/\/www\.cloudflare\.com\/ips-v6/);
+  assert.ok(
+    cloudflare
+      .split(/\r?\n/)
+      .includes('# Sources: https://www.cloudflare.com/ips-v4 and https://www.cloudflare.com/ips-v6'),
+  );
   assert.match(firewall, /CLOUDFLARE_FILE=.*cloudflare-trusted-proxies\.caddy/);
 });
 
 test('private DNS is authoritative only and has no recursive forwarder', () => {
-  assert.match(corefile, /admin\.orvynd\.com:5353/);
+  assert.ok(corefile.split(/\r?\n/).includes('admin.orvynd.com:5353 {'));
   assert.match(corefile, /bind 172\.23\.0\.20/);
   assert.match(corefile, /100\.77\.39\.120 admin\.orvynd\.com/);
   assert.doesNotMatch(corefile, /forward\s|0\.0\.0\.0|\[::\]/);
