@@ -1,0 +1,21 @@
+$ pnpm test:phase15:integration
+Running 3 tests using 1 worker
+[1/3] localized home composes canonical, published alternates, robots and social metadata
+[2/3] localized 404 remains noindex and emits no canonical or locale alternates
+[3/3] utility surfaces are noindex and technical SEO adds no axe violations
+  3 passed (6.3s)
+Playwright tests=3
+axe violations=0
+
+Indexing-disabled fixture (ORVYND_SITE_INDEXING=deny):
+/en and /tr => robots "noindex, nofollow, nocache"
+self canonical and published en/tr/x-default alternates present
+Open Graph website metadata and Twitter summary present
+
+Explicit allow fixture (ORVYND_SITE_INDEXING=allow, ORVYND_SEO_INDEXING_FIXTURE=allow):
+standalone fixture build PASS
+indexable fixture: robots=index, follow; self canonical and published alternates PASS
+social metadata: Open Graph and Twitter summary PASS
+phase15-integration: PASS
+
+Normal integration commands refuse --update-snapshots. No visual baseline changed.

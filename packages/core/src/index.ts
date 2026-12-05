@@ -14,3 +14,13 @@ export {
   resolveCanonicalClientIp,
   type HeaderLookup,
 } from './client-ip.js';
+
+export {
+  resolveRobotsPolicy,
+  seoSurfaces,
+  toNextRobots,
+  toXRobotsTag,
+  type ResolveRobotsPolicyInput,
+  type RobotsPolicy,
+  type SeoSurface,
+} from './seo.js';

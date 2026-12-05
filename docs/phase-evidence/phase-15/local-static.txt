@@ -1,0 +1,16 @@
+$ pnpm --filter @orvynd/core test
+Test Files  3 passed (3)
+Tests  12 passed (12)
+SEO policy: fully published public surface index/follow; indexingAllowed,
+localePublished, translationPublished and moduleAvailable fail closed;
+private/utility/not-found/search/download policies; X-Robots-Tag serialization.
+
+$ pnpm test:phase15
+✔ technical SEO policy is framework independent and fails closed
+✔ localized metadata composes self canonical, published alternates, robots and social cards
+✔ 404, utility and future machine surfaces remain non-indexable without sitemap or robots consumers
+✔ SEO integration exercises indexing-disabled and explicit allow fixtures
+✔ phase 15 commands and CI quality gates are registered in order
+ℹ tests 5
+ℹ pass 5
+ℹ fail 0

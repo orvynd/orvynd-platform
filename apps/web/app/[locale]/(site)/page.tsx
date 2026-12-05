@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { createTranslator, resolvePublishedLocale } from '@orvynd/i18n';
 import { notFound } from 'next/navigation';
 
-import { localeAlternates } from '../../locale-metadata';
+import { localeAlternates, publicPageMetadata } from '../../locale-metadata';
 import { publishedLocaleParams, webLocalePublication } from '../../locale-publication';
 
 export const dynamicParams = false;
@@ -28,11 +28,15 @@ async function localeFrom(params: HomePageProps['params']) {
 export async function generateMetadata({ params }: HomePageProps): Promise<Metadata> {
   const locale = await localeFrom(params);
   const t = createTranslator(locale);
-  return {
+  const alternates = localeAlternates(locale, '/');
+  return publicPageMetadata({
+    locale,
+    pathname: '/',
     title: t.t('metadata.homeTitle'),
     description: t.t('metadata.homeDescription'),
-    alternates: localeAlternates(locale, '/'),
-  };
+    siteName: t.t('metadata.siteName'),
+    alternates,
+  });
 }
 
 export default async function HomePage({ params }: HomePageProps) {
