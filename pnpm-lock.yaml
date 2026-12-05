@@ -106,6 +106,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@orvynd/core':
+        specifier: workspace:*
+        version: link:../../packages/core
       '@orvynd/ui':
         specifier: workspace:*
         version: link:../../packages/ui

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 import '@orvynd/ui/styles.css';
+import './site.css';
 
 export const metadata: Metadata = {
   title: 'Orvynd',

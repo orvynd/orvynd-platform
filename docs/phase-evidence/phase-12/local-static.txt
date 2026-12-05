@@ -1,0 +1,18 @@
+$ node --test scripts/tests/phase12-runtime.test.mjs
+Ô£ö public layout composes a branded responsive header, navigation and footer (1.0241ms)
+Ô£ö responsive CSS covers desktop, mobile, visible focus, motion and 44px targets (0.2284ms)
+Ô£ö home is a real public landing surface rather than a preview placeholder (0.1667ms)
+Ô£ö 404 is branded, noindex and reachable through the site frame (0.1277ms)
+Ô£ö canonical client IP parsing is strict, framework-free and ignores browser forwarding headers (0.2084ms)
+Ô£ö Caddy overwrites forwarding headers with its trusted canonical client IP (0.2213ms)
+Ô£ö diagnostics are gated, no-store, noindex and only consume the canonical header (0.1618ms)
+Ô£ö browser and proxy suites cover shell, 404, visual, axe and spoofing behavior (0.162ms)
+Ô£ö phase 12 commands and CI quality gates are registered (0.2776ms)
+Ôä╣ tests 9
+Ôä╣ suites 0
+Ôä╣ pass 9
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 179.9789

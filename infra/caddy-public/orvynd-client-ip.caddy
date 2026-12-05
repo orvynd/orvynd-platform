@@ -1,0 +1,7 @@
+# Import inside a reverse_proxy block for the public web runtime.
+# {client_ip} is resolved by Caddy after trusted_proxies_strict processing.
+(public_client_ip) {
+	header_up X-Orvynd-Client-IP {client_ip}
+	header_up X-Forwarded-For {client_ip}
+	header_up -CF-Connecting-IP
+}

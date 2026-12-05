@@ -10,6 +10,7 @@ FROM base AS build
 COPY . .
 COPY apps/web/runtime-package.json /tmp/runtime-package.json
 RUN pnpm install --frozen-lockfile \
+  && pnpm --filter @orvynd/core build \
   && pnpm --filter @orvynd/ui build \
   && pnpm --filter @orvynd/web build \
   && cp /tmp/runtime-package.json /workspace/apps/web/.next/standalone/apps/web/package.json

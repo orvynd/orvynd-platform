@@ -143,11 +143,17 @@ jobs:
       - name: Verify visual baselines, axe and keyboard flows in Chromium
         run: pnpm test:phase11:integration
 
+      - name: Verify public web shell, 404 and trusted proxy contracts
+        run: pnpm test:phase12
+
+      - name: Verify public shell, visual baselines and proxy spoofing in Chromium
+        run: pnpm test:phase12:integration
+
       - name: Upload UI failure diagnostics
         if: failure()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: phase11-ui-diagnostics
+          name: phase11-phase12-ui-diagnostics
           path: |
             test-results/
             playwright-report/
