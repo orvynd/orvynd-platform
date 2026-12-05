@@ -1,8 +1,8 @@
-# Faz 07 — Kontrollü eski workload decommission hazırlığı
+# Faz 07 — Kontrollü eski workload decommission
 
-**Durum:** Hazırlık ve salt okunur doğrulama PASS; **decommission henüz çalıştırılmadı**  
-**Execution kapısı:** Owner veri/kapsam teyidi ve açık execution onayı  
-**Production etkisi:** Bu aşamada yalnız salt okunur envanter ve doğrulama yapıldı; hiçbir container, volume, network, image, firewall, SSH veya host yapılandırması değiştirilmedi/silinmedi.
+**Durum:** PASS — owner onaylı execution ve acceptance tamamlandı  
+**Execution:** 2026-12-05, exact allowlist + guarded script  
+**Production etkisi:** Yalnız owner onaylı `orvynd-staging` kaynakları kaldırıldı; build cache, varsayılan Docker network'leri, yeni platform ve host güvenlik yapılandırması korundu.
 
 ## Credential geçmişi güvencesi
 
@@ -10,52 +10,64 @@
 - GitHub Actions secret tanımlı değil.
 - Repoda Tailscale IP/hostname/tag gibi operasyon metadata'sı bulunur; authentication credential bulunmaz.
 
-## Taze salt okunur envanter
+## Owner onayı ve veri kararı
 
-- Kanıt: [pre-decommission-inventory.txt](pre-decommission-inventory.txt)
-- Beş container'ın exact ID/state/health/restart/port/mount bilgileri Faz 01 baseline'ı ile eşleşiyor.
-- `orvynd-staging_postgres-data` boyutu `65,839,104` byte; tek kullanıcı `orvynd-staging-postgres-1`.
-- Dört network ID/internal/bağlı container bilgileri baseline ile eşleşiyor.
-- Beş image ID baseline ile eşleşiyor; build cache yaklaşık 19.83 GB ve kapsam dışı.
-- `orvynd-staging-web-1` container'ı image store'da bulunmayan eski `e516934e…` image'ını kullanıyor. Güncel `orvynd-staging-web:latest` image'ı `ec8a7d8c…`; silme kapsamı baseline'daki exact ID ile sınırlı, drift ayrıca runbook'a işlendi.
+- Execution anı owner kararı: **“Onaylıyorum, kaldır.”**
+- Veri kararı: **“Saklanacak veri yok.”** `orvynd-staging_postgres-data` silme geri döndürülemez olarak kabul edildi.
+- Exact kapsam: **5 container + 1 volume + 4 network + 5 image**.
+- Kapsam dışı: build cache (~19.83 GB), varsayılan Docker network'leri, `orvynd-infra` ve diğer tüm kaynaklar.
+- Makine-okunur kayıt: [functional-tests.json](functional-tests.json) içindeki `OwnerApproval`.
 
-## Hazırlanan execution korumaları
+## Taze salt okunur envanter ve drift
 
-- `infra/scripts/phase07-decommission.sh`
-  - `verify`: yalnız exact allowlist ve infra health doğrulaması.
-  - `execute`: owner/data/scope environment kapıları + taze exact doğrulama olmadan destructive adım çalışmaz.
-  - Wildcard, `docker compose down` ve her türlü prune yasak; yalnız explicit isim/ID kullanılır.
-- `scripts/tests/old-workload-decommission.test.mjs`: allowlist, prune/wildcard yasağı, owner kapısı, yeni platform izolasyonu, runbook ve secret testleri.
-- `scripts/validate-phase-07.ps1`: evidence/runbook/script contract validator'ı.
-- Runbook: [old-workload-decommission.md](../../runbooks/old-workload-decommission.md)
+- [pre-decommission-inventory.txt](pre-decommission-inventory.txt) ve [pre-decommission-execution.txt](pre-decommission-execution.txt) baseline ile exact eşleşti.
+- Beş container ID/state/health/restart/port/mount, volume boyutu (`65,839,104` byte), dört network ID/internal/consumer ve beş image ID doğrulandı.
+- `orvynd-staging-web-1` container'ı image store'da bulunmayan eski `e516934e…` image'ını kullanıyordu. Güncel `orvynd-staging-web:latest` (`ec8a7d8c…`) baseline'daki exact ID ile kaldırıldı; `e516934e…` silme listesine eklenmedi.
+- Execution öncesi `phase07-decommission.sh verify`: **PASS**.
 
-## Test sonuçları
+## Execution sonucu
 
-| Test | Sonuç |
-|---|---|
-| VDS `phase07-decommission.sh verify` | PASS — exact 5 container + 1 volume + 4 network + 5 image |
-| `old-workload-decommission.test.mjs` | 8/8 PASS |
-| `validate-phase-07.ps1` | PASS |
-| `pnpm test:security` | 46/46 PASS |
-| `pnpm check:secrets` | PASS, 192 dosya |
-| `pnpm lint` | PASS |
-| `validate-plan-baseline.ps1` | PASS |
-| Listener filtre sözdizimi | `127.0.0.1:25577` ve `127.0.0.1:3000` doğru yakalanıyor |
+UTC zaman damgalı tam kayıt: [decommission-execution.txt](decommission-execution.txt).
 
-Makine-okunur hazırlık sonucu: [phase-07-preparation-validation.json](phase-07-preparation-validation.json).
+- Beş container explicit isimle durduruldu ve kaldırıldı.
+- `orvynd-staging_postgres-data` kaldırıldı.
+- Dört network explicit isimle kaldırıldı.
+- Beş image exact ID ile kaldırıldı; kaldırma öncesi başka consumer olmadığı yeniden doğrulandı.
+- Hiçbir wildcard/prune/`docker compose down` kullanılmadı.
+- Script içi post-removal verification: **PASS**.
 
-## Execution öncesi owner kararı
+## Post-decommission acceptance
 
-Owner'dan yalnız şu gerçek manuel karar istenir:
+Tam kayıt: [post-decommission-check.txt](post-decommission-check.txt).
 
-1. `orvynd-staging_postgres-data` dahil **saklanacak veri yok** kararının execution anında teyidi; volume silme geri döndürülemez.
-2. Exact kapsam: **5 container + 1 volume + 4 network + 5 image**; build cache ve diğer tüm kaynaklar kapsam dışı.
+- Beş container, bir volume, dört network ve beş image için yokluk kanıtı mevcut.
+- `127.0.0.1:25577` ve `127.0.0.1:3000` kapalı.
+- Varsayılan `bridge`, `host`, `none` network'leri mevcut.
+- `orvynd-infra-caddy-public-1`, `orvynd-infra-caddy-admin-1`, `orvynd-infra-private-dns-1` `running/healthy`.
+- Kalan container sayısı 3; image sayısı 3; build cache `19.83 GB` ile korundu.
+- Disk kullanımı `28,235,063,296` byte'tan `27,564,933,120` byte'a indi; yaklaşık **670 MB** alan açıldı.
+- SSH/Tailscale erişimi execution boyunca ve sonrasında devam etti.
 
-Onay verilirse execution sonrası ayrıca hedef resource yokluğu, listener kapanışı, disk/kalan container/varsayılan network bütünlüğü, public/private izolasyon negatif testleri ve evidence secret taraması çalıştırılır. Onay verilmezse hiçbir destructive işlem yapılmaz.
+## Functional ve negatif güvenlik testleri
+
+- Functional: [functional-tests.json](functional-tests.json) — F07-F01..F11 PASS; F07-F12/F13 gerekçeli N/A.
+- Negatif güvenlik: [security-negative-tests.json](security-negative-tests.json) — S01..S10 PASS.
+- Public direct-origin `31.57.187.104:22/80/443/3000/25577/8443` kapalı; direct-origin curl zaman aşımına uğradı.
+- Tailscale `100.77.39.120:443` açık ve `https://admin.orvynd.com` geçerli Caddy yanıtı (`200`) veriyor.
+- Statik allowlist/prune/wildcard testleri: 11/11 PASS.
+- `pnpm test:security`: 49/49 PASS; `pnpm check:secrets`: PASS; `pnpm lint`: PASS; baseline validator: PASS.
+
+## Bilinen gözlem ve kapsam dışı not
+
+Cloudflare edge `https://orvynd.com` için `301 -> http://orvynd.com/` döndürüyor. Public Caddy yapılandırması yalnız bootstrap yanıtı verir ve eski workload'a route içermez; bu nedenle davranış decommission kaynaklı değildir. Cloudflare SSL/TLS/edge yönlendirme ayarı public web fazında ayrıca ele alınmalıdır. Faz 07 acceptance'ını engellemez.
 
 ## Rollback / forward-fix sınırı
 
-- Volume silinmeden önce hata: durdurulan container'lar explicit isimlerle yeniden başlatılabilir.
-- Volume silindikten sonra veri rollback'i yoktur; owner "saklanacak veri yok" kararı execution anında yeniden teyit edilmeden bu adıma geçilmez.
-- Beklenmeyen resource/mount/boyut farkı: script fail-closed durur; kapsam owner onayı olmadan genişletilmez.
+- Volume silinmeden önce hata olsaydı durdurulan container'lar explicit isimlerle yeniden başlatılabilirdi.
+- Volume silindi; owner “saklanacak veri yok” kararı verdiğinden veri rollback'i yoktur.
+- Beklenmeyen resource/mount/boyut farkında script fail-closed duracak şekilde tasarlandı; execution'da böyle bir fark oluşmadı.
 - Güvenlik hatasında public admin, wildcard bind veya eski public ingress açılmaz.
+
+## Artifact bütünlüğü
+
+[phase-07-artifacts-sha256.txt](phase-07-artifacts-sha256.txt) evidence, runbook, script, test ve validator dosyalarının SHA-256 manifestidir. Makine-okunur nihai sonuç: [phase-07-validation.json](phase-07-validation.json).

@@ -8,7 +8,10 @@ $workspacePath = [IO.Path]::GetFullPath($Workspace)
 $evidence = Join-Path $workspacePath 'docs\phase-evidence\phase-07'
 $runbookPath = Join-Path $workspacePath 'docs\runbooks\old-workload-decommission.md'
 $inventoryPath = Join-Path $evidence 'pre-decommission-inventory.txt'
+$postcheckPath = Join-Path $evidence 'post-decommission-check.txt'
+$executionLogPath = Join-Path $evidence 'decommission-execution.txt'
 $scriptPath = Join-Path $workspacePath 'infra\scripts\phase07-decommission.sh'
+$postcheckScriptPath = Join-Path $workspacePath 'infra\scripts\phase07-postcheck.sh'
 $testPath = Join-Path $workspacePath 'scripts\tests\old-workload-decommission.test.mjs'
 $failures = @()
 
@@ -28,8 +31,11 @@ function Require-Match {
 
 $filesOk = $true
 $filesOk = (Require-File $inventoryPath 'fresh read-only inventory') -and $filesOk
+$filesOk = (Require-File $postcheckPath 'post-decommission check') -and $filesOk
+$filesOk = (Require-File $executionLogPath 'decommission execution log') -and $filesOk
 $filesOk = (Require-File $runbookPath 'decommission runbook') -and $filesOk
 $filesOk = (Require-File $scriptPath 'decommission execution script') -and $filesOk
+$filesOk = (Require-File $postcheckScriptPath 'post-decommission check script') -and $filesOk
 $filesOk = (Require-File $testPath 'decommission static tests') -and $filesOk
 if (-not $filesOk) {
     [pscustomobject]@{ Status = 'FAIL'; Failures = $failures } | ConvertTo-Json -Depth 4
@@ -37,8 +43,11 @@ if (-not $filesOk) {
 }
 
 $inventory = Get-Content -LiteralPath $inventoryPath -Raw
+$postcheck = Get-Content -LiteralPath $postcheckPath -Raw
+$executionLog = Get-Content -LiteralPath $executionLogPath -Raw
 $runbook = Get-Content -LiteralPath $runbookPath -Raw
 $script = Get-Content -LiteralPath $scriptPath -Raw
+$postcheckScript = Get-Content -LiteralPath $postcheckScriptPath -Raw
 
 $expectedContainers = [ordered]@{
     'orvynd-staging-velocity-1' = 'fb7c8129c1be5829208406c02a30b60f97c19fbfc1345357fc8551e2e97a402b'
@@ -64,7 +73,7 @@ $expectedImages = @(
 Require-Match $inventory '## inventory-complete' 'fresh inventory completion marker'
 Require-Match $inventory 'orvynd-staging_postgres-data\|bytes=65839104' 'unchanged old PostgreSQL volume size'
 Require-Match $runbook 'Owner kararı: \*\*“Saklanacak veri yok\.”\*\*' 'owner no-data-retention decision'
-Require-Match $runbook 'henüz çalıştırılmadı' 'decommission not executed marker'
+Require-Match $runbook 'Çalıştırıldı \(2026-12-05\) — \*\*PASS\*\*' 'decommission executed status'
 Require-Match $runbook 'docker system prune' 'explicit broad-prune prohibition'
 Require-Match $runbook 'Faz 07 ön koşulları' 'decommission preconditions'
 Require-Match $runbook 'Windows path' 'server-side compose path limitation'
@@ -72,21 +81,48 @@ Require-Match $runbook 'e516934e' 'web container image drift evidence'
 Require-Match $runbook 'ec8a7d8c' 'current web image identity'
 Require-Match $runbook 'PostgreSQL volume''ü silindikten sonra veri rollback''i yoktur' 'irreversible volume deletion boundary'
 
+Require-Match $postcheck 'phase07-postcheck: PASS' 'post-decommission acceptance result'
+Require-Match $postcheck 'old_loopback_listeners=closed' 'old loopback listener closure'
+Require-Match $postcheck 'volume_absent=orvynd-staging_postgres-data' 'old volume absence'
+Require-Match $postcheck 'default_network_present=bridge' 'default bridge network integrity'
+Require-Match $postcheck 'default_network_present=host' 'default host network integrity'
+Require-Match $postcheck 'default_network_present=none' 'default none network integrity'
+Require-Match $postcheck 'infra=orvynd-infra-caddy-public-1\|state=running\|health=healthy' 'public Caddy health after decommission'
+Require-Match $postcheck 'infra=orvynd-infra-caddy-admin-1\|state=running\|health=healthy' 'admin Caddy health after decommission'
+Require-Match $postcheck 'infra=orvynd-infra-private-dns-1\|state=running\|health=healthy' 'private DNS health after decommission'
+Require-Match $postcheck 'Build Cache\s+156\s+0\s+19\.83GB' 'build cache remains untouched'
+Require-Match $executionLog 'owner confirmation and exact scope verified' 'owner execution gate evidence'
+Require-Match $executionLog 'post-removal verification PASS' 'post-removal verification evidence'
+Require-Match $executionLog 'decommission complete' 'decommission completion marker'
+Require-Match $executionLog 'removed volume orvynd-staging_postgres-data' 'volume removal evidence'
+if ($executionLog -match '(?i)\bprune\b|\bFAIL\b|error') {
+    $failures += 'Execution log contains prune, failure or error output'
+}
+if ($postcheckScript -match 'docker\s+(rm|rmi|stop|kill|volume\s+rm|network\s+rm|image\s+rm|system\s+prune)') {
+    $failures += 'Post-check script contains a destructive Docker command'
+}
+
 foreach ($name in $expectedContainers.Keys) {
     Require-Match $script ([regex]::Escape($name)) "script container scope $name"
     Require-Match $script ([regex]::Escape($expectedContainers[$name])) "script container ID $name"
     Require-Match $inventory ([regex]::Escape($expectedContainers[$name])) "fresh inventory container ID $name"
     Require-Match $runbook ([regex]::Escape($name)) "runbook container scope $name"
+    Require-Match $postcheck "container_absent=$([regex]::Escape($name))" "post-check container absence $name"
+    Require-Match $executionLog "removed container $([regex]::Escape($name))" "execution log container removal $name"
 }
 foreach ($name in $expectedNetworks.Keys) {
     Require-Match $script ([regex]::Escape($name)) "script network scope $name"
     Require-Match $script ([regex]::Escape($expectedNetworks[$name])) "script network ID $name"
     Require-Match $inventory ([regex]::Escape($expectedNetworks[$name])) "fresh inventory network ID $name"
     Require-Match $runbook ([regex]::Escape($name)) "runbook network scope $name"
+    Require-Match $postcheck "network_absent=$([regex]::Escape($name))" "post-check network absence $name"
+    Require-Match $executionLog "removed network $([regex]::Escape($name))" "execution log network removal $name"
 }
 foreach ($id in $expectedImages) {
     Require-Match $script ([regex]::Escape($id)) "script image scope $id"
     Require-Match $inventory ([regex]::Escape($id)) "fresh inventory image ID $id"
+    Require-Match $postcheck "image_absent=sha256:$([regex]::Escape($id))" "post-check image absence $id"
+    Require-Match $executionLog "removed image sha256:$([regex]::Escape($id))" "execution log image removal $id"
 }
 Require-Match $script 'orvynd-staging_postgres-data' 'script volume scope'
 Require-Match $script "VOLUME_BYTES='65839104'" 'script exact volume byte guard'
@@ -129,7 +165,7 @@ $secretPatterns = @(
     '\bxox[baprs]-[A-Za-z0-9-]{10,}\b'
 )
 $secretHits = @()
-foreach ($file in @($inventoryPath, $runbookPath, $scriptPath, $testPath)) {
+foreach ($file in @($inventoryPath, $postcheckPath, $executionLogPath, (Join-Path $evidence 'pre-decommission-execution.txt'), (Join-Path $evidence 'phase-07.md'), $runbookPath, $scriptPath, $postcheckScriptPath, $testPath)) {
     $text = Get-Content -LiteralPath $file -Raw
     foreach ($pattern in $secretPatterns) {
         if ([regex]::IsMatch($text, $pattern)) {
@@ -143,11 +179,16 @@ $result = [pscustomobject]@{
     Status = if ($failures.Count -eq 0) { 'PASS' } else { 'FAIL' }
     TimestampUtc = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
     Phase = '07'
-    Mode = 'read-only-preparation'
-    DecommissionExecuted = $false
+    Mode = 'executed'
+    DecommissionExecuted = $true
     OwnerDataDecision = 'No data retention required'
     BaselineInventory = 'docs/phase-evidence/phase-01/vds-inventory.txt'
     FreshInventory = 'docs/phase-evidence/phase-07/pre-decommission-inventory.txt'
+    ExecutionLog = 'docs/phase-evidence/phase-07/decommission-execution.txt'
+    PostDecommissionCheck = 'PASS'
+    OldLoopbackListeners = 'closed'
+    BuildCachePreserved = $true
+    PublicIngress = 'Cloudflare-only; direct origin blocked; Tailscale admin reachable'
     ExpectedContainers = @($expectedContainers.Keys)
     ExpectedVolume = 'orvynd-staging_postgres-data'
     ExpectedVolumeBytes = 65839104

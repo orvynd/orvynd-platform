@@ -1,10 +1,11 @@
 # Eski `orvynd-staging` workload decommission runbook'u
 
-**Durum:** Planlandı; **henüz çalıştırılmadı**  
+**Durum:** Çalıştırıldı (2026-12-05) — **PASS**  
 **Hedef faz:** Faz 07  
-**Kaynak envanter:** [Faz 01 kanıtı](../phase-evidence/phase-01/phase-01.md) ve [ham VDS envanteri](../phase-evidence/phase-01/vds-inventory.txt)
+**Kaynak envanter:** [Faz 01 kanıtı](../phase-evidence/phase-01/phase-01.md) ve [ham VDS envanteri](../phase-evidence/phase-01/vds-inventory.txt)  
+**Execution kanıtı:** [phase-07.md](../phase-evidence/phase-07/phase-07.md), [execution log](../phase-evidence/phase-07/decommission-execution.txt), [post-check](../phase-evidence/phase-07/post-decommission-check.txt)
 
-Faz 01 salt okunur envanterdir. Bu runbook yalnızca kaldırma kapsamını ve güvenlik kapılarını tanımlar; bu fazda container, volume, network, image, build cache veya veri silme işlemi yapılmaz.
+Faz 01 salt okunur envanterdir. Bu runbook kaldırma kapsamını ve güvenlik kapılarını tanımlar. Execution 2026-12-05'te owner onayı ve exact allowlist doğrulamasıyla tamamlandı; yalnız listedeki kaynaklar kaldırıldı, build cache ve kapsam dışı kaynaklara dokunulmadı.
 
 ## Owner veri kararı
 
@@ -92,16 +93,15 @@ Bu Windows path'i VDS üzerinde doğrulanabilir bir dosya değildir. Bu nedenle 
 
 ## Planlanan işlem sırası
 
-Bu sıra Faz 07'ye kadar çalıştırılmaz:
+Bu sıra 2026-12-05 execution'ında owner onayıyla uygulandı:
 
-1. Öncesi kanıtı kaydet: `docker ps -a`, volume/network/image inspect, listener ve disk durumu.
-2. Beş eski container'ı explicit isimlerle durdur.
-3. Explicit isimleriyle kaldır; silinen her ismi kaydet.
-4. `orvynd-staging_postgres-data` volume'ünü exact isimle kaldır.
-5. Dört eski network'ü explicit isimlerle kaldır.
-6. Image referanslarını yeniden kontrol et; yalnız yukarıdaki exact image ID'lerini kaldır.
-7. Hiçbir wildcard/prune komutu çalıştırma.
-8. Disk, listener ve kalan Docker resource doğrulamasını yap.
+1. Öncesi kanıtı kaydedildi: [pre-decommission-execution.txt](../phase-evidence/phase-07/pre-decommission-execution.txt).
+2. Beş eski container explicit isimlerle durduruldu ve kaldırıldı.
+3. `orvynd-staging_postgres-data` volume'ü exact isimle kaldırıldı.
+4. Dört eski network explicit isimlerle kaldırıldı.
+5. Image referansları yeniden kontrol edildi; yalnız exact beş image ID kaldırıldı.
+6. Hiçbir wildcard/prune komutu çalıştırılmadı; build cache korundu.
+7. [post-decommission-check.txt](../phase-evidence/phase-07/post-decommission-check.txt) ile yokluk, listener, disk, kalan container, varsayılan network ve infra bütünlüğü doğrulandı.
 
 ## Guarded execution script'i
 

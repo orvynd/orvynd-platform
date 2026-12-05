@@ -1,0 +1,34 @@
+{
+  "Status": "PASS",
+  "TimestampUtc": "2026-12-05T00:36:15Z",
+  "Phase": "07",
+  "Tests": [
+    { "Id": "F07-S01", "Status": "PASS", "Evidence": "static allowlist test rejects out-of-scope volume/network targets; default and infra resources intact" },
+    { "Id": "F07-S02", "Status": "PASS", "Evidence": "static test rejects prune/wildcard/compose-down; execution log contains none" },
+    { "Id": "F07-S03", "Status": "PASS", "Evidence": "postcheck old_loopback_listeners=closed" },
+    { "Id": "F07-S04", "Status": "PASS", "Evidence": "public 31.57.187.104:22/80/443/3000/25577/8443 all closed; direct origin curl timed out; Cloudflare-only ingress preserved" },
+    { "Id": "F07-S05", "Status": "PASS", "Evidence": "no old workload listener remains; host firewall and Cloudflare-only public policy unchanged" },
+    { "Id": "F07-S06", "Status": "PASS", "Evidence": "infra containers use only orvynd-infra resources; old volume/networks absent and unreferenced" },
+    { "Id": "F07-S07", "Status": "PASS", "Evidence": "exact verify guard is fail-closed; no unexpected resource was encountered" },
+    { "Id": "F07-S08", "Status": "PASS", "Evidence": "no rollback required; no public admin, wildcard bind or old ingress was introduced" },
+    { "Id": "F07-S09", "Status": "PASS", "Evidence": "validator, static tests and workspace secret scan found no high-confidence secret" },
+    { "Id": "F07-S10", "Status": "PASS", "Evidence": "no destructive security test ran in production; negative coverage is static/read-only" }
+  ],
+  "ExternalChecks": {
+    "PublicDirectOrigin": {
+      "22": false,
+      "80": false,
+      "443": false,
+      "3000": false,
+      "25577": false,
+      "8443": false
+    },
+    "TailscaleAdmin443": true,
+    "AdminHttpsStatus": 200,
+    "DirectOriginCurlExit": 28
+  },
+  "Observations": [
+    "Cloudflare edge https://orvynd.com returns a 301 to http://orvynd.com/. Public Caddy config is bootstrap-only and has no old-workload route; this Cloudflare SSL/TLS behavior is outside Faz 07 and is recorded for the public web phase."
+  ],
+  "Failures": []
+}
