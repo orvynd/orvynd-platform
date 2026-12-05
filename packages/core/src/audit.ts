@@ -29,6 +29,9 @@ export const auditActions = [
   'admin.rbac.user_created',
   'admin.rbac.user_status_changed',
   'admin.modules.updated',
+  'admin.jobs.replayed',
+  'job.dead_lettered',
+  'job.retention_completed',
 ] as const;
 
 export type AuditAction = (typeof auditActions)[number];

@@ -1,5 +1,4 @@
 export const moduleStates = ['enabled', 'disabled', 'maintenance', 'scheduled'] as const;
-
 export type ModuleState = (typeof moduleStates)[number];
 
 export const schedulableModuleStates = ['enabled', 'disabled', 'maintenance'] as const;
@@ -70,6 +69,12 @@ export const moduleCatalog: readonly ModuleCatalogEntry[] = [
     manageable: true,
   },
 ];
+
+/**
+ * Shared by admin module mutations and worker final commits so a disable or
+ * maintenance transition cannot race an in-flight module-gated job.
+ */
+export const moduleMutationLockId = 7272902005;
 
 const moduleCatalogById = new Map(moduleCatalog.map((entry) => [entry.id, entry]));
 

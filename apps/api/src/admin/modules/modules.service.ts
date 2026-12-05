@@ -8,20 +8,19 @@ import {
   isValidModuleId,
   listModuleAvailability,
   moduleCatalog,
+  moduleMutationLockId,
   type ModuleCatalogEntry,
   type ModuleDefinition,
   type ModuleState,
   type SchedulableModuleState,
 } from '@orvynd/core';
-import { modules, type AuditExecutor } from '@orvynd/database';
+import { enqueueJob, moduleInvalidationIdempotencyKey, modules, type AuditExecutor } from '@orvynd/database';
 import { eq, sql } from 'drizzle-orm';
 
 import { publicModuleStateCacheKey } from '../../runtime/module-state.js';
 import { AdminAuditService } from '../audit/audit.service.js';
 import { ADMIN_DATABASE, ADMIN_REDIS, type AdminDatabase, type AdminRedisService } from '../auth/auth.data.js';
 import type { RequestContext } from '../auth/auth.service.js';
-
-const moduleMutationLockId = 7272902005;
 
 type ModuleRow = typeof modules.$inferSelect;
 
@@ -251,6 +250,13 @@ export class ModulesService {
           updatedAt,
         })
         .where(eq(modules.id, moduleId));
+      const invalidation = await enqueueJob(transaction as unknown as AuditExecutor, {
+        type: 'module.cache.invalidate',
+        idempotencyKey: moduleInvalidationIdempotencyKey(moduleId, nextRevision),
+        payload: { moduleId, revision: nextRevision },
+        moduleId,
+        moduleRevision: nextRevision,
+      });
       await this.audit.recordInTransaction(
         transaction as unknown as AuditExecutor,
         'admin.modules.updated',
@@ -269,6 +275,7 @@ export class ModulesService {
             scheduleAt: input.scheduleAt,
             scheduleState: input.scheduleState,
             scheduleBefore: input.scheduleBefore,
+            invalidationJobId: invalidation.id,
           },
         },
       );

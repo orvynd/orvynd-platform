@@ -197,6 +197,12 @@ jobs:
       - name: Verify module management with real multi-user sessions and ephemeral PostgreSQL/Redis
         run: pnpm test:phase20:integration
 
+      - name: Verify job, outbox, scheduler and retention contracts
+        run: pnpm test:phase21
+
+      - name: Verify durable jobs with real worker and ephemeral PostgreSQL/Redis
+        run: pnpm test:phase21:integration
+
       - name: Upload UI failure diagnostics
         if: failure()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

@@ -13,11 +13,18 @@
     "@nestjs/common": "12.6.3",
     "@nestjs/core": "12.6.3",
     "@orvynd/config": "workspace:*",
+    "@orvynd/core": "workspace:*",
+    "@orvynd/database": "workspace:*",
+    "bullmq": "5.81.6",
+    "drizzle-orm": "0.45.4",
+    "ioredis": "5.11.1",
+    "pg": "8.23.1",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"
   },
   "devDependencies": {
     "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
     "typescript": "6.0.3"
   }
 }

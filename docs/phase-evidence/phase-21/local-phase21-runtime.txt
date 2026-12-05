@@ -1,0 +1,19 @@
+$ pnpm --filter @orvynd/core build && node --test scripts/tests/phase21-runtime.test.mjs
+$ tsc -p tsconfig.build.json
+Ô£ö job catalog is code-reviewed, idempotent and module-safe (5.3486ms)
+Ô£ö migration 0006 adds authoritative job control with additive least-privilege grants (2.6725ms)
+Ô£ö enqueue helper writes job and outbox atomically without worker row privileges (1.2871ms)
+Ô£ö worker uses BullMQ only for dispatch and PostgreSQL for leases, retries and dead letters (3.0084ms)
+Ô£ö retention is bounded, allowlisted, excludes audit logs and retains dead letters longer (0.8555ms)
+Ô£ö admin replay requires RBAC, CSRF and fresh single-use TOTP in the replay transaction (2.4728ms)
+Ô£ö admin jobs UI is permission-aware, uses fresh CSRF and stores no credentials (1.464ms)
+Ô£ö worker runtime packaging and Redis ACL include durable job dependencies only (2.0478ms)
+Ô£ö phase 21 commands and CI gates are registered in order (1.4142ms)
+Ôä╣ tests 9
+Ôä╣ suites 0
+Ôä╣ pass 9
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 91.2969

@@ -139,6 +139,53 @@ function Wait-LogText {
     throw "Timed out waiting for log pattern '$Pattern' in $Path"
 }
 
+function Wait-WorkerStartup {
+    param(
+        [Parameter(Mandatory = $true)]$Process,
+        [Parameter(Mandatory = $true)][string]$StdoutPath,
+        [Parameter(Mandatory = $true)][string]$StderrPath,
+        [int]$TimeoutSeconds = 30
+    )
+
+    $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
+    do {
+        $stdout = if (Test-Path -LiteralPath $StdoutPath) {
+            Get-Content -LiteralPath $StdoutPath -Raw -ErrorAction SilentlyContinue
+        } else {
+            ''
+        }
+        if ($stdout -match 'Worker runtime ready') {
+            return [ordered]@{ mode = 'ready'; log = $stdout; error = '' }
+        }
+        $stderr = if (Test-Path -LiteralPath $StderrPath) {
+            Get-Content -LiteralPath $StderrPath -Raw -ErrorAction SilentlyContinue
+        } else {
+            ''
+        }
+        if ($stderr -match 'Worker bootstrap failed') {
+            if ($stderr -match 'synthetic-database-password|synthetic-redis-password') {
+                throw 'Worker failure log exposed synthetic credentials'
+            }
+            $Process.Refresh()
+            return [ordered]@{
+                mode = 'data-services-unavailable'
+                log = $stdout
+                error = $stderr.Trim()
+            }
+        }
+        $Process.Refresh()
+        if ($Process.HasExited) {
+            if ($Process.ExitCode -eq 0) {
+                throw 'Worker exited successfully instead of remaining available'
+            }
+            throw "Worker exited without the reviewed bootstrap failure marker: $stderr"
+        }
+        Start-Sleep -Milliseconds 500
+    } while ((Get-Date) -lt $deadline)
+
+    throw "Timed out waiting for worker startup in $StdoutPath"
+}
+
 try {
     foreach ($port in @($WebPort, $AdminPort, $PublicApiPort, $AdminApiPort)) {
         Assert-PortFree $port
@@ -166,7 +213,10 @@ try {
 
     $publicLog = Wait-LogText -Path (Join-Path $OutputDirectory 'api-public.stdout.log') -Pattern 'Public API listening'
     $adminLog = Wait-LogText -Path (Join-Path $OutputDirectory 'api-admin.stdout.log') -Pattern 'Admin API listening'
-    $workerLog = Wait-LogText -Path (Join-Path $OutputDirectory 'worker.stdout.log') -Pattern 'Worker runtime ready'
+    $workerStartup = Wait-WorkerStartup `
+        -Process $worker `
+        -StdoutPath (Join-Path $OutputDirectory 'worker.stdout.log') `
+        -StderrPath (Join-Path $OutputDirectory 'worker.stderr.log')
 
     if ($webResponse.Content -notmatch 'Orvynd') {
         throw 'Public web smoke content did not contain Orvynd'
@@ -177,15 +227,22 @@ try {
     if ($adminResponse.Content -notmatch 'noindex' -or $adminResponse.Content -notmatch 'nofollow') {
         throw 'Admin smoke response did not contain noindex/nofollow robots metadata'
     }
+    $worker.Refresh()
     if ($worker.HasExited) {
-        throw 'Worker exited instead of remaining ready'
+        throw 'Worker exited instead of remaining available for runtime isolation checks'
     }
 
     $results.web = [ordered]@{ status = [int]$webResponse.StatusCode; url = "http://127.0.0.1:$WebPort/"; pid = $web.Id }
     $results.admin = [ordered]@{ status = [int]$adminResponse.StatusCode; url = "http://127.0.0.1:$AdminPort/"; robots = 'noindex,nofollow'; pid = $admin.Id }
     $results.publicApi = [ordered]@{ status = 404; expectedRoute = 'unimplemented smoke route'; log = $publicLog.Trim(); pid = $publicApi.Id }
     $results.adminApi = [ordered]@{ status = 404; expectedRoute = 'unimplemented smoke route'; log = $adminLog.Trim(); pid = $adminApi.Id }
-    $results.worker = [ordered]@{ running = -not $worker.HasExited; log = $workerLog.Trim(); pid = $worker.Id }
+    $results.worker = [ordered]@{
+        running = -not $worker.HasExited
+        mode = $workerStartup.mode
+        log = $workerStartup.log.Trim()
+        bootstrapError = $workerStartup.error
+        pid = $worker.Id
+    }
     $results.status = 'PASS'
 } catch {
     $results.status = 'FAIL'

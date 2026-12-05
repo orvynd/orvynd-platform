@@ -1,0 +1,117 @@
+$ turbo run typecheck
+
+   ÔÇó turbo 2.11.13
+   ÔÇó Packages in scope: @orvynd/admin, @orvynd/api, @orvynd/config, @orvynd/content, @orvynd/contracts, @orvynd/core, @orvynd/database, @orvynd/i18n, @orvynd/ui, @orvynd/web, @orvynd/worker
+   ÔÇó Running typecheck in 11 packages
+   ÔÇó Remote caching disabled, using shared worktree cache
+
+@orvynd/content:build: cache hit, replaying logs 004e7d10fab26fae
+@orvynd/content:build: $ tsc -p tsconfig.build.json
+@orvynd/contracts:build: cache hit, replaying logs 4f6eaa4eab030546
+@orvynd/contracts:build: $ tsc -p tsconfig.build.json
+@orvynd/config:build: cache hit, replaying logs 642aefd2b0e108f5
+@orvynd/content:typecheck: cache hit, replaying logs d66fdcd83bda6182
+@orvynd/config:build: $ tsc -p tsconfig.build.json
+@orvynd/content:typecheck: $ tsc --noEmit -p tsconfig.json
+@orvynd/contracts:typecheck: cache hit, replaying logs 0d1c3498465e25d4
+@orvynd/contracts:typecheck: $ tsc --noEmit -p tsconfig.json
+@orvynd/config:typecheck: cache hit, replaying logs 7b244fba53e2ea83
+@orvynd/config:typecheck: $ tsc --noEmit -p tsconfig.json
+@orvynd/ui:build: cache hit, replaying logs d54bf35ccbff1499
+@orvynd/ui:build: $ tsc -p tsconfig.build.json
+@orvynd/core:build: cache hit, replaying logs 2d684c4ec27ba2b9
+@orvynd/core:build: $ tsc -p tsconfig.build.json
+@orvynd/database:build: cache miss, executing cef4163a09d134cf
+@orvynd/ui:typecheck: cache hit, replaying logs 3f8b7feac4aba311
+@orvynd/ui:typecheck: $ tsc --noEmit -p tsconfig.json
+@orvynd/i18n:build: cache hit, replaying logs 7281c6e910241cdd
+@orvynd/i18n:build: $ tsc -p tsconfig.build.json && node scripts/copy-messages.mjs
+@orvynd/i18n:build: Emitted 2 i18n catalogs to dist/messages.
+@orvynd/core:typecheck: cache hit, replaying logs 352361bda3fdba3b
+@orvynd/core:typecheck: $ tsc --noEmit -p tsconfig.json
+@orvynd/i18n:typecheck: cache hit, replaying logs 36424500185e211b
+@orvynd/i18n:typecheck: $ tsc --noEmit -p tsconfig.json
+@orvynd/web:build: cache miss, executing ca46b90a734e309e
+@orvynd/admin:build: cache miss, executing 69b4954f997ffcbe
+@orvynd/database:build: $ tsc -p tsconfig.build.json
+@orvynd/web:build: $ next build
+@orvynd/admin:build: $ next build
+@orvynd/web:build: Ôû▓ Next.js 16.5.0 (Turbopack)
+@orvynd/web:build: Ô£ô Running next.config.ts took 76ms
+@orvynd/admin:build: Ôû▓ Next.js 16.5.0 (Turbopack)
+@orvynd/admin:build: Ô£ô Running next.config.ts took 80ms
+@orvynd/web:build: - Experiments (use with caution):
+@orvynd/web:build:   Ô£ô globalNotFound
+@orvynd/web:build: 
+@orvynd/web:build:   Creating an optimized production build ...
+@orvynd/admin:build: 
+@orvynd/web:build: Ô£ô Compiled successfully in 532ms
+@orvynd/web:build:   Running TypeScript ...
+@orvynd/admin:build:   Creating an optimized production build ...
+@orvynd/admin:build: Ô£ô Compiled successfully in 507ms
+@orvynd/admin:build:   Running TypeScript ...
+@orvynd/database:typecheck: cache miss, executing cdc79626d3bdf67b
+@orvynd/api:build: cache miss, executing 9ca99430b56ac970
+@orvynd/worker:build: cache miss, executing cc88c810697bc8e7
+@orvynd/database:typecheck: $ tsc --noEmit -p tsconfig.json
+@orvynd/api:build: $ tsc -p tsconfig.build.json
+@orvynd/worker:build: $ tsc -p tsconfig.build.json
+@orvynd/web:build:   Finished TypeScript in 3.2s ...
+@orvynd/web:build:   Collecting page data using 7 workers ...
+@orvynd/web:build:   Generating static pages using 7 workers (0/4) ...
+@orvynd/web:build:   Generating static pages using 7 workers (1/4) 
+@orvynd/web:build:   Generating static pages using 7 workers (2/4) 
+@orvynd/web:build:   Generating static pages using 7 workers (3/4) 
+@orvynd/web:build: Ô£ô Generating static pages using 7 workers (4/4) in 229ms
+@orvynd/web:build:   Finalizing page optimization ...
+@orvynd/web:build: 
+@orvynd/web:build: Route (app)
+@orvynd/web:build: Ôöî ãÆ /_not-found
+@orvynd/web:build: Ôö£ ãÆ /[locale]
+@orvynd/web:build: Ôö£ ãÆ /diagnostics/client-ip
+@orvynd/web:build: Ôö£ ãÆ /ui-preview
+@orvynd/web:build: Ôöö ãÆ /ui-preview/modules
+@orvynd/web:build: 
+@orvynd/web:build: 
+@orvynd/web:build: ãÆ Proxy (Middleware)
+@orvynd/web:build: 
+@orvynd/web:build: ãÆ  (Dynamic)  server-rendered on demand
+@orvynd/web:build: 
+@orvynd/web:typecheck: cache hit, replaying logs b9af01a464e8e8f2
+@orvynd/web:typecheck: $ tsc --noEmit -p tsconfig.json
+@orvynd/admin:build:   Finished TypeScript in 7.2s ...
+@orvynd/admin:build:   Collecting page data using 11 workers ...
+@orvynd/worker:typecheck: cache miss, executing 8bda87b02ce77c93
+@orvynd/admin:build:   Generating static pages using 11 workers (0/10) ...
+@orvynd/worker:typecheck: $ tsc --noEmit -p tsconfig.json
+@orvynd/admin:build:   Generating static pages using 11 workers (2/10) 
+@orvynd/admin:build:   Generating static pages using 11 workers (4/10) 
+@orvynd/admin:build:   Generating static pages using 11 workers (7/10) 
+@orvynd/admin:build: Ô£ô Generating static pages using 11 workers (10/10) in 696ms
+@orvynd/admin:build:   Finalizing page optimization ...
+@orvynd/api:typecheck: cache miss, executing f7391f97d4d7921c
+@orvynd/admin:build: 
+@orvynd/admin:build: Route (app)
+@orvynd/admin:build: Ôöî Ôùï /
+@orvynd/admin:build: Ôö£ Ôùï /_not-found
+@orvynd/admin:build: Ôö£ Ôùï /access
+@orvynd/admin:build: Ôö£ Ôùï /jobs
+@orvynd/admin:build: Ôö£ Ôùï /login
+@orvynd/admin:build: Ôö£ Ôùï /modules
+@orvynd/admin:build: Ôö£ Ôùï /security
+@orvynd/admin:build: Ôö£ Ôùï /setup
+@orvynd/admin:build: Ôö£ Ôùï /system
+@orvynd/admin:build: Ôöö ãÆ /ui-preview
+@orvynd/admin:build: 
+@orvynd/admin:build: 
+@orvynd/admin:build: Ôùï  (Static)   prerendered as static content
+@orvynd/admin:build: ãÆ  (Dynamic)  server-rendered on demand
+@orvynd/admin:build: 
+@orvynd/admin:typecheck: cache hit, replaying logs 5b2b24953ba0b134
+@orvynd/admin:typecheck: $ tsc --noEmit -p tsconfig.json
+@orvynd/api:typecheck: $ tsc --noEmit -p tsconfig.json
+
+ Tasks:    22 successful, 22 total
+Cached:    14 cached, 22 total
+  Time:    20.801s 
+

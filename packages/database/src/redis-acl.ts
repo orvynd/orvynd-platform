@@ -24,6 +24,7 @@ function userLine(
   verifier: string,
   keyPatterns: readonly string[],
   channelPatterns: readonly string[],
+  additionalCommands: readonly string[] = [],
 ): string {
   return [
     `user ${username} on #${verifier}`,
@@ -31,6 +32,7 @@ function userLine(
     ...channelPatterns.map((pattern) => `&${pattern}`),
     '+@all',
     '-@dangerous',
+    ...additionalCommands,
   ].join(' ');
 }
 
@@ -58,11 +60,13 @@ export function renderRedisAcl(verifiers: RedisAclVerifiers): string {
       'orvynd:jobs:*',
       'orvynd:cache:*',
     ]),
-    userLine('worker', verifiers.worker, REDIS_RUNTIME_KEY_PATTERNS.worker, [
-      'orvynd:queue:*',
-      'orvynd:jobs:*',
-      'orvynd:cache:*',
-      'orvynd:download:*',
-    ]),
+    userLine(
+      'worker',
+      verifiers.worker,
+      REDIS_RUNTIME_KEY_PATTERNS.worker,
+      ['orvynd:queue:*', 'orvynd:jobs:*', 'orvynd:cache:*', 'orvynd:download:*'],
+      // BullMQ performs a one-time server capability check with INFO.
+      ['+info'],
+    ),
   ].join('\n')}\n`;
 }
