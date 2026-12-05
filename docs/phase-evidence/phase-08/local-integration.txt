@@ -6,7 +6,7 @@ redis: ACL enforced, invalid/unauthenticated access denied, no loadable modules
 network: data path reachable; internet/public/admin targets blocked
 persistence: PostgreSQL/Redis markers survived docker restart and were removed
 host ports: none
-✔ isolated PostgreSQL/Redis test stack enforces auth, network boundaries and restart persistence (34116.6105ms)
+✔ isolated PostgreSQL/Redis test stack enforces auth, network boundaries and restart persistence (27851.1803ms)
 ℹ tests 1
 ℹ suites 0
 ℹ pass 1
@@ -14,4 +14,4 @@ host ports: none
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 35558.5192
+ℹ duration_ms 28388.0494

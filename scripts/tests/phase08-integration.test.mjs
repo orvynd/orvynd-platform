@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { createHash, randomBytes } from 'node:crypto';
+import { randomBytes } from 'node:crypto';
 import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -125,13 +125,16 @@ test(
 
     const secretDir = mkdtempSync(path.join(tmpdir(), 'orvynd-phase08-it-'));
     const postgresPassword = randomBytes(48).toString('hex');
-    const redisPassword = randomBytes(48).toString('hex');
-    const redisHash = createHash('sha256').update(redisPassword, 'ascii').digest('hex');
+    // Public fixed credentials for throwaway containers only; production secrets
+    // are owner-provisioned and never used by this harness. The ACL verifier is
+    // precomputed so the test does not perform password hashing itself.
+    const redisPassword = '42'.repeat(48);
+    const redisAclVerifier = 'f02447f4dcb030f43dee02553f4cdcd4f67f0f663c10b9750fb314982c089a6c';
     chmodSync(secretDir, 0o755);
     for (const [name, value] of [
       ['postgres_password', `${postgresPassword}\n`],
       ['redis_password', `${redisPassword}\n`],
-      ['redis.acl', `user default off\nuser orvynd_bootstrap on #${redisHash} ~* &* +@all\n`],
+      ['redis.acl', `user default off\nuser orvynd_bootstrap on #${redisAclVerifier} ~* &* +@all\n`],
     ]) {
       const file = path.join(secretDir, name);
       writeFileSync(file, value, { encoding: 'ascii', mode: 0o444 });
@@ -352,7 +355,7 @@ INSERT INTO public.orvynd_phase08_persistence_probe (id, value) VALUES (1, '${ma
       const inspectText = docker(['inspect', container]);
       const logs = run('docker', ['logs', '--tail', '200', container]);
       const logText = logs.stdout + logs.stderr;
-      for (const secret of [postgresPassword, redisPassword, redisHash]) {
+      for (const secret of [postgresPassword, redisPassword, redisAclVerifier]) {
         assert.ok(!inspectText.includes(secret), `${container} inspect exposes a test secret`);
         assert.ok(!logText.includes(secret), `${container} logs expose a test secret`);
       }
