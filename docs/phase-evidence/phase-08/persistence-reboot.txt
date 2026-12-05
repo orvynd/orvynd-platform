@@ -1,0 +1,23 @@
+## final clean-boot verification
+2026-12-05T11:02:46Z
+ 11:02:46 up 0 min,  1 user,  load average: 1.90, 0.45, 0.15
+ordering-cycles=none
+active
+active
+active
+active
+active
+active
+[phase08] synthetic persistence verification PASS
+[phase08] synthetic persistence markers removed
+## systemd-ordering-proof
+RequiredBy=docker.service
+WantedBy=
+Before=docker.service shutdown.target
+After=network-online.target ufw.service systemd-journald.socket sysinit.target basic.target system.slice
+Dec 05 11:02:32 31-57-187-104 systemd[1]: Starting docker.socket - Docker Socket for the API...
+Dec 05 11:02:32 31-57-187-104 systemd[1]: Listening on docker.socket - Docker Socket for the API.
+Dec 05 11:02:34 31-57-187-104 systemd[1]: Starting orvynd-docker-firewall-pre.service - Orvynd pre-Docker fail-closed forwarded-ingress firewall...
+Dec 05 11:02:34 31-57-187-104 systemd[1]: Finished orvynd-docker-firewall-pre.service - Orvynd pre-Docker fail-closed forwarded-ingress firewall.
+Dec 05 11:02:34 31-57-187-104 systemd[1]: Starting docker.service - Docker Application Container Engine...
+Dec 05 11:02:36 31-57-187-104 systemd[1]: Started docker.service - Docker Application Container Engine.

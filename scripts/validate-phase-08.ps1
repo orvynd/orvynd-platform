@@ -170,7 +170,7 @@ Require-Match $runbook 'synthetic-write' 'synthetic persistence procedure'
 Require-Match $runbook '(?i)kontrollü reboot|controlled reboot' 'controlled reboot procedure'
 Require-Match $runbook '(?i)prune' 'prune prohibition'
 Require-Match $runbook 'external-negative-prepare\.json' 'preparation external evidence boundary'
-Require-Match $phaseDoc 'PENDING_OWNER_GATES|Durum: PASS' 'honest phase state'
+Require-Match $phaseDoc 'PENDING_OWNER_GATES|Durum:\**\s*\**PASS' 'honest phase state'
 
 $executionState = 'not-started'
 $productionAcceptance = 'PENDING_OWNER_GATES'
@@ -222,7 +222,7 @@ if ($Mode -eq 'Prepare') {
         }
         Require-Match $persistence 'synthetic persistence verification PASS' 'post-reboot persistence proof'
         Require-Match $persistence 'synthetic persistence markers removed' 'synthetic cleanup proof'
-        Require-Match $phaseDoc 'Durum:\s*PASS' 'executed phase status'
+        Require-Match $phaseDoc 'Durum:\**\s*\**PASS' 'executed phase status'
         if ($external.schema -ne 'phase08-external-negative/v1' -or $external.status -ne 'PASS' -or -not $external.results -or @($external.results).Count -ne 4) {
             $failures += 'External negative evidence schema/status/result set is invalid'
         } else {

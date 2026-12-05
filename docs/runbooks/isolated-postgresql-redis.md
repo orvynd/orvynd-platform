@@ -1,8 +1,11 @@
 # Faz 08 — İzole PostgreSQL ve Redis runbook'u
 
-**Durum:** Yerel hazırlık — **PENDING_OWNER_GATES**  
-**Production execution:** Henüz yapılmadı  
-**Kapsam:** Ayrı `orvynd-data` Compose projesi, internal data network, explicit volume'ler, memory/health/log rotation ve persistence kabulü  
+**Durum:** Production execution ve kabul — **PASS**
+
+**Production execution:** 2026-12-05; final temiz controlled reboot ve postcheck PASS
+
+**Kapsam:** Ayrı `orvynd-data` Compose projesi, internal data network, explicit volume'ler, memory/health/log rotation ve persistence kabulü
+
 **Ön koşul:** Faz 07 PASS; eski workload ve eski PostgreSQL/Redis kaynakları kaldırılmış olmalı
 
 > Bu faz gerçek production verisi üretmez. Sentetik persistence marker'ları dışında veri bırakılmaz. Faz 24 backup/restore ve izole restore provası tamamlanmadan production verisi “korunuyor” sayılmaz.
@@ -11,17 +14,17 @@
 
 Execution öncesinde owner şu kararları açıkça verir:
 
-| Karar                      | Hazırlanan varsayılan                                                                              | Durum                |
-| -------------------------- | -------------------------------------------------------------------------------------------------- | -------------------- |
-| PostgreSQL image           | `postgres:18.7-alpine3.23@sha256:339a86bf416979bb4d3d2e30a1f9e096e7302564faff4151b804cf53463059d5` | Owner onayı bekliyor |
-| Redis image                | `redis:8.8.5-alpine3.23@sha256:83d8462d991ddfb50e6d9602c6b04392599574d3a7c29285b8e39736b1c59d75`   | Owner onayı bekliyor |
-| Redis persistence          | AOF `everysec` + RDB snapshot                                                                      | Owner onayı bekliyor |
-| Redis `maxmemory` / policy | `192mb` / `noeviction`                                                                             | Owner onayı bekliyor |
-| Execution window           | İş başlamadan owner tarafından belirlenir                                                          | Owner onayı bekliyor |
-| Secret provisioning        | Owner'ın VDS'de çalıştırdığı root-only üretici; değerler sohbete/Git'e yazılmaz                    | Owner onayı bekliyor |
-| Controlled reboot          | Sentetik marker sonrası owner kontrollü reboot kabulü                                              | Owner onayı bekliyor |
+| Karar                      | Hazırlanan varsayılan                                                                              | Durum                 |
+| -------------------------- | -------------------------------------------------------------------------------------------------- | --------------------- |
+| PostgreSQL image           | `postgres:18.7-alpine3.23@sha256:339a86bf416979bb4d3d2e30a1f9e096e7302564faff4151b804cf53463059d5` | Owner onayladı        |
+| Redis image                | `redis:8.8.5-alpine3.23@sha256:83d8462d991ddfb50e6d9602c6b04392599574d3a7c29285b8e39736b1c59d75`   | Owner onayladı        |
+| Redis persistence          | AOF `everysec` + RDB snapshot                                                                      | Owner onayladı        |
+| Redis `maxmemory` / policy | `192mb` / `noeviction`                                                                             | Owner onayladı        |
+| Execution window           | İş başlamadan owner tarafından belirlenir                                                          | 2026-12-05 tamamlandı |
+| Secret provisioning        | Owner'ın VDS'de çalıştırdığı root-only üretici; değerler sohbete/Git'e yazılmaz                    | Tamamlandı            |
+| Controlled reboot          | Sentetik marker sonrası owner kontrollü reboot kabulü                                              | Final temiz boot PASS |
 
-Bu kararlar olmadan `execute` komutu fail-closed kalır. Faz 08 lokal/CI hazırlık doğrulaması production execution veya production PASS iddiası değildir.
+Bu kararlar olmadan `execute` komutu fail-closed kalır. Faz 08 lokal/CI hazırlık doğrulaması tek başına production execution veya production PASS iddiası değildir; production kabulü execution ve reboot kanıtlarıyla birlikte değerlendirilir.
 
 ## Mimari ve değişmez sınırlar
 
@@ -210,23 +213,30 @@ sudo /opt/orvynd-data/phase08-postcheck.sh 2>&1 | tee /tmp/phase08-postcheck-aft
 
 Kontrollü reboot ayrıca Docker restart policy, pre-Docker firewall ve `orvynd-infra` health regresyonunu doğrular. Reboot script içine gömülmez; owner SSH bağlantısı koptuğunda komutun belirsiz durumda kalmaması için ayrı/manuel adımdır.
 
+### Boot ordering değişmezi
+
+`orvynd-docker-firewall-pre.service` doğrudan `multi-user.target` altında enable edilmez; `docker.service` drop-in'i unit'i `Requires=` + `After=` ile çeker. Unit yalnız `Before=docker.service` kullanır; **`Before=docker.socket` eklenmez.** Normal servis bağımlılıkları unit'i `basic.target` sonrasına koyarken `basic.target`, `sockets.target` ve dolayısıyla `docker.socket`i çektiğinden socket sıralaması ordering cycle üretir. Docker API socket'i tek başına `dockerd` veya Docker network başlatmaz; fail-closed ağ sınırı `docker.service` kapısında korunur.
+
+İlk production reboot'unda eski direct-enablement + socket ordering kombinasyonu Docker'ın kendiliğinden başlamasını engelledi. Manual recovery ile marker'lar doğrulandı, ardından önce direct enablement kaldırıldı. İkinci boot'ta servisler açılmasına rağmen journal'da kalan socket cycle'ı görüldü. Final düzeltme `Before=docker.socket` sıralamasını kaldırdı. Üçüncü/final boot'ta `ordering-cycles=none`, firewall → `docker.service` sırası, beş healthy container, sentetik persistence ve postcheck PASS kaydedildi. İlk iki boot temiz kabul sayılmaz.
+
 ## Kanıt
 
 Hazırlık:
 
 - `pre-phase-inventory.txt`
-- `phase-08.md` — açık şekilde execution bekliyor olarak işaretlenir
+- `phase-08.md` — execution öncesi açık şekilde owner gate bekliyor olarak işaretlenmişti; execution sonrası PASS durumuna güncellendi
 - `local-integration.txt`
 - `external-negative-prepare.json` — execution öncesi dış negatif ön kontrol; execution kabulünde geçerli değildir
 - `phase-08-preparation-validation.json` — `scripts/validate-phase-08.ps1 -Mode Prepare` sonucu
 
-Execution sonrası eklenecekler:
+Execution sonrası:
 
-- `execution.txt`
+- `execution.txt` — VDS `/tmp` cleanup'ı nedeniyle kaybolan özgün logun journal ve gözlenen execution çıktısıyla hazırlanmış yoğun reconstruction'ı; byte-for-byte raw transcript değildir
 - `postcheck.txt`
 - `persistence-reboot.txt`
 - `external-negative.json`
 - `phase-08-validation.json`
+- `phase-08-execution-artifacts-sha256.txt`
 
 Gerçek secret, ACL plaintext/hash, private key, token, Redis key dump veya PostgreSQL row dump evidence'a yazılmaz. Yalnız marker'ın eşleştiği/temizlendiği sonucu kaydedilir.
 

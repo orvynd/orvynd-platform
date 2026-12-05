@@ -56,3 +56,4 @@ GitHub CI kurulumu ve negatif prova yordamı: [GitHub CI kurulum runbook'u](./do
 - [Faz 05 — Tailscale ve baseline SSH/host firewall](./docs/phase-evidence/phase-05/phase-05.md): PASS — root/password SSH kapalı, Tailscale-only SSH, provider console ve reboot provası
 - [Faz 05 hardening runbook'u](./docs/runbooks/phase05-host-hardening.md): uygulanmış SSH/firewall cutover ve recovery adımları
 - [Eski workload decommission runbook'u](./docs/runbooks/old-workload-decommission.md): planlandı, Faz 07'ye kadar çalıştırılmaz
+- [Faz 08 — İzole PostgreSQL ve Redis](./docs/phase-evidence/phase-08/phase-08.md): PASS — izole production data stack, dış port negatifleri ve temiz controlled reboot kabulü

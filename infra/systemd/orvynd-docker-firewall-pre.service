@@ -2,7 +2,7 @@
 Description=Orvynd pre-Docker fail-closed forwarded-ingress firewall
 Wants=network-online.target
 After=network-online.target ufw.service
-Before=docker.service docker.socket
+Before=docker.service
 PartOf=docker.service
 
 [Service]
@@ -10,5 +10,11 @@ Type=oneshot
 ExecStart=/opt/orvynd-infra/scripts/orvynd-docker-firewall.sh pre-docker
 RemainAfterExit=yes
 
-[Install]
-WantedBy=multi-user.target
+# Intentionally not enabled under multi-user.target. The docker.service drop-in
+# pulls this unit in with Requires= and orders it after this firewall.
+#
+# Do not add Before=docker.socket here. Service default dependencies order this
+# unit after basic.target, while basic.target pulls sockets.target (including
+# docker.socket); that ordering creates a boot cycle. dockerd and its networks
+# are started by docker.service, never by the local API socket alone, so the
+# docker.service gate remains fail-closed for forwarded ingress.

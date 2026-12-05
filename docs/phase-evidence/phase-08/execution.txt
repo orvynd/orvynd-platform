@@ -1,0 +1,34 @@
+# Faz 08 execution evidence — condensed reconstruction
+#
+# The original /tmp/phase08-execution.log was created on 2026-12-05 at 10:52 UTC
+# and was removed by the VDS temporary-file cleanup during the controlled reboot
+# before it could be copied. This file is not presented as a byte-for-byte raw
+# transcript. It records the observed execute output and the surviving journald
+# entries, together with the read-only digest verification and final postcheck.
+
+2026-12-05T10:52:28Z  sudo: /opt/orvynd-data/phase08-data.sh verify
+[phase08] preflight PASS: exact target names are unused, infra healthy, secrets protected
+
+2026-12-05T10:52:33Z  sudo: owner-confirmed phase08-data.sh execute
+owner_gate=ORVYND_PHASE08_OWNER_CONFIRMED=yes
+scope_gate=ORVYND_PHASE08_SCOPE=2c-2v-1n-0hostports
+configuration_gate=ORVYND_PHASE08_CONFIGURATION=pg18.7-redis8.8.5-aof-192mb
+window_gate=ORVYND_PHASE08_WINDOW_CONFIRMED=yes
+reboot_gate=ORVYND_PHASE08_REBOOT_ACCEPTED=yes
+[phase08] preflight PASS: exact target names are unused, infra healthy, secrets protected
+[phase08] owner gates verified; pulling and starting only the isolated data stack
+[phase08] pinned image digest verification PASS
+
+2026-12-05T10:52:43Z  journald: Docker attached orvynd-data-redis-1 to network orvynd-data-data
+2026-12-05T10:52:43Z  journald: Docker attached orvynd-data-postgres-1 to network orvynd-data-data
+[phase08] PostgreSQL and Redis are healthy; running read-only acceptance checks
+[phase08] isolated data baseline execution complete
+
+Surviving final runtime evidence (postcheck.txt):
+- PostgreSQL image: postgres:18.7-alpine3.23@sha256:339a86bf416979bb4d3d2e30a1f9e096e7302564faff4151b804cf53463059d5
+- Redis image: redis:8.8.5-alpine3.23@sha256:83d8462d991ddfb50e6d9602c6b04392599574d3a7c29285b8e39736b1c59d75
+- Exact containers: orvynd-data-postgres-1, orvynd-data-redis-1
+- Exact volumes: orvynd-data-postgres, orvynd-data-redis
+- Exact network: orvynd-data-data (internal=true, IPv4-only, 172.24.0.0/24)
+- Host data listeners: none
+- Final read-only postcheck: phase08-postcheck: PASS
