@@ -26,10 +26,10 @@ function report(line) {
 }
 
 function run(command, args, options = {}) {
-  const windowsShim = process.platform === 'win32' && command.endsWith('.cmd');
+  const packageManagerShim = process.platform === 'win32' && command === 'pnpm.cmd';
   const result = spawnSync(
-    windowsShim ? (process.env.ComSpec ?? 'cmd.exe') : command,
-    windowsShim ? ['/d', '/s', '/c', command, ...args] : args,
+    packageManagerShim ? 'cmd.exe' : command,
+    packageManagerShim ? ['/d', '/s', '/c', 'pnpm.cmd', ...args] : args,
     {
       cwd: root,
       encoding: 'utf8',

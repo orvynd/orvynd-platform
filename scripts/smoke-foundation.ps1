@@ -43,6 +43,22 @@ function Set-BackendDataEnvironment {
     $env:ORVYND_RUNTIME_IDENTITY = $Identity
     $env:ORVYND_DATABASE_URL_FILE = $databasePath
     $env:ORVYND_REDIS_URL_FILE = $redisPath
+    if ($Identity -eq 'api-admin') {
+        $sessionPath = Join-Path $runtimeSecretDirectory 'admin-session-secret'
+        $mfaPath = Join-Path $runtimeSecretDirectory 'admin-mfa-key'
+        [System.IO.File]::WriteAllText(
+            $sessionPath,
+            "synthetic-admin-session-secret-32bytes-minimum`n",
+            [System.Text.Encoding]::ASCII
+        )
+        [System.IO.File]::WriteAllText(
+            $mfaPath,
+            "synthetic-admin-mfa-key-32bytes-minimum`n",
+            [System.Text.Encoding]::ASCII
+        )
+        $env:ORVYND_ADMIN_SESSION_FILE = $sessionPath
+        $env:ORVYND_MFA_KEY_FILE = $mfaPath
+    }
 }
 
 function Assert-PortFree {

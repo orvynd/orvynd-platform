@@ -48,7 +48,7 @@ test('admin auth uses real WebAuthn, TOTP, recovery and rotating opaque sessions
   assert.match(config, /ORVYND_ADMIN_SESSION_FILE/);
   assert.match(config, /ORVYND_MFA_KEY_FILE/);
   assert.match(config, /ORVYND_ADMIN_SETUP_FILE/);
-  assert.match(config, /admin\.orvynd\.com/);
+  assert.ok(config.includes("'admin.orvynd.com'"));
   assert.match(controller, /Set-Cookie/);
   assert.match(controller, /@AdminMutationGuards\(\)/);
   assert.doesNotMatch(service, /bypass|test-only|mock|fake/i);
