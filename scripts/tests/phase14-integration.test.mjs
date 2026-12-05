@@ -40,6 +40,20 @@ function collectTests(suites = []) {
   return tests;
 }
 
+function parseLinkElements(html) {
+  return [...html.matchAll(/<link\s+([^>]+)>/g)].map((match) =>
+    Object.fromEntries(
+      [...match[1].matchAll(/([a-zA-Z]+)="([^"]*)"/g)].map((attribute) => [attribute[1], attribute[2]]),
+    ),
+  );
+}
+
+function hasExactUrl(link, pathname) {
+  if (!link?.href || !URL.canParse(link.href)) return false;
+  const url = new URL(link.href);
+  return url.origin === 'https://orvynd.com' && url.pathname === pathname;
+}
+
 async function freePort() {
   const server = net.createServer();
   await new Promise((resolve, reject) => {
@@ -176,11 +190,18 @@ test(
       const english = await englishResponse.text();
       assert.equal(englishResponse.status, 200);
       assert.match(english, /<html lang="en"/);
-      assert.ok(english.includes('<link rel="canonical" href="https://orvynd.com/en"'));
-      assert.ok(english.includes('hrefLang="en" href="https://orvynd.com/en"'));
-      assert.ok(english.includes('hrefLang="x-default" href="https://orvynd.com/en"'));
-      assert.ok(!english.includes('hrefLang="tr"'));
-      assert.ok(!english.includes('https://orvynd.com/tr'));
+      const englishLinks = parseLinkElements(english);
+      assert.ok(englishLinks.some((link) => link.rel === 'canonical' && hasExactUrl(link, '/en')));
+      assert.ok(
+        englishLinks.some((link) => link.rel === 'alternate' && link.hrefLang === 'en' && hasExactUrl(link, '/en')),
+      );
+      assert.ok(
+        englishLinks.some(
+          (link) => link.rel === 'alternate' && link.hrefLang === 'x-default' && hasExactUrl(link, '/en'),
+        ),
+      );
+      assert.ok(!englishLinks.some((link) => link.hrefLang === 'tr'));
+      assert.ok(!englishLinks.some((link) => hasExactUrl(link, '/tr')));
 
       const turkishResponse = await fetch(`${origin}/tr`, { redirect: 'manual' });
       const turkish = await turkishResponse.text();
@@ -190,7 +211,9 @@ test(
       assert.doesNotMatch(turkish, /Daha iyi kur\. Güvenle oyna\./);
       assert.doesNotMatch(turkish, /Bu yol beklenmedik bir yere çıkıyor\./);
       assert.doesNotMatch(turkish, /rel="alternate"/);
-      assert.ok(!turkish.includes('https://orvynd.com/tr'));
+      const turkishLinks = parseLinkElements(turkish);
+      assert.ok(!turkishLinks.some((link) => link.hrefLang === 'tr'));
+      assert.ok(!turkishLinks.some((link) => hasExactUrl(link, '/tr')));
       assert.match(turkish, /noindex/);
 
       const spoofed = await fetch(`${origin}/tr`, {
