@@ -122,8 +122,8 @@ try {
 }
 
 const packageExpectations = {
-  '@orvynd/web': { forbidden: ['@orvynd/database', '@orvynd/ui', '@nestjs/core', 'bullmq'] },
-  '@orvynd/admin': { forbidden: ['@orvynd/database', '@orvynd/ui', '@nestjs/core', 'bullmq'] },
+  '@orvynd/web': { forbidden: ['@orvynd/database', '@nestjs/core', 'bullmq'] },
+  '@orvynd/admin': { forbidden: ['@orvynd/database', '@nestjs/core', 'bullmq'] },
   '@orvynd/api': { forbidden: ['@orvynd/ui', 'next', 'react', 'react-dom'] },
   '@orvynd/worker': { forbidden: ['@orvynd/ui', '@nestjs/platform-express', 'next', 'react', 'react-dom'] },
 };

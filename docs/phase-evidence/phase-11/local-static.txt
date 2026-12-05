@@ -1,0 +1,29 @@
+$ vitest run
+
+ RUN  v5.1.2 C:/Users/omurk/Downloads/OrvyndWEB/packages/ui
+
+
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+   Start at  16:47:46
+   Duration  399ms (transform 55%, import 39%, tests 3%, worker 3%)
+
+$ node --test scripts/tests/phase11-runtime.test.mjs
+Ô£ö UI package exports browser primitives and a static token stylesheet (0.8421ms)
+Ô£ö dark/light semantic tokens cover color, typography, spacing, radius, shadow, motion and z-index (0.2372ms)
+Ô£ö theme persistence is external, strict and does not rely on inline runtime script (0.181ms)
+Ô£ö form and dialog primitives expose accessible semantics and keyboard containment (0.1603ms)
+Ô£ö both applications consume the shared UI without changing their runtime identity (0.1613ms)
+Ô£ö runtime images include the external theme bootstrap from public assets (0.1802ms)
+Ô£ö UI test surfaces are explicitly gated, dynamic and noindex (0.138ms)
+Ô£ö browser suite covers visual, axe, theme, form, dialog and reduced-motion checks (0.1885ms)
+Ô£ö phase 11 commands, CI gates and generated artifacts are registered (0.2859ms)
+Ô£ö integration wrapper refuses silent snapshot updates and reports verified counts (0.2325ms)
+Ôä╣ tests 10
+Ôä╣ suites 0
+Ôä╣ pass 10
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 141.5334

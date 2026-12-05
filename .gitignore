@@ -15,5 +15,8 @@ coverage/
 npm-debug.log*
 pnpm-debug.log*
 
+test-results/
+playwright-report/
+
 .DS_Store
 Thumbs.db

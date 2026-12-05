@@ -459,6 +459,15 @@ test(
     assert.match(adminHealth, /"runtime":"api-admin"/);
     assert.match(fetchFrom('web', 'http://127.0.0.1:3000/'), /^REACHABLE:200:/);
     assert.match(fetchFrom('admin', 'http://127.0.0.1:3010/'), /^REACHABLE:200:/);
+    for (const [service, port] of [
+      ['web', 3000],
+      ['admin', 3010],
+    ]) {
+      const response = fetchFrom(service, `http://127.0.0.1:${port}/theme-bootstrap.js`);
+      assert.match(response, /^REACHABLE:200:/);
+      assert.match(response, /orvynd-color-scheme/);
+    }
+    report('runtime assets: standalone public theme bootstrap is served by both web runtimes');
 
     const foreignTargets = [
       ['web', 'admin', 3010],

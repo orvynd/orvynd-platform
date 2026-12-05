@@ -1,0 +1,51 @@
+import { defineConfig, devices } from '@playwright/test';
+
+const ci = Boolean(process.env.CI);
+const chromium = {
+  ...devices['Desktop Chrome'],
+  viewport: { width: 1280, height: 900 },
+};
+
+export default defineConfig({
+  testDir: './tests/ui',
+  outputDir: './test-results/artifacts',
+  snapshotPathTemplate: '{testDir}/__screenshots__/{testFilePath}/{arg}-{projectName}-{platform}{ext}',
+  fullyParallel: false,
+  forbidOnly: ci,
+  retries: ci ? 1 : 0,
+  workers: 1,
+  reporter: ci
+    ? [['line'], ['json', { outputFile: 'test-results/phase11-results.json' }]]
+    : [['list'], ['json', { outputFile: 'test-results/phase11-results.json' }]],
+  use: {
+    trace: 'retain-on-failure',
+    screenshot: 'only-on-failure',
+    video: 'off',
+  },
+  projects: [
+    {
+      name: 'public-chromium',
+      use: { ...chromium, baseURL: 'http://127.0.0.1:3000' },
+    },
+    {
+      name: 'admin-chromium',
+      use: { ...chromium, baseURL: 'http://127.0.0.1:3010' },
+    },
+  ],
+  webServer: [
+    {
+      command: 'pnpm --filter @orvynd/web start',
+      url: 'http://127.0.0.1:3000',
+      env: { ORVYND_UI_PREVIEW: '1' },
+      reuseExistingServer: !ci,
+      timeout: 120_000,
+    },
+    {
+      command: 'pnpm --filter @orvynd/admin start',
+      url: 'http://127.0.0.1:3010',
+      env: { ORVYND_UI_PREVIEW: '1' },
+      reuseExistingServer: !ci,
+      timeout: 120_000,
+    },
+  ],
+});
