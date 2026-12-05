@@ -23,7 +23,9 @@ migration'ı veya public route aktivasyonu değiştirilmedi.
   değerini kullanıyor. Inline bootstrap script'i veya auth/PII için
   `localStorage` kullanımı yok. Standalone runtime image'ları da `public`
   varlıklarını taşır; iki runtime'ın `/theme-bootstrap.js` cevabı Faz 09
-  gerçek container regresyonunda doğrulandı.
+  gerçek container regresyonunda doğrulandı. Tema simgesi sabit boyutlu
+  inline SVG'dir; Unicode/emoji fallback fontları layout veya visual
+  baseline'ları etkilemez.
 - Inter variable font ve OFL lisansı paket içinde self-host ediliyor.
   `font-display: swap`, `color-scheme`, 3 px `:focus-visible` göstergesi ve
   `prefers-reduced-motion: reduce` davranışı mevcut.

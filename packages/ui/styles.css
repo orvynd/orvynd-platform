@@ -119,6 +119,12 @@ a {
     color var(--orvynd-motion-fast) var(--orvynd-ease-standard);
 }
 
+.orvynd-theme-toggle__icon {
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  flex: 0 0 auto;
+}
+
 .orvynd-button--primary {
   background: var(--orvynd-color-accent);
   color: var(--orvynd-color-on-accent);
