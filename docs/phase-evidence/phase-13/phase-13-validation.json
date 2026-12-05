@@ -1,0 +1,20 @@
+{
+  "Status": "PASS",
+  "Phase": "13",
+  "Scope": "local/CI private admin shell, Tailscale-only routes, public negatives and visual/axe/keyboard verification",
+  "PrivateAdminShell": true,
+  "MobileDisclosure": true,
+  "BrandedNoindex404": true,
+  "TailscaleOnlyListener": true,
+  "PublicHostNegativeTests": 2,
+  "PrivateRouteTests": 2,
+  "ForwardingIdentityOverwrite": true,
+  "AdminIngressNetwork": true,
+  "StaticTests": 9,
+  "BrowserTests": 11,
+  "VisualSnapshots": 12,
+  "AxeViolations": 0,
+  "RuntimeRegression": "PASS",
+  "ProductionDeployment": false,
+  "Failures": []
+}

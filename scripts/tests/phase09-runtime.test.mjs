@@ -22,8 +22,8 @@ const runtimeNames = ['web', 'api-public', 'admin', 'api-admin', 'worker'];
 const expectedNetworks = {
   web: ['public-app'],
   'api-public': ['public-app', 'data'],
-  admin: ['admin-app'],
-  'api-admin': ['admin-app', 'data'],
+  admin: ['admin-app', 'admin-ingress'],
+  'api-admin': ['admin-app', 'data', 'admin-ingress'],
   worker: ['worker-egress', 'data'],
 };
 
@@ -112,6 +112,8 @@ test('only the worker egress network has outbound access and every network is IP
   }
   assert.equal(compose.networks['public-app'].internal, true);
   assert.equal(compose.networks['admin-app'].internal, true);
+  assert.equal(compose.networks['admin-ingress'].name, 'orvynd-infra-admin-ingress');
+  assert.equal(compose.networks['admin-ingress'].external, true);
   assert.equal(compose.networks['worker-egress'].internal, false);
   assert.equal(compose.networks.data.name, 'orvynd-data-data');
   assert.equal(compose.networks.data.external, true);
@@ -122,6 +124,7 @@ test('only the worker egress network has outbound access and every network is IP
     testNames.sort(),
     [
       'orvynd-runtime-test-admin-app',
+      'orvynd-runtime-test-admin-ingress',
       'orvynd-runtime-test-public-app',
       'orvynd-runtime-test-worker-egress',
       '${ORVYND_RUNTIME_TEST_DATA_NETWORK:-orvynd-runtime-test-data}',

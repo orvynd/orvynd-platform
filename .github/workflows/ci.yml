@@ -149,11 +149,17 @@ jobs:
       - name: Verify public shell, visual baselines and proxy spoofing in Chromium
         run: pnpm test:phase12:integration
 
+      - name: Verify private admin shell and public-negative route contracts
+        run: pnpm test:phase13
+
+      - name: Verify private admin shell, visual baselines and Caddy isolation
+        run: pnpm test:phase13:integration
+
       - name: Upload UI failure diagnostics
         if: failure()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: phase11-phase12-ui-diagnostics
+          name: phase11-phase13-ui-diagnostics
           path: |
             test-results/
             playwright-report/

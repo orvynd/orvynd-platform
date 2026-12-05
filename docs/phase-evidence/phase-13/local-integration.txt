@@ -1,0 +1,90 @@
+$ pnpm --filter @orvynd/ui build && pnpm --filter @orvynd/web build && pnpm --filter @orvynd/admin build && node --test scripts/tests/phase13-integration.test.mjs
+$ tsc -p tsconfig.build.json
+$ next build
+▲ Next.js 16.5.0 (Turbopack)
+✓ Running next.config.ts took 48ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 331ms
+  Running TypeScript ...
+  Finished TypeScript in 1499ms ...
+  Collecting page data using 6 workers ...
+  Generating static pages using 6 workers (0/3) ...
+✓ Generating static pages using 6 workers (3/3) in 181ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /diagnostics/client-ip
+└ ƒ /ui-preview
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+$ next build
+▲ Next.js 16.5.0 (Turbopack)
+✓ Running next.config.ts took 50ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 351ms
+  Running TypeScript ...
+  Finished TypeScript in 1506ms ...
+  Collecting page data using 6 workers ...
+  Generating static pages using 6 workers (0/4) ...
+  Generating static pages using 6 workers (1/4) 
+  Generating static pages using 6 workers (2/4) 
+  Generating static pages using 6 workers (3/4) 
+✓ Generating static pages using 6 workers (4/4) in 202ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /system
+└ ƒ /ui-preview
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+
+
+
+
+Running 11 tests using 1 worker
+
+[1/11] [admin-chromium] › tests\ui\phase13-proxy.spec.mjs:246:1 › the public Caddy listener rejects an admin Host header with no private admin content
+[2/11] [admin-chromium] › tests\ui\phase13-proxy.spec.mjs:257:1 › the public listener cannot resolve admin upstreams or expose a direct private port
+[3/11] [admin-chromium] › tests\ui\phase13-proxy.spec.mjs:283:1 › the private Caddy listener serves the admin shell only on the private hostname
+[4/11] [admin-chromium] › tests\ui\phase13-proxy.spec.mjs:312:1 › the private Caddy listener routes only the admin API path to api-admin
+[5/11] [admin-chromium] › tests\ui\phase13.spec.mjs:40:1 › admin home exposes the private shell, navigation, footer and skip link
+[6/11] [admin-chromium] › tests\ui\phase13.spec.mjs:69:1 › system navigation exposes the runtime contract without secret-like values
+[7/11] [admin-chromium] › tests\ui\phase13.spec.mjs:79:1 › mobile navigation is a keyboard-operable disclosure and preserves the theme control
+[8/11] [admin-chromium] › tests\ui\phase13.spec.mjs:102:1 › the real admin header persists the strict theme preference
+[9/11] [admin-chromium] › tests\ui\phase13.spec.mjs:115:1 › an unknown private route returns the framed noindex 404 page
+[10/11] [admin-chromium] › tests\ui\phase13.spec.mjs:131:1 › axe reports no WCAG A/AA violations in both admin shell themes
+[11/11] [admin-chromium] › tests\ui\phase13.spec.mjs:140:1 › visual baselines cover the admin shell, mobile disclosure and system page
+  11 passed (29.3s)
+[WebServer] $ next start -p 3000
+[WebServer] ⚠ "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+[WebServer] $ next start -p 3010
+[WebServer] ⚠ "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+visual snapshots=6
+axe violations=0
+private shell keyboard/404 checks=5
+public Host/direct-port negative tests=2
+private Caddy route/header tests=2
+Playwright tests=11
+phase13-integration: PASS
+✔ real Chromium and Caddy verify the private shell and public-negative route contract (29970.2218ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30059.3447

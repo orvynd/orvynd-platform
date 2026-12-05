@@ -25,6 +25,8 @@ const requiredQualityCommands = [
   'pnpm test:phase11:integration',
   'pnpm test:phase12',
   'pnpm test:phase12:integration',
+  'pnpm test:phase13',
+  'pnpm test:phase13:integration',
   'pnpm smoke:foundation',
   'pnpm audit --audit-level high',
 ];

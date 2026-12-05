@@ -34,6 +34,7 @@ const serviceNetworks = {
 const networkNames = [
   'orvynd-runtime-test-public-app',
   'orvynd-runtime-test-admin-app',
+  'orvynd-runtime-test-admin-ingress',
   'orvynd-runtime-test-worker-egress',
 ];
 const dataNetwork = 'orvynd-runtime-test-data';
@@ -309,7 +310,7 @@ test(
       docker(['volume', 'ls', '--filter', `label=com.docker.compose.project=${project}`, '--format', '{{.Name}}']),
       '',
     );
-    report('phase09-integration: images=5 containers=5 networks=3 volumes=0');
+    report('phase09-integration: images=5 containers=5 networks=4 volumes=0');
 
     for (const [service, container] of Object.entries(containers)) {
       assert.equal(inspect(container, '{{.Config.Image}}'), images[service]);
@@ -336,6 +337,9 @@ test(
       const expectedContainerNetworks = backendDataServices.has(service)
         ? [serviceNetworks[service], dataNetwork]
         : [serviceNetworks[service]];
+      if (service === 'admin' || service === 'api-admin') {
+        expectedContainerNetworks.push('orvynd-runtime-test-admin-ingress');
+      }
       assert.deepEqual(networks.sort(), expectedContainerNetworks.sort());
 
       const env = Object.fromEntries(

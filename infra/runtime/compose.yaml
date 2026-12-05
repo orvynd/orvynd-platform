@@ -95,7 +95,8 @@ services:
     env_file:
       - env/admin.env
     networks:
-      - admin-app
+      admin-app:
+      admin-ingress:
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=32m
       - /app/apps/admin/.next/cache:rw,noexec,nosuid,size=32m
@@ -127,6 +128,7 @@ services:
       admin-app:
         ipv4_address: 172.31.20.20
       data:
+      admin-ingress:
     secrets:
       - source: api_admin_admin_session
         target: admin_session
@@ -247,6 +249,11 @@ networks:
     ipam:
       config:
         - subnet: 172.31.20.0/24
+  admin-ingress:
+    name: orvynd-infra-admin-ingress
+    driver: bridge
+    external: true
+    enable_ipv6: false
   worker-egress:
     name: orvynd-runtime-worker-egress
     driver: bridge

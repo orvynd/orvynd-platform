@@ -27,6 +27,7 @@ services:
     volumes:
       - /etc/orvynd/caddy-public/Caddyfile:/etc/caddy/Caddyfile:ro
       - /opt/orvynd-infra/caddy-public/cloudflare-trusted-proxies.caddy:/etc/caddy/cloudflare-trusted-proxies.caddy:ro
+      - /opt/orvynd-infra/caddy-public/orvynd-client-ip.caddy:/etc/caddy/orvynd-client-ip.caddy:ro
       - caddy-public-data:/data
       - caddy-public-config:/config
     tmpfs:
@@ -62,6 +63,7 @@ services:
       - '100.77.39.120:443:8443/tcp'
     volumes:
       - /etc/orvynd/caddy-admin/Caddyfile:/etc/caddy/Caddyfile:ro
+      - /opt/orvynd-infra/caddy-admin/orvynd-admin-client-ip.caddy:/etc/caddy/orvynd-admin-client-ip.caddy:ro
       - caddy-admin-data:/data
       - caddy-admin-config:/config
     tmpfs:
@@ -69,6 +71,8 @@ services:
     networks:
       admin-edge:
         ipv4_address: 172.23.0.10
+      admin-ingress:
+        ipv4_address: 172.24.0.10
     depends_on:
       private-dns:
         condition: service_started
@@ -130,6 +134,14 @@ networks:
     ipam:
       config:
         - subnet: 172.23.0.0/24
+  admin-ingress:
+    name: orvynd-infra-admin-ingress
+    driver: bridge
+    internal: true
+    enable_ipv6: false
+    ipam:
+      config:
+        - subnet: 172.24.0.0/24
 
 volumes:
   caddy-public-data:

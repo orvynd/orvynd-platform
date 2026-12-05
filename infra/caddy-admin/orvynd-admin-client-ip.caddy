@@ -1,0 +1,8 @@
+# Import inside each private admin reverse_proxy block.
+# The admin listener is only reachable through the explicit Tailscale bind.
+(admin_client_ip) {
+	header_up X-Orvynd-Client-IP {client_ip}
+	header_up X-Forwarded-For {client_ip}
+	header_up -CF-Connecting-IP
+	header_up -X-Real-IP
+}

@@ -15,6 +15,8 @@ http://127.0.0.1:9080 {
 	respond /health "ok\n" 200
 }
 
+import /etc/caddy/orvynd-admin-client-ip.caddy
+
 https://admin.orvynd.com {
 	bind 172.23.0.10
 
@@ -23,5 +25,27 @@ https://admin.orvynd.com {
 		resolvers 1.1.1.1 1.0.0.1
 	}
 
-	respond "orvynd-private-admin\n" 200
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		X-Frame-Options "DENY"
+		X-Robots-Tag "noindex, nofollow, noarchive"
+		Cache-Control "private, no-store"
+		Content-Security-Policy "frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	handle /api/v1/* {
+		reverse_proxy api-admin:3021 {
+			import admin_client_ip
+		}
+	}
+
+	handle {
+		reverse_proxy admin:3010 {
+			import admin_client_ip
+		}
+	}
 }
