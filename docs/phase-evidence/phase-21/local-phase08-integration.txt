@@ -1,0 +1,17 @@
+$ node --test scripts/tests/phase08-integration.test.mjs
+phase08-integration: docker=29.6.1 skip=no
+phase08-integration: PASS
+postgres: SCRAM-only, invalid password denied, runtime settings verified
+redis: ACL enforced, invalid/unauthenticated access denied, no loadable modules
+network: data path reachable; internet/public/admin targets blocked
+persistence: PostgreSQL/Redis markers survived docker restart and were removed
+host ports: none
+Ô£ö isolated PostgreSQL/Redis test stack enforces auth, network boundaries and restart persistence (28270.6697ms)
+Ôä╣ tests 1
+Ôä╣ suites 0
+Ôä╣ pass 1
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 29471.8936

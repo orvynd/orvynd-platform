@@ -37,6 +37,7 @@ export {
   listModuleAvailability,
   moduleCachePrefix,
   moduleCatalog,
+  moduleMutationLockId,
   moduleStates,
   resolveModuleAvailability,
   resolveModuleState,
@@ -52,6 +53,35 @@ export {
   type ModuleUnavailableReason,
   type SchedulableModuleState,
 } from './modules.js';
+
+export {
+  canonicalizeJobPayload,
+  bullmqJobId,
+  getJobDefinition,
+  isJobErrorCode,
+  isJobIdempotencyKey,
+  isJobState,
+  isJobType,
+  jobBackoffDelayMs,
+  jobCatalog,
+  jobDispatchDedupeKey,
+  jobGateModes,
+  jobReplayIdempotencyKey,
+  jobStates,
+  jobTypes,
+  moduleInvalidationIdempotencyKey,
+  moduleScheduleActivationIdempotencyKey,
+  outboxBackoffDelayMs,
+  parseJobQueueEnvelope,
+  retentionPolicy,
+  retentionTables,
+  validateJobPayload,
+  type JobGateMode,
+  type JobQueueEnvelope,
+  type JobState,
+  type JobType,
+  type JobTypeDefinition,
+} from './jobs.js';
 
 export {
   getRoleDefinition,

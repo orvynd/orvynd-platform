@@ -1,0 +1,23 @@
+$ pnpm --filter @orvynd/config build && pnpm --filter @orvynd/database build && node --test scripts/tests/phase10-integration.test.mjs
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json
+phase10-integration: docker=29.6.1 skip=no
+phase10-integration: docker=29.6.1 skip=no
+roles: migration, three runtime and NOLOGIN backup roles provisioned idempotently
+upgrade: baseline -> head applied once and rerunnable without duplicate journal rows
+fresh: empty database reached head with the same migration set
+database: runtime roles have read-only schema metadata and no DDL path
+audit: admin/worker append-read only; UPDATE/DELETE/TRUNCATE denied by grants and triggers
+identity: only api_admin can read admin identity tables; public/worker denied
+redis: per-runtime key/command ACLs enforced; cross-runtime and anonymous access denied
+secrets: no DSN, role password or Redis password in inspect output or logs
+phase10-integration: PASS
+Ô£ö fresh/upgrade migrations, least-privilege roles and runtime Redis ACLs hold (84934.8673ms)
+Ôä╣ tests 1
+Ôä╣ suites 0
+Ôä╣ pass 1
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 86736.353

@@ -57,10 +57,17 @@ describe('runtime role and Redis ACL contract', () => {
   });
 
   it('uses the declared per-runtime key patterns', () => {
+    const acl = renderRedisAcl(verifiers);
+    const workerLine = acl.split('\n').find((entry) => entry.startsWith('user worker '));
     expect(REDIS_RUNTIME_KEY_PATTERNS.api_public).toEqual(['orvynd:public:*', 'orvynd:download:*']);
     expect(REDIS_RUNTIME_KEY_PATTERNS.api_admin).not.toContain('orvynd:public:*');
     expect(REDIS_RUNTIME_KEY_PATTERNS.api_admin).toContain('orvynd:public:modules:*');
     expect(REDIS_RUNTIME_KEY_PATTERNS.worker).toContain('orvynd:queue:*');
+    expect(REDIS_RUNTIME_KEY_PATTERNS.worker).toContain('orvynd:public:modules:state:v1');
+    expect(REDIS_RUNTIME_KEY_PATTERNS.worker).not.toContain('orvynd:public:modules:*');
+    expect(REDIS_RUNTIME_KEY_PATTERNS.worker).not.toContain('orvynd:module:*');
+    expect(workerLine).toContain('~orvynd:public:modules:state:v1');
+    expect(workerLine).not.toContain('~orvynd:public:modules:*');
   });
 
   it('rejects malformed verifiers rather than rendering an insecure ACL', () => {

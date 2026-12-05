@@ -43,6 +43,13 @@
       "when": 1796497759747,
       "tag": "0005_module_management",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796504369765,
+      "tag": "0006_jobs_scheduler_retention",
+      "breakpoints": true
     }
   ]
 }

@@ -45,6 +45,11 @@ export function AuthenticatedSecurityLink() {
           Modules
         </a>
       ) : null}
+      {permissions.includes('admin:jobs:read') ? (
+        <a className="orvynd-admin-nav__link" href="/jobs">
+          Jobs
+        </a>
+      ) : null}
     </>
   );
 }

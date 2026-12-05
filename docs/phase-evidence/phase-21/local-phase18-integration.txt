@@ -1,0 +1,23 @@
+$ pnpm --filter @orvynd/config build && pnpm --filter @orvynd/core build && pnpm --filter @orvynd/database build && pnpm --filter @orvynd/ui build && pnpm --filter @orvynd/api build:admin && node --test scripts/tests/phase18-integration.test.mjs
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.admin.build.json
+phase18: ephemeral PostgreSQL=127.0.0.1:64920 Redis=127.0.0.1:64921
+enrollment: setup token, TOTP, recovery codes and virtual passkey completed
+RBAC: owner authorization, invitation storage, optional role rejection and service account boundary verified
+RBAC: invited Editor enrollment, active session, forced browsing and vertical escalation denial verified
+RBAC: object-scoped access and horizontal IDOR denial verified
+RBAC: Admin read-only user/role surface holds; owner-only mutations denied to Admin
+RBAC: owner continuity, immutable audit evidence and live session authorization verified
+PASS: phase 18 real multi-user RBAC/invitation/object-scope/escalation integration
+Ô£ö real multi-user RBAC, object-level authorization and owner continuity hold on ephemeral PostgreSQL/Redis (23694.386ms)
+Ôä╣ tests 1
+Ôä╣ suites 0
+Ôä╣ pass 1
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 25736.9384

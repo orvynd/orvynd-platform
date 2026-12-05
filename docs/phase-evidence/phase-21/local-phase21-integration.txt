@@ -1,0 +1,65 @@
+$ pnpm --filter @orvynd/config build && pnpm --filter @orvynd/core build && pnpm --filter @orvynd/database build && pnpm --filter @orvynd/ui build && pnpm --filter @orvynd/admin build && pnpm --filter @orvynd/api build:admin && pnpm --filter @orvynd/worker build && node --test scripts/tests/phase21-integration.test.mjs
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json
+$ next build
+Ôû▓ Next.js 16.5.0 (Turbopack)
+Ô£ô Running next.config.ts took 50ms
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 420ms
+  Running TypeScript ...
+  Finished TypeScript in 2.3s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/10) ...
+  Generating static pages using 11 workers (2/10) 
+  Generating static pages using 11 workers (4/10) 
+  Generating static pages using 11 workers (7/10) 
+Ô£ô Generating static pages using 11 workers (10/10) in 436ms
+  Finalizing page optimization ...
+
+Route (app)
+Ôöî Ôùï /
+Ôö£ Ôùï /_not-found
+Ôö£ Ôùï /access
+Ôö£ Ôùï /jobs
+Ôö£ Ôùï /login
+Ôö£ Ôùï /modules
+Ôö£ Ôùï /security
+Ôö£ Ôùï /setup
+Ôö£ Ôùï /system
+Ôöö ãÆ /ui-preview
+
+
+Ôùï  (Static)   prerendered as static content
+ãÆ  (Dynamic)  server-rendered on demand
+
+$ tsc -p tsconfig.admin.build.json
+$ tsc -p tsconfig.build.json
+phase21: ephemeral PostgreSQL=127.0.0.1:59101 Redis=127.0.0.1:59102
+migration: additive 5-to-head upgrade creates all job-control tables without touching Faz 20 state
+migration: a brand-new database also reaches the complete 0006 head
+auth: Owner completed real WebAuthn/TOTP enrollment and has reviewed jobs permissions
+RBAC: a real second Editor session can read jobs but cannot replay them
+worker: BullMQ dispatch, Redis cache invalidation, scheduler leadership and no credential logs work
+retry: failure advances revision and creates a new outbox generation; stale execution cannot finalize
+recovery: Redis loss after dispatch cannot strand an expired PostgreSQL lease
+fencing: an expired lease can be taken over and the stale owner cannot complete it
+replay API: jobs read is RBAC-gated, mutation requires CSRF and replay permission
+replay transaction: audit failure rolls back dead letter, new job/outbox and fresh TOTP consumption
+replay: one fresh TOTP atomically creates exactly one new job/outbox and one audit event
+TOTP replay: a consumed authenticator counter cannot authorize another privileged replay
+replay execution: the corrected payload hash produces a new job that succeeds normally
+retention: allowlisted bounded batches preserve audit, active jobs and 90-day dead letters
+database: api_admin, api_public and worker cannot exceed their Faz 21 least-privilege grants
+PASS: durable jobs, outbox, fencing, retry, replay, TOTP/RBAC, scheduler and retention integration
+Ô£ö durable jobs, outbox, fencing, replay, scheduler and retention use real ephemeral infrastructure (83509.1061ms)
+Ôä╣ tests 1
+Ôä╣ suites 0
+Ôä╣ pass 1
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 96235.5656

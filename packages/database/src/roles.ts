@@ -14,5 +14,5 @@ export const MIGRATION_LOCK_ID = '7272900410' as const;
 export const REDIS_RUNTIME_KEY_PATTERNS = {
   api_public: ['orvynd:public:*', 'orvynd:download:*'],
   api_admin: ['orvynd:queue:*', 'orvynd:jobs:*', 'orvynd:cache:*', 'orvynd:public:modules:*'],
-  worker: ['orvynd:queue:*', 'orvynd:jobs:*', 'orvynd:cache:*', 'orvynd:download:*'],
+  worker: ['orvynd:queue:*', 'orvynd:jobs:*', 'orvynd:cache:*', 'orvynd:download:*', 'orvynd:public:modules:state:v1'],
 } as const;

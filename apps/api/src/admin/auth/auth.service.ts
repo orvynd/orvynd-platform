@@ -741,6 +741,63 @@ export class AuthService {
     return { session: active, user };
   }
 
+  /**
+   * Fresh, single-use TOTP step-up for an already-active session. The caller
+   * supplies the privileged mutation's transaction so a successful counter
+   * consumption commits or rolls back with that mutation. Session rotation and
+   * mfaVerifiedAt are intentionally not involved.
+   */
+  async consumeFreshTotp(
+    executor: AuditExecutor,
+    userId: string,
+    codeValue: unknown,
+    context: RequestContext,
+  ): Promise<void> {
+    const user = await this.userById(userId);
+    if (!user) invalidCredentials();
+    this.assertUnlocked(user);
+    await this.rateLimit('job-replay-totp', user.id, context.ip);
+    const [factor] = await this.db
+      .select()
+      .from(adminTotpFactors)
+      .where(and(eq(adminTotpFactors.userId, user.id), eq(adminTotpFactors.state, 'active')))
+      .limit(1);
+    if (!factor) invalidCredentials();
+    const secret = decryptTotpSecret(
+      {
+        ciphertext: factor.secretCiphertext,
+        iv: factor.secretIv,
+        tag: factor.secretTag,
+        keyVersion: factor.keyVersion,
+      },
+      this.config.mfaMasterKey,
+    );
+    const code = typeof codeValue === 'string' ? codeValue.replace(/\s+/g, '') : '';
+    const counter = verifyTotpCode(secret, code);
+    if (counter === null) {
+      await this.recordFailure(user.id, 'admin.auth.totp_failed', context);
+      invalidCredentials();
+    }
+    const consumed = await executor.execute(sql`
+      UPDATE admin_totp_factors
+      SET last_used_counter = ${counter}, updated_at = now()
+      WHERE id = ${factor.id}
+        AND user_id = ${user.id}
+        AND state = 'active'
+        AND (last_used_counter IS NULL OR last_used_counter < ${counter})
+      RETURNING id
+    `);
+    if (((consumed as { rows?: unknown[] }).rows?.length ?? 0) === 0) {
+      await this.audit('admin.auth.totp_replay', 'denied', context, {
+        actorType: 'admin',
+        actorId: user.id,
+        targetType: 'admin_user',
+        targetId: user.id,
+      });
+      invalidCredentials();
+    }
+  }
+
   async verifyRecovery(
     sessionToken: string | null,
     codeValue: unknown,
