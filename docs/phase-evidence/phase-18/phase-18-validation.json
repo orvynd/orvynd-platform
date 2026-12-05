@@ -1,0 +1,65 @@
+{
+  "Status": "PASS",
+  "Phase": "18",
+  "Scope": "local/CI multi-user RBAC, object-level authorization, invitation enrollment, service accounts and owner continuity",
+  "Branch": "faz-18-rbac-authorization",
+  "Base": "9f956d5",
+  "RoleCatalog": {
+    "LaunchRoles": ["owner", "admin", "editor", "release_manager", "viewer"],
+    "InactiveOptionalRoles": ["moderator", "support"],
+    "OwnerOnlyPermissions": [
+      "admin:users:manage",
+      "admin:roles:manage",
+      "admin:security:manage",
+      "audit:retention:manage",
+      "backup:restore"
+    ],
+    "MigrationParity": true,
+    "PermanentDeletePermissions": true
+  },
+  "Authorization": {
+    "ActiveMfaRequired": true,
+    "MutationOriginCsrfPermissionOrder": true,
+    "DatabaseAndCodeMatrixRequired": true,
+    "GlobalAndExactObjectScopes": true,
+    "HorizontalIdorStatus": 404,
+    "ForcedBrowsingStatus": 403,
+    "LiveRoleUpdates": true
+  },
+  "Invitations": {
+    "Hashed": true,
+    "SingleUse": true,
+    "ExpiryEnforced": true,
+    "ExactIdentityRequired": true,
+    "ReplayStatus": 401
+  },
+  "ServiceAccountsInteractiveLogin": false,
+  "OwnerContinuity": {
+    "AdvisoryTransactionLock": true,
+    "LastOwnerStatus": 409,
+    "DisableSelfStatus": 409
+  },
+  "Audit": {
+    "Redaction": true,
+    "AppendOnlyBoundariesPreserved": true
+  },
+  "CoreTests": 34,
+  "StaticTests": 6,
+  "IntegrationTests": 1,
+  "DockerRuntimeRegression": "PASS",
+  "Phase10Regression": "PASS",
+  "Phase17Regression": "PASS",
+  "Phase11Regression": "14/14 PASS",
+  "Phase12Regression": "9/9 PASS",
+  "Phase13Regression": "11/11 PASS",
+  "Phase14Regression": "6/6 PASS",
+  "Phase15Regression": "3/3 PASS",
+  "Phase16Regression": "2/2 PASS",
+  "VisualBaselinesChanged": false,
+  "PublicAdminExposure": false,
+  "WorkerHttpListener": false,
+  "ProductionDeployment": false,
+  "HumanScreenReaderTesting": "Deferred to Faz 59 WCAG launch gate",
+  "AuditHighCritical": 0,
+  "Failures": []
+}

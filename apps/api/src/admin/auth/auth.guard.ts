@@ -15,8 +15,10 @@ export interface AuthenticatedRequest {
     cookie?: string;
     origin?: string;
     'x-csrf-token'?: string;
+    'x-correlation-id'?: string;
   };
   method?: string;
+  url?: string;
   socket?: {
     remoteAddress?: string;
   };

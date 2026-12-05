@@ -23,6 +23,7 @@ RUN pnpm --filter @orvynd/config build \
 FROM dependencies AS admin-build
 COPY apps/api/runtime-package.admin.json /tmp/runtime-package.json
 RUN pnpm --filter @orvynd/config build \
+  && pnpm --filter @orvynd/core build \
   && pnpm --filter @orvynd/database build \
   && pnpm --filter @orvynd/api build:admin \
   && pnpm --filter @orvynd/api deploy --prod --legacy /out/admin \

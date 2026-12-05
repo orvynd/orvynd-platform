@@ -90,6 +90,9 @@ importers:
       '@orvynd/config':
         specifier: workspace:*
         version: link:../../packages/config
+      '@orvynd/core':
+        specifier: workspace:*
+        version: link:../../packages/core
       '@orvynd/database':
         specifier: workspace:*
         version: link:../../packages/database

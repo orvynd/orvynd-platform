@@ -48,3 +48,27 @@ export {
   type ModuleUnavailableReason,
   type SchedulableModuleState,
 } from './modules.js';
+
+export {
+  getRoleDefinition,
+  isLaunchRole,
+  isPermission,
+  isRoleId,
+  launchRoleIds,
+  normalizeRoleIds,
+  optionalRoleIds,
+  permissions,
+  permissionsForRoles,
+  roleDefinitions,
+  roleHasPermission,
+  roleIds,
+  rolesHavePermission,
+  scopeAllows,
+  type AccessResource,
+  type AccessScope,
+  type LaunchRoleId,
+  type OptionalRoleId,
+  type Permission,
+  type RoleDefinition,
+  type RoleId,
+} from './access.js';

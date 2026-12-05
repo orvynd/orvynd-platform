@@ -7,6 +7,7 @@ import {
   integer,
   jsonb,
   pgTable,
+  primaryKey,
   text,
   timestamp,
   uniqueIndex,
@@ -54,6 +55,7 @@ export const adminUsers = pgTable(
     username: text('username').notNull().unique(),
     displayName: text('display_name').notNull(),
     status: text('status').notNull().default('active'),
+    accountType: text('account_type').notNull().default('human'),
     failedLoginCount: integer('failed_login_count').notNull().default(0),
     lockedUntil: timestamp('locked_until', { withTimezone: true }),
     lastLoginAt: timestamp('last_login_at', { withTimezone: true }),
@@ -63,6 +65,7 @@ export const adminUsers = pgTable(
   (table) => [
     check('admin_users_username_normalized', sql`${table.username} = lower(${table.username})`),
     check('admin_users_status_valid', sql`${table.status} in ('pending', 'active', 'disabled')`),
+    check('admin_users_account_type_valid', sql`${table.accountType} in ('human', 'service')`),
     index('admin_users_status_idx').on(table.status),
   ],
 );
@@ -162,5 +165,92 @@ export const adminSessions = pgTable(
     index('admin_sessions_user_idx').on(table.userId, table.state),
     index('admin_sessions_expiry_idx').on(table.expiresAt),
     check('admin_sessions_state_valid', sql`${table.state} in ('pending_mfa', 'active', 'revoked')`),
+  ],
+);
+
+export const roles = pgTable(
+  'roles',
+  {
+    id: text('id').primaryKey(),
+    label: text('label').notNull(),
+    optional: boolean('optional').notNull().default(false),
+    launchEnabled: boolean('launch_enabled').notNull().default(true),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    check('roles_id_valid', sql`${table.id} ~ '^[a-z][a-z0-9_]{1,31}$'`),
+    check('roles_launch_optional_consistent', sql`NOT (${table.optional} AND ${table.launchEnabled})`),
+  ],
+);
+
+export const permissions = pgTable(
+  'permissions',
+  {
+    id: text('id').primaryKey(),
+    description: text('description').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [check('permissions_id_valid', sql`${table.id} ~ '^[a-z][a-z0-9:_-]{1,63}$'`)],
+);
+
+export const rolePermissions = pgTable(
+  'role_permissions',
+  {
+    roleId: text('role_id')
+      .notNull()
+      .references(() => roles.id, { onDelete: 'cascade' }),
+    permissionId: text('permission_id')
+      .notNull()
+      .references(() => permissions.id, { onDelete: 'cascade' }),
+  },
+  (table) => [primaryKey({ columns: [table.roleId, table.permissionId] })],
+);
+
+export const adminRoleAssignments = pgTable(
+  'admin_role_assignments',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`gen_random_uuid()`),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => adminUsers.id, { onDelete: 'cascade' }),
+    roleId: text('role_id')
+      .notNull()
+      .references(() => roles.id, { onDelete: 'restrict' }),
+    scopeType: text('scope_type').notNull().default('global'),
+    scopeId: text('scope_id').notNull().default(''),
+    createdBy: uuid('created_by').references(() => adminUsers.id, { onDelete: 'set null' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex('admin_role_assignments_unique').on(table.userId, table.roleId, table.scopeType, table.scopeId),
+    index('admin_role_assignments_user_idx').on(table.userId),
+    check('admin_role_assignments_scope_type_valid', sql`${table.scopeType} ~ '^[a-z][a-z0-9_-]{0,31}$'`),
+    check(
+      'admin_role_assignments_scope_shape',
+      sql`((${table.scopeType} = 'global' AND ${table.scopeId} = '') OR (${table.scopeType} <> 'global' AND ${table.scopeId} <> ''))`,
+    ),
+  ],
+);
+
+export const adminInvitations = pgTable(
+  'admin_invitations',
+  {
+    id: uuid('id')
+      .primaryKey()
+      .default(sql`gen_random_uuid()`),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => adminUsers.id, { onDelete: 'cascade' }),
+    tokenHash: text('token_hash').notNull().unique(),
+    createdBy: uuid('created_by').references(() => adminUsers.id, { onDelete: 'set null' }),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    usedAt: timestamp('used_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index('admin_invitations_user_idx').on(table.userId, table.usedAt),
+    index('admin_invitations_expiry_idx').on(table.expiresAt),
   ],
 );

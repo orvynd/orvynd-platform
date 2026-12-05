@@ -1,4 +1,17 @@
-import { Body, Controller, Delete, Get, Headers, HttpCode, Param, Post, Req, Res } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Headers,
+  HttpCode,
+  HttpException,
+  HttpStatus,
+  Param,
+  Post,
+  Req,
+  Res,
+} from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import type { RegistrationResponseJSON, AuthenticationResponseJSON } from '@simplewebauthn/server';
 
@@ -10,6 +23,7 @@ import {
   type AuthenticatedRequest,
 } from './auth.guard.js';
 import { AuthService, type SessionPrincipal } from './auth.service.js';
+import { AccessControlService } from '../rbac/access-control.service.js';
 
 interface HeaderResponse {
   setHeader(name: string, value: string): void;
@@ -30,7 +44,10 @@ function publicUser(user: { id: string; username: string; displayName: string; s
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly auth: AuthService) {}
+  constructor(
+    private readonly auth: AuthService,
+    private readonly access: AccessControlService,
+  ) {}
 
   @Post('setup/start')
   @HttpCode(200)
@@ -179,6 +196,10 @@ export class AuthController {
   @Get('session')
   @AdminSessionGuards()
   async session(@CurrentAdmin() principal: SessionPrincipal) {
+    const authorization =
+      principal.state === 'active'
+        ? await this.access.authorizationFor(principal.userId)
+        : { roles: [], permissions: [] };
     return {
       user: {
         id: principal.userId,
@@ -188,6 +209,7 @@ export class AuthController {
       state: principal.state,
       sessionId: principal.sessionId,
       mfaVerifiedAt: principal.mfaVerifiedAt,
+      authorization,
     };
   }
 
@@ -240,6 +262,15 @@ export class AuthController {
       sessionId,
       requestContext(request, correlationId(correlation)),
     );
+    if (!revoked) {
+      await this.access.denyObject(
+        principal.userId,
+        'admin_session',
+        sessionId,
+        requestContext(request, correlationId(correlation)),
+      );
+      throw new HttpException({ error: 'not-found' }, HttpStatus.NOT_FOUND);
+    }
     return { revoked };
   }
 

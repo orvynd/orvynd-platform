@@ -10,7 +10,7 @@ export class AdminApiError extends Error {
 }
 
 interface ApiOptions {
-  readonly method?: 'GET' | 'POST' | 'DELETE';
+  readonly method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
   readonly body?: unknown;
   readonly csrfToken?: string;
 }
@@ -46,8 +46,15 @@ const messages: Record<string, string> = {
   'invalid-origin': 'The request origin is not allowed.',
   'invalid-setup-state': 'This setup step is no longer available. Restart enrollment.',
   'invalid-totp': 'The authenticator code is invalid or has already been used.',
+  'last-owner-required': 'At least one active Owner must remain.',
   'mfa-required': 'Complete multi-factor authentication to continue.',
+  'not-found': 'The requested record was not found.',
+  'pending-user-must-enroll': 'This account must complete invitation enrollment first.',
+  'permission-denied': 'Your role does not permit this action.',
   'rate-limited': 'Too many attempts. Wait briefly before trying again.',
+  'username-unavailable': 'This username is already in use.',
+  'cannot-disable-self': 'You cannot disable your own account.',
+  'invitation-not-available': 'A new invitation is available only to pending human accounts.',
   'request-failed': 'The request could not be completed.',
   'setup-complete': 'Initial administrator enrollment has already been completed.',
   'setup-expired': 'The enrollment session expired. Restart setup.',

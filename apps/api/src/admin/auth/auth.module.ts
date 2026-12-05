@@ -1,13 +1,31 @@
 import { Module } from '@nestjs/common';
 
+import { AdminAuditService } from '../audit/audit.service.js';
+import { AccessControlService } from '../rbac/access-control.service.js';
 import { AuthController } from './auth.controller.js';
-import { adminDataProviders } from './auth.data.js';
+import { adminDataProviders, ADMIN_AUTH_CONFIG } from './auth.data.js';
 import { AdminActiveGuard, AdminAuthGuard, AdminCsrfGuard } from './auth.guard.js';
 import { AuthService } from './auth.service.js';
 
 @Module({
   controllers: [AuthController],
-  providers: [...adminDataProviders, AuthService, AdminAuthGuard, AdminActiveGuard, AdminCsrfGuard],
-  exports: [AuthService, AdminAuthGuard, AdminActiveGuard, AdminCsrfGuard],
+  providers: [
+    ...adminDataProviders,
+    AuthService,
+    AdminAuditService,
+    AccessControlService,
+    AdminAuthGuard,
+    AdminActiveGuard,
+    AdminCsrfGuard,
+  ],
+  exports: [
+    AuthService,
+    AdminAuditService,
+    AccessControlService,
+    AdminAuthGuard,
+    AdminActiveGuard,
+    AdminCsrfGuard,
+    ADMIN_AUTH_CONFIG,
+  ],
 })
 export class AuthModule {}

@@ -1,0 +1,602 @@
+
+$ pnpm test:phase11:integration
+$ pnpm --filter @orvynd/ui build && pnpm --filter @orvynd/web build && pnpm --filter @orvynd/admin build && node --test scripts/tests/phase11-integration.test.mjs
+$ tsc -p tsconfig.build.json
+$ next build
+Ôû▓ Next.js 16.5.0 (Turbopack)
+Ô£ô Running next.config.ts took 51ms
+- Experiments (use with caution):
+  Ô£ô globalNotFound
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 796ms
+  Running TypeScript ...
+  Finished TypeScript in 2.7s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/4) ...
+  Generating static pages using 7 workers (1/4) 
+  Generating static pages using 7 workers (2/4) 
+  Generating static pages using 7 workers (3/4) 
+Ô£ô Generating static pages using 7 workers (4/4) in 268ms
+  Finalizing page optimization ...
+
+Route (app)
+Ôöî ãÆ /_not-found
+Ôö£   /[locale]
+Ôöé Ôö£ ÔùÅ /en
+Ôöé Ôöö ÔùÅ /tr
+Ôö£ ãÆ /diagnostics/client-ip
+Ôö£ ãÆ /ui-preview
+Ôöö ãÆ /ui-preview/modules
+
+
+ãÆ Proxy (Middleware)
+
+ÔùÅ  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ãÆ  (Dynamic)  server-rendered on demand
+
+$ next build
+Ôû▓ Next.js 16.5.0 (Turbopack)
+Ô£ô Running next.config.ts took 55ms
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 452ms
+  Running TypeScript ...
+  Finished TypeScript in 2.6s ...
+  Collecting page data using 10 workers ...
+  Generating static pages using 10 workers (0/8) ...
+  Generating static pages using 10 workers (2/8) 
+  Generating static pages using 10 workers (4/8) 
+  Generating static pages using 10 workers (6/8) 
+Ô£ô Generating static pages using 10 workers (8/8) in 475ms
+  Finalizing page optimization ...
+
+Route (app)
+Ôöî Ôùï /
+Ôö£ Ôùï /_not-found
+Ôö£ Ôùï /access
+Ôö£ Ôùï /login
+Ôö£ Ôùï /security
+Ôö£ Ôùï /setup
+Ôö£ Ôùï /system
+Ôöö ãÆ /ui-preview
+
+
+Ôùï  (Static)   prerendered as static content
+ãÆ  (Dynamic)  server-rendered on demand
+
+
+
+
+
+
+Running 14 tests using 1 worker
+
+[1/14] [public-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:35:1 ÔÇ║ dark is the default and the theme toggle persists a strict light/dark preference
+[2/14] [public-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:63:1 ÔÇ║ form fields expose labels, hints, required state and errors programmatically
+[3/14] [public-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:77:1 ÔÇ║ dialog traps keyboard focus, closes with Escape and restores the invoker
+[4/14] [public-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:104:1 ÔÇ║ reduced motion disables dialog animation and transitions
+[5/14] [public-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:119:1 ÔÇ║ axe reports no WCAG A/AA violations in dark, light and dialog states
+[6/14] [public-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:132:1 ÔÇ║ visual baselines cover both themes, desktop/mobile density and form states
+[7/14] [public-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:153:1 ÔÇ║ open dialog has a stable visual baseline
+[8/14] [admin-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:35:1 ÔÇ║ dark is the default and the theme toggle persists a strict light/dark preference
+[9/14] [admin-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:63:1 ÔÇ║ form fields expose labels, hints, required state and errors programmatically
+[10/14] [admin-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:77:1 ÔÇ║ dialog traps keyboard focus, closes with Escape and restores the invoker
+[11/14] [admin-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:104:1 ÔÇ║ reduced motion disables dialog animation and transitions
+[12/14] [admin-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:119:1 ÔÇ║ axe reports no WCAG A/AA violations in dark, light and dialog states
+[13/14] [admin-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:132:1 ÔÇ║ visual baselines cover both themes, desktop/mobile density and form states
+[14/14] [admin-chromium] ÔÇ║ tests\ui\phase11.spec.mjs:153:1 ÔÇ║ open dialog has a stable visual baseline
+  14 passed (18.3s)
+[WebServer] $ next start -p 3000
+[WebServer] ÔÜá "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+[WebServer] $ next start -p 3010
+[WebServer] ÔÜá "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+visual snapshots=10
+axe violations=0
+keyboard/focus checks=2
+theme persistence and strict invalid-value fallback=2
+Playwright tests=14
+phase11-integration: PASS
+Ô£ö real Chromium verifies UI primitives, WCAG axe, visual baselines and keyboard behavior (19092.0343ms)
+Ôä╣ tests 1
+Ôä╣ suites 0
+Ôä╣ pass 1
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 19194.989
+
+$ pnpm test:phase12:integration
+$ pnpm --filter @orvynd/core build && pnpm --filter @orvynd/ui build && pnpm --filter @orvynd/web build && node --test scripts/tests/phase12-integration.test.mjs
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json
+$ next build
+Ôû▓ Next.js 16.5.0 (Turbopack)
+Ô£ô Running next.config.ts took 65ms
+- Experiments (use with caution):
+  Ô£ô globalNotFound
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 428ms
+  Running TypeScript ...
+  Finished TypeScript in 1545ms ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/4) ...
+  Generating static pages using 7 workers (1/4) 
+  Generating static pages using 7 workers (2/4) 
+  Generating static pages using 7 workers (3/4) 
+Ô£ô Generating static pages using 7 workers (4/4) in 270ms
+  Finalizing page optimization ...
+
+Route (app)
+Ôöî ãÆ /_not-found
+Ôö£   /[locale]
+Ôöé Ôö£ ÔùÅ /en
+Ôöé Ôöö ÔùÅ /tr
+Ôö£ ãÆ /diagnostics/client-ip
+Ôö£ ãÆ /ui-preview
+Ôöö ãÆ /ui-preview/modules
+
+
+ãÆ Proxy (Middleware)
+
+ÔùÅ  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ãÆ  (Dynamic)  server-rendered on demand
+
+
+
+
+
+
+Running 9 tests using 1 worker
+
+[1/9] [public-chromium] ÔÇ║ tests\ui\phase12-proxy.spec.mjs:91:1 ÔÇ║ Caddy derives the canonical client IP from trusted forwarding headers and overwrites spoofed values
+[2/9] [public-chromium] ÔÇ║ tests\ui\phase12-proxy.spec.mjs:112:1 ÔÇ║ direct untrusted proxy headers are ignored instead of becoming the client identity
+[3/9] [public-chromium] ÔÇ║ tests\ui\phase12.spec.mjs:33:1 ÔÇ║ home exposes the branded shell, primary navigation, footer and skip link
+[4/9] [public-chromium] ÔÇ║ tests\ui\phase12.spec.mjs:60:1 ÔÇ║ desktop navigation moves to public sections without full-page reloads
+[5/9] [public-chromium] ÔÇ║ tests\ui\phase12.spec.mjs:75:1 ÔÇ║ mobile navigation is a keyboard-operable disclosure and preserves the theme control
+[6/9] [public-chromium] ÔÇ║ tests\ui\phase12.spec.mjs:97:1 ÔÇ║ the real public header persists the strict theme preference
+[7/9] [public-chromium] ÔÇ║ tests\ui\phase12.spec.mjs:110:1 ÔÇ║ an unknown route returns the branded noindex 404 page
+[8/9] [public-chromium] ÔÇ║ tests\ui\phase12.spec.mjs:126:1 ÔÇ║ axe reports no WCAG A/AA violations in both public shell themes
+[9/9] [public-chromium] ÔÇ║ tests\ui\phase12.spec.mjs:135:1 ÔÇ║ visual baselines cover the shell, mobile disclosure and not-found states
+  9 passed (15.5s)
+[WebServer] $ next start -p 3000
+[WebServer] ÔÜá "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+[WebServer] $ next start -p 3010
+[WebServer] ÔÜá "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+visual snapshots=6
+axe violations=0
+trusted proxy and direct-header spoof tests=2
+404/noindex and responsive keyboard checks=4
+Playwright tests=9
+phase12-integration: PASS
+Ô£ö real Chromium verifies public shell, 404, visual/axe and trusted proxy behavior (16171.6664ms)
+Ôä╣ tests 1
+Ôä╣ suites 0
+Ôä╣ pass 1
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 16263.84
+
+$ pnpm test:phase13:integration
+$ pnpm --filter @orvynd/ui build && pnpm --filter @orvynd/web build && pnpm --filter @orvynd/admin build && node --test scripts/tests/phase13-integration.test.mjs
+$ tsc -p tsconfig.build.json
+$ next build
+Ôû▓ Next.js 16.5.0 (Turbopack)
+Ô£ô Running next.config.ts took 52ms
+- Experiments (use with caution):
+  Ô£ô globalNotFound
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 444ms
+  Running TypeScript ...
+  Finished TypeScript in 1646ms ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/4) ...
+  Generating static pages using 7 workers (1/4) 
+  Generating static pages using 7 workers (2/4) 
+  Generating static pages using 7 workers (3/4) 
+Ô£ô Generating static pages using 7 workers (4/4) in 228ms
+  Finalizing page optimization ...
+
+Route (app)
+Ôöî ãÆ /_not-found
+Ôö£   /[locale]
+Ôöé Ôö£ ÔùÅ /en
+Ôöé Ôöö ÔùÅ /tr
+Ôö£ ãÆ /diagnostics/client-ip
+Ôö£ ãÆ /ui-preview
+Ôöö ãÆ /ui-preview/modules
+
+
+ãÆ Proxy (Middleware)
+
+ÔùÅ  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ãÆ  (Dynamic)  server-rendered on demand
+
+$ next build
+Ôû▓ Next.js 16.5.0 (Turbopack)
+Ô£ô Running next.config.ts took 54ms
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 409ms
+  Running TypeScript ...
+  Finished TypeScript in 1651ms ...
+  Collecting page data using 10 workers ...
+  Generating static pages using 10 workers (0/8) ...
+  Generating static pages using 10 workers (2/8) 
+  Generating static pages using 10 workers (4/8) 
+  Generating static pages using 10 workers (6/8) 
+Ô£ô Generating static pages using 10 workers (8/8) in 369ms
+  Finalizing page optimization ...
+
+Route (app)
+Ôöî Ôùï /
+Ôö£ Ôùï /_not-found
+Ôö£ Ôùï /access
+Ôö£ Ôùï /login
+Ôö£ Ôùï /security
+Ôö£ Ôùï /setup
+Ôö£ Ôùï /system
+Ôöö ãÆ /ui-preview
+
+
+Ôùï  (Static)   prerendered as static content
+ãÆ  (Dynamic)  server-rendered on demand
+
+
+
+
+
+
+Running 11 tests using 1 worker
+
+[1/11] [admin-chromium] ÔÇ║ tests\ui\phase13-proxy.spec.mjs:275:1 ÔÇ║ the public Caddy listener rejects an admin Host header with no private admin content
+[2/11] [admin-chromium] ÔÇ║ tests\ui\phase13-proxy.spec.mjs:286:1 ÔÇ║ the public listener cannot resolve admin upstreams or expose a direct private port
+[3/11] [admin-chromium] ÔÇ║ tests\ui\phase13-proxy.spec.mjs:312:1 ÔÇ║ the private Caddy listener serves the admin shell only on the private hostname
+[4/11] [admin-chromium] ÔÇ║ tests\ui\phase13-proxy.spec.mjs:341:1 ÔÇ║ the private Caddy listener routes only the admin API path to api-admin
+[5/11] [admin-chromium] ÔÇ║ tests\ui\phase13.spec.mjs:40:1 ÔÇ║ admin home exposes the private shell, navigation, footer and skip link
+[6/11] [admin-chromium] ÔÇ║ tests\ui\phase13.spec.mjs:69:1 ÔÇ║ system navigation exposes the runtime contract without secret-like values
+[7/11] [admin-chromium] ÔÇ║ tests\ui\phase13.spec.mjs:79:1 ÔÇ║ mobile navigation is a keyboard-operable disclosure and preserves the theme control
+[8/11] [admin-chromium] ÔÇ║ tests\ui\phase13.spec.mjs:102:1 ÔÇ║ the real admin header persists the strict theme preference
+[9/11] [admin-chromium] ÔÇ║ tests\ui\phase13.spec.mjs:115:1 ÔÇ║ an unknown private route returns the framed noindex 404 page
+[10/11] [admin-chromium] ÔÇ║ tests\ui\phase13.spec.mjs:131:1 ÔÇ║ axe reports no WCAG A/AA violations in both admin shell themes
+[11/11] [admin-chromium] ÔÇ║ tests\ui\phase13.spec.mjs:140:1 ÔÇ║ visual baselines cover the admin shell, mobile disclosure and system page
+  11 passed (31.2s)
+[WebServer] $ next start -p 3000
+[WebServer] ÔÜá "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+[WebServer] $ next start -p 3010
+[WebServer] ÔÜá "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+visual snapshots=6
+axe violations=0
+private shell keyboard/404 checks=5
+public Host/direct-port negative tests=2
+private Caddy route/header tests=2
+Playwright tests=11
+phase13-integration: PASS
+Ô£ö real Chromium and Caddy verify the private shell and public-negative route contract (31835.7211ms)
+Ôä╣ tests 1
+Ôä╣ suites 0
+Ôä╣ pass 1
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 31927.2706
+
+$ pnpm test:phase14:integration
+$ pnpm --filter @orvynd/core build && pnpm --filter @orvynd/i18n build && pnpm --filter @orvynd/ui build && pnpm --filter @orvynd/admin build && pnpm --filter @orvynd/web build && node --test scripts/tests/phase14-integration.test.mjs
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json && node scripts/copy-messages.mjs
+Emitted 2 i18n catalogs to dist/messages.
+$ tsc -p tsconfig.build.json
+$ next build
+Ôû▓ Next.js 16.5.0 (Turbopack)
+Ô£ô Running next.config.ts took 50ms
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 459ms
+  Running TypeScript ...
+  Finished TypeScript in 1913ms ...
+  Collecting page data using 10 workers ...
+  Generating static pages using 10 workers (0/8) ...
+  Generating static pages using 10 workers (2/8) 
+  Generating static pages using 10 workers (4/8) 
+  Generating static pages using 10 workers (6/8) 
+Ô£ô Generating static pages using 10 workers (8/8) in 422ms
+  Finalizing page optimization ...
+
+Route (app)
+Ôöî Ôùï /
+Ôö£ Ôùï /_not-found
+Ôö£ Ôùï /access
+Ôö£ Ôùï /login
+Ôö£ Ôùï /security
+Ôö£ Ôùï /setup
+Ôö£ Ôùï /system
+Ôöö ãÆ /ui-preview
+
+
+Ôùï  (Static)   prerendered as static content
+ãÆ  (Dynamic)  server-rendered on demand
+
+$ next build
+Ôû▓ Next.js 16.5.0 (Turbopack)
+Ô£ô Running next.config.ts took 62ms
+- Experiments (use with caution):
+  Ô£ô globalNotFound
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 451ms
+  Running TypeScript ...
+  Finished TypeScript in 1694ms ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/4) ...
+  Generating static pages using 7 workers (1/4) 
+  Generating static pages using 7 workers (2/4) 
+  Generating static pages using 7 workers (3/4) 
+Ô£ô Generating static pages using 7 workers (4/4) in 226ms
+  Finalizing page optimization ...
+
+Route (app)
+Ôöî ãÆ /_not-found
+Ôö£   /[locale]
+Ôöé Ôö£ ÔùÅ /en
+Ôöé Ôöö ÔùÅ /tr
+Ôö£ ãÆ /diagnostics/client-ip
+Ôö£ ãÆ /ui-preview
+Ôöö ãÆ /ui-preview/modules
+
+
+ãÆ Proxy (Middleware)
+
+ÔùÅ  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ãÆ  (Dynamic)  server-rendered on demand
+
+
+
+
+
+
+Running 6 tests using 1 worker
+
+[1/6] [public-chromium] ÔÇ║ tests\ui\phase14.spec.mjs:36:1 ÔÇ║ root redirects use safe localized paths with cache variance and no open redirect
+[2/6] [public-chromium] ÔÇ║ tests\ui\phase14.spec.mjs:63:1 ÔÇ║ the language switcher preserves the current page, stores consent-free preference and localizes the shell
+[3/6] [public-chromium] ÔÇ║ tests\ui\phase14.spec.mjs:86:1 ÔÇ║ localized metadata emits canonical and alternates only for published locales
+[4/6] [public-chromium] ÔÇ║ tests\ui\phase14.spec.mjs:110:1 ÔÇ║ unknown localized routes return a branded Turkish noindex 404 with axe coverage
+[5/6] [public-chromium] ÔÇ║ tests\ui\phase14.spec.mjs:126:1 ÔÇ║ assets, utilities and future machine routes bypass locale redirects
+[6/6] [public-chromium] ÔÇ║ tests\ui\phase14.spec.mjs:149:1 ÔÇ║ axe reports no WCAG A/AA violations on the Turkish shell in both themes
+  6 passed (10.1s)
+[WebServer] $ next start -p 3000
+[WebServer] ÔÜá "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+[WebServer] $ next start -p 3010
+[WebServer] ÔÜá "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+Playwright tests=6
+axe violations=0
+Ôû▓ Next.js 16.5.0 (Turbopack)
+Ô£ô Running next.config.ts took 52ms
+ÔÜá No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+- Experiments (use with caution):
+  Ô£ô globalNotFound
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 2.5s
+  Running TypeScript ...
+  Finished TypeScript in 2.3s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/3) ...
+Ô£ô Generating static pages using 7 workers (3/3) in 227ms
+  Finalizing page optimization ...
+
+Route (app)
+Ôöî ãÆ /_not-found
+Ôö£   /[locale]
+Ôöé Ôöö ÔùÅ /en
+Ôö£ ãÆ /diagnostics/client-ip
+Ôö£ ãÆ /ui-preview
+Ôöö ãÆ /ui-preview/modules
+
+
+ãÆ Proxy (Middleware)
+
+ÔùÅ  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ãÆ  (Dynamic)  server-rendered on demand
+
+$ next build
+locale header: spoofed x-orvynd-locale is ignored for unpublished TR
+en-only publication: /tr=404, /en=200, no TR alternate/canonical
+locale negotiation: unpublished TR falls back to EN redirect
+phase14-integration: PASS
+Ô£ö real Chromium verifies EN/TR routing, alternates, missing keys and locale-safe 404 behavior (25767.6278ms)
+Ôä╣ tests 1
+Ôä╣ suites 0
+Ôä╣ pass 1
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 25857.1035
+
+$ pnpm test:phase15:integration
+$ pnpm --filter @orvynd/core build && pnpm --filter @orvynd/i18n build && pnpm --filter @orvynd/ui build && pnpm --filter @orvynd/web build && node --test scripts/tests/phase15-integration.test.mjs
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json && node scripts/copy-messages.mjs
+Emitted 2 i18n catalogs to dist/messages.
+$ tsc -p tsconfig.build.json
+$ next build
+Ôû▓ Next.js 16.5.0 (Turbopack)
+Ô£ô Running next.config.ts took 57ms
+- Experiments (use with caution):
+  Ô£ô globalNotFound
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 451ms
+  Running TypeScript ...
+  Finished TypeScript in 1581ms ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/4) ...
+  Generating static pages using 7 workers (1/4) 
+  Generating static pages using 7 workers (2/4) 
+  Generating static pages using 7 workers (3/4) 
+Ô£ô Generating static pages using 7 workers (4/4) in 269ms
+  Finalizing page optimization ...
+
+Route (app)
+Ôöî ãÆ /_not-found
+Ôö£   /[locale]
+Ôöé Ôö£ ÔùÅ /en
+Ôöé Ôöö ÔùÅ /tr
+Ôö£ ãÆ /diagnostics/client-ip
+Ôö£ ãÆ /ui-preview
+Ôöö ãÆ /ui-preview/modules
+
+
+ãÆ Proxy (Middleware)
+
+ÔùÅ  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ãÆ  (Dynamic)  server-rendered on demand
+
+
+
+
+
+
+Running 3 tests using 1 worker
+
+[1/3] [public-chromium] ÔÇ║ tests\ui\phase15.spec.mjs:26:1 ÔÇ║ localized home composes canonical, published alternates, robots and social metadata
+[2/3] [public-chromium] ÔÇ║ tests\ui\phase15.spec.mjs:52:1 ÔÇ║ localized 404 remains noindex and emits no canonical or locale alternates
+[3/3] [public-chromium] ÔÇ║ tests\ui\phase15.spec.mjs:63:1 ÔÇ║ utility surfaces are noindex and technical SEO adds no axe violations
+  3 passed (6.5s)
+[WebServer] $ next start -p 3000
+[WebServer] ÔÜá "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+[WebServer] $ next start -p 3010
+[WebServer] ÔÜá "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+Playwright tests=3
+axe violations=0
+Ôû▓ Next.js 16.5.0 (Turbopack)
+Ô£ô Running next.config.ts took 53ms
+ÔÜá No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+- Experiments (use with caution):
+  Ô£ô globalNotFound
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 2.2s
+  Running TypeScript ...
+  Finished TypeScript in 2.3s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/4) ...
+  Generating static pages using 7 workers (1/4) 
+  Generating static pages using 7 workers (2/4) 
+  Generating static pages using 7 workers (3/4) 
+Ô£ô Generating static pages using 7 workers (4/4) in 228ms
+  Finalizing page optimization ...
+
+Route (app)
+Ôöî ãÆ /_not-found
+Ôö£   /[locale]
+Ôöé Ôö£ ÔùÅ /en
+Ôöé Ôöö ÔùÅ /tr
+Ôö£ ãÆ /diagnostics/client-ip
+Ôö£ ãÆ /ui-preview
+Ôöö ãÆ /ui-preview/modules
+
+
+ãÆ Proxy (Middleware)
+
+ÔùÅ  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ãÆ  (Dynamic)  server-rendered on demand
+
+$ next build
+indexable fixture: robots=index, follow; self canonical and published alternates PASS
+social metadata: Open Graph and Twitter summary PASS
+phase15-integration: PASS
+Ô£ö real Chromium and standalone fixtures verify indexability, canonical and social metadata (20093.8473ms)
+Ôä╣ tests 1
+Ôä╣ suites 0
+Ôä╣ pass 1
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 20190.4441
+
+$ pnpm test:phase16:integration
+$ pnpm --filter @orvynd/core build && pnpm --filter @orvynd/i18n build && pnpm --filter @orvynd/ui build && pnpm --filter @orvynd/web build && node --test scripts/tests/phase16-integration.test.mjs
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json && node scripts/copy-messages.mjs
+Emitted 2 i18n catalogs to dist/messages.
+$ tsc -p tsconfig.build.json
+$ next build
+Ôû▓ Next.js 16.5.0 (Turbopack)
+Ô£ô Running next.config.ts took 58ms
+- Experiments (use with caution):
+  Ô£ô globalNotFound
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 411ms
+  Running TypeScript ...
+  Finished TypeScript in 1624ms ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/4) ...
+  Generating static pages using 7 workers (1/4) 
+  Generating static pages using 7 workers (2/4) 
+  Generating static pages using 7 workers (3/4) 
+Ô£ô Generating static pages using 7 workers (4/4) in 250ms
+  Finalizing page optimization ...
+
+Route (app)
+Ôöî ãÆ /_not-found
+Ôö£   /[locale]
+Ôöé Ôö£ ÔùÅ /en
+Ôöé Ôöö ÔùÅ /tr
+Ôö£ ãÆ /diagnostics/client-ip
+Ôö£ ãÆ /ui-preview
+Ôöö ãÆ /ui-preview/modules
+
+
+ãÆ Proxy (Middleware)
+
+ÔùÅ  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ãÆ  (Dynamic)  server-rendered on demand
+
+
+
+
+
+
+Running 2 tests using 1 worker
+
+[1/2] [public-chromium] ÔÇ║ tests\ui\phase16.spec.mjs:8:1 ÔÇ║ gated module fixture renders state, dependency and cache-key outcomes
+[2/2] [public-chromium] ÔÇ║ tests\ui\phase16.spec.mjs:39:1 ÔÇ║ module fixture is noindex and adds no axe violations in dark or light theme
+  2 passed (7.0s)
+[WebServer] $ next start -p 3000
+[WebServer] ÔÜá "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+[WebServer] $ next start -p 3010
+[WebServer] ÔÜá "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+Playwright tests=2
+axe violations=0
+standalone module fixture env=1: 200 PASS
+standalone module fixture env=unset: 404 PASS
+phase16-integration: PASS
+Ô£ö real Chromium and standalone gating verify the module kernel fixture (13227.077ms)
+Ôä╣ tests 1
+Ôä╣ suites 0
+Ôä╣ pass 1
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 13314.2942
