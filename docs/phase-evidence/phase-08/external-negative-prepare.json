@@ -1,0 +1,31 @@
+{
+  "schema": "phase08-external-negative/v1",
+  "timestampUtc": "2026-12-05T01:02:26Z",
+  "results": [
+    {
+      "target": "31.57.187.104",
+      "port": 5432,
+      "tcpTestSucceeded": false,
+      "expected": false
+    },
+    {
+      "target": "31.57.187.104",
+      "port": 6379,
+      "tcpTestSucceeded": false,
+      "expected": false
+    },
+    {
+      "target": "100.77.39.120",
+      "port": 5432,
+      "tcpTestSucceeded": false,
+      "expected": false
+    },
+    {
+      "target": "100.77.39.120",
+      "port": 6379,
+      "tcpTestSucceeded": false,
+      "expected": false
+    }
+  ],
+  "status": "PASS"
+}

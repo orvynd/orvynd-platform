@@ -101,6 +101,9 @@ jobs:
       - name: Verify CI configuration and negative quality gates
         run: pnpm test:ci
 
+      - name: Verify isolated data services with ephemeral containers
+        run: pnpm test:phase08:integration
+
       - name: Scan source and configuration for secrets
         run: pnpm check:secrets
 
