@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@orvynd/core": "workspace:*",
+    "@orvynd/i18n": "workspace:*",
     "@orvynd/ui": "workspace:*",
     "next": "16.5.0",
     "react": "19.3.1",

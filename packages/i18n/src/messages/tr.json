@@ -1,0 +1,70 @@
+{
+  "metadata": {
+    "siteName": "Orvynd",
+    "homeTitle": "Orvynd",
+    "homeDescription": "Minecraft projeleri, sürümleri, dokümantasyonu ve indirmeleri.",
+    "notFoundTitle": "Sayfa bulunamadı | Orvynd",
+    "notFoundDescription": "İstenen Orvynd sayfası bulunamadı."
+  },
+  "navigation": {
+    "home": "Orvynd ana sayfası",
+    "primary": "Birincil gezinme",
+    "mobile": "Mobil gezinme",
+    "footer": "Alt bilgi gezinmesi",
+    "projects": "Projeler",
+    "documentation": "Dokümantasyon",
+    "changelog": "Değişiklik günlüğü",
+    "menu": "Menü"
+  },
+  "language": {
+    "label": "Dil",
+    "switchTo": "Dili {language} olarak değiştir"
+  },
+  "theme": {
+    "switchToLight": "Açık temaya geç",
+    "switchToDark": "Koyu temaya geç"
+  },
+  "skipLink": "Ana içeriğe geç",
+  "home": {
+    "eyebrow": "Minecraft daha anlaşılır",
+    "title": "Daha iyi kur. Güvenle oyna.",
+    "description": "Orvynd proje sürümlerini, uyumluluğu ve dokümantasyonu tek bir odaklı yerde birleştirir. Doğru sürümü bulun, nelerin değiştiğini anlayın ve oyuna dönün.",
+    "exploreProjects": "Projeleri keşfet",
+    "readDocumentation": "Dokümantasyonu oku",
+    "exampleSummary": "Örnek sürüm özeti",
+    "exampleProject": "Örnek proje",
+    "stable": "Kararlı",
+    "exampleReleaseDescription": "Uyumluluk, değişiklikler ve indirmeler aynı net sürüm sayfasında.",
+    "compatibilityLabel": "Örnek uyumluluk",
+    "versionTitle": "Sürüm 1.4.0",
+    "ready": "Hazır",
+    "versionDescription": "Sürüm bilgileri net bir durum ve öngörülebilir bir sonraki adımla sunulur.",
+    "exampleCount": "{count, plural, =0 {Örnek sürüm yok} one {# örnek sürüm} other {# örnek sürüm}}",
+    "platformEyebrow": "Odaklı bir platform",
+    "projectsTitle": "Her şeyin bir yeri var.",
+    "projectsSummary": "Amaca özel yüzeyler keşfi, sürüm notlarını ve dokümantasyonu kolayca taranabilir tutar.",
+    "projectsCardTitle": "Projeler",
+    "projectsCardDescription": "Net platformları, sürümleri ve desteklenen ortamlarıyla odaklı proje sayfalarına göz atın.",
+    "releasesCardTitle": "Sürümler",
+    "releasesCardDescription": "Önemli geçişler dahil, indirme seçmeden önce kararlı ve beta sürümlerini anlayın.",
+    "documentationCardTitle": "Dokümantasyon",
+    "documentationCardDescription": "Anlattıkları proje ve sürüme bağlı kalan sürümlü kılavuzları izleyin.",
+    "documentationEyebrow": "Dokümantasyon",
+    "documentationTitle": "Yanıtlar bağlamından kopmaz.",
+    "documentationDescription": "Kılavuzlar, uyumluluk notları ve örnekler geçerli oldukları sürümlerin yanında yer alacak. Dokümantasyon modülü henüz herkese açık değil.",
+    "changelogEyebrow": "Değişiklik günlüğü",
+    "changelogTitle": "Nelerin değiştiğini bilin.",
+    "changelogDescription": "Tek ve filtrelenebilir bir geçmiş, Orvynd projelerindeki anlamlı değişiklikleri bir araya getirecek. Bu aşamada henüz bir sürüm akışı yayımlanmıyor."
+  },
+  "footer": {
+    "description": "Minecraft projeleri, sürümleri ve dokümantasyonu tek bir odaklı yerde.",
+    "copyright": "© {year} Orvynd. Topluluk için geliştirildi."
+  },
+  "notFound": {
+    "code": "404 — Sayfa bulunamadı",
+    "title": "Bu yol beklenmedik bir yere çıkıyor.",
+    "description": "Sayfa taşınmış, adres eksik olabilir veya içerik henüz herkese açık olmayabilir.",
+    "returnHome": "Ana sayfaya dön",
+    "exploreProjects": "Projeleri keşfet"
+  }
+}

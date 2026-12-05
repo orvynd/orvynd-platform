@@ -1,0 +1,26 @@
+$ pnpm --filter @orvynd/i18n test
+$ vitest run
+
+ RUN  v5.1.2 C:/Users/omurk/Downloads/OrvyndWEB/packages/i18n
+
+ ✓ src/index.test.ts (14 tests)
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+
+$ pnpm test:phase14
+$ node --test scripts/tests/phase14-runtime.test.mjs
+✔ Git-based ICU i18n package has strict catalogs, routing-safe exports and emitted JSON assets
+✔ locale negotiation, fallback, plurals and missing-key behavior are unit tested
+✔ proxy localizes only safe public paths and never cached-negotiates across visitors
+✔ publication, localized layouts and alternates exclude unpublished locales
+✔ localized 404 handling is branded, noindex and does not turn unknown routes into soft redirects
+✔ standalone runtime builds and verifies the localized route and emitted catalogs
+✔ phase 14 commands and CI quality gates are registered
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0

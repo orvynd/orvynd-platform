@@ -461,7 +461,8 @@ test(
     const adminHealth = fetchFrom('admin', 'http://api-admin:3021/api/v1/health/live');
     assert.match(adminHealth, /^REACHABLE:200:/);
     assert.match(adminHealth, /"runtime":"api-admin"/);
-    assert.match(fetchFrom('web', 'http://127.0.0.1:3000/'), /^REACHABLE:200:/);
+    assert.match(fetchFrom('web', 'http://127.0.0.1:3000/'), /^REACHABLE:200:.*Build better/);
+    assert.match(fetchFrom('web', 'http://127.0.0.1:3000/tr'), /^REACHABLE:200:.*Daha iyi kur/);
     assert.match(fetchFrom('admin', 'http://127.0.0.1:3010/'), /^REACHABLE:200:/);
     for (const [service, port] of [
       ['web', 3000],

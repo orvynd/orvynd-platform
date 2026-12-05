@@ -24,9 +24,20 @@ export function writeThemePreference(storage: Pick<Storage, 'setItem'>, theme: C
 
 export interface ThemeToggleProps {
   readonly className?: string;
+  readonly labels?: ThemeToggleLabels;
 }
 
-export function ThemeToggle({ className }: ThemeToggleProps) {
+export interface ThemeToggleLabels {
+  readonly switchToLight: string;
+  readonly switchToDark: string;
+}
+
+const defaultLabels: ThemeToggleLabels = {
+  switchToLight: 'Switch to light theme',
+  switchToDark: 'Switch to dark theme',
+};
+
+export function ThemeToggle({ className, labels = defaultLabels }: ThemeToggleProps) {
   const [theme, setTheme] = useState<ColorScheme>('dark');
 
   useEffect(() => {
@@ -35,6 +46,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
 
   const nextTheme: ColorScheme = theme === 'dark' ? 'light' : 'dark';
   const classes = ['orvynd-theme-toggle', className].filter(Boolean).join(' ');
+  const label = nextTheme === 'light' ? labels.switchToLight : labels.switchToDark;
 
   function toggleTheme() {
     setTheme(nextTheme);
@@ -46,9 +58,9 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
     <button
       type="button"
       className={classes}
-      aria-label={`Switch to ${nextTheme} theme`}
+      aria-label={label}
       aria-pressed={theme === 'light'}
-      title={`Switch to ${nextTheme} theme`}
+      title={label}
       data-theme-current={theme}
       onClick={toggleTheme}
     >
@@ -72,7 +84,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
           </>
         )}
       </svg>
-      <span>{theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}</span>
+      <span>{label}</span>
     </button>
   );
 }

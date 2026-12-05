@@ -36,12 +36,12 @@ test('home exposes the branded shell, primary navigation, footer and skip link',
   await expect(page).toHaveTitle(/Orvynd/);
   const header = page.getByRole('banner');
   await expect(header).toBeVisible();
-  await expect(header.getByRole('link', { name: 'Orvynd home' })).toHaveAttribute('href', '/');
+  await expect(header.getByRole('link', { name: 'Orvynd home' })).toHaveAttribute('href', '/en');
 
   const primary = page.getByRole('navigation', { name: 'Primary navigation' });
-  await expect(primary.getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/#projects');
-  await expect(primary.getByRole('link', { name: 'Documentation' })).toHaveAttribute('href', '/#documentation');
-  await expect(primary.getByRole('link', { name: 'Changelog' })).toHaveAttribute('href', '/#changelog');
+  await expect(primary.getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/en#projects');
+  await expect(primary.getByRole('link', { name: 'Documentation' })).toHaveAttribute('href', '/en#documentation');
+  await expect(primary.getByRole('link', { name: 'Changelog' })).toHaveAttribute('href', '/en#changelog');
   await expect(page.getByRole('button', { name: 'Switch to light theme' })).toBeVisible();
 
   await expect(page.getByRole('heading', { level: 1, name: 'Build better. Play with confidence.' })).toBeVisible();
@@ -112,7 +112,7 @@ test('an unknown route returns the branded noindex 404 page', async ({ page }) =
   expect(response?.status()).toBe(404);
 
   await expect(page.getByRole('heading', { level: 1, name: 'This path leads somewhere unexpected.' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Return home' })).toHaveAttribute('href', '/');
+  await expect(page.getByRole('link', { name: 'Return home' })).toHaveAttribute('href', '/en');
   await expect(page.getByRole('banner')).toBeVisible();
   await expect(page.getByRole('contentinfo')).toBeVisible();
   const robots = await page

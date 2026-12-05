@@ -155,11 +155,17 @@ jobs:
       - name: Verify private admin shell, visual baselines and Caddy isolation
         run: pnpm test:phase13:integration
 
+      - name: Verify Git-based ICU catalogs, locale routing and publication contracts
+        run: pnpm test:phase14
+
+      - name: Verify EN/TR locale routing, accessibility and EN-only publication
+        run: pnpm test:phase14:integration
+
       - name: Upload UI failure diagnostics
         if: failure()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: phase11-phase13-ui-diagnostics
+          name: phase11-phase14-ui-diagnostics
           path: |
             test-results/
             playwright-report/

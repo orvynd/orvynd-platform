@@ -99,6 +99,42 @@
   gap: var(--orvynd-space-sm);
 }
 
+.orvynd-locale-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  border: 1px solid var(--orvynd-color-border);
+  border-radius: var(--orvynd-radius-md);
+  background: var(--orvynd-color-surface);
+  padding: 0.125rem;
+}
+
+.orvynd-locale-switcher__link {
+  display: inline-flex;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(var(--orvynd-radius-md) - 0.125rem);
+  color: var(--orvynd-color-text-muted);
+  font-size: var(--orvynd-font-size-sm);
+  font-weight: var(--orvynd-font-weight-bold);
+  text-decoration: none;
+}
+
+.orvynd-locale-switcher__link:hover {
+  color: var(--orvynd-color-text);
+}
+
+.orvynd-locale-switcher__link[aria-current='page'] {
+  background: var(--orvynd-color-accent);
+  color: var(--orvynd-color-on-accent);
+}
+
+.orvynd-locale-switcher--mobile {
+  margin-block-start: var(--orvynd-space-sm);
+}
+
 .orvynd-site-nav + .orvynd-site-header__actions {
   margin-inline-start: 0;
 }
@@ -425,6 +461,10 @@
 
 @media (max-width: 52rem) {
   .orvynd-site-nav {
+    display: none;
+  }
+
+  .orvynd-site-header .orvynd-locale-switcher--header {
     display: none;
   }
 
