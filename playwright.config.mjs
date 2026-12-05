@@ -35,12 +35,20 @@ export default defineConfig({
   ],
   webServer: [
     {
+      command: 'node scripts/tests/fixtures/module-state-stub.mjs',
+      url: 'http://127.0.0.1:3120/health',
+      env: { ORVYND_MODULE_STATE_STUB_PORT: '3120' },
+      reuseExistingServer: !ci,
+      timeout: 30_000,
+    },
+    {
       command: 'pnpm --filter @orvynd/web start',
       url: 'http://127.0.0.1:3000',
       env: {
         ORVYND_UI_PREVIEW: '1',
         ORVYND_CLIENT_IP_DIAGNOSTICS: '1',
         ORVYND_MODULE_FIXTURE: '1',
+        ORVYND_PUBLIC_API_INTERNAL_ORIGIN: 'http://127.0.0.1:3120',
       },
       reuseExistingServer: !ci,
       timeout: 120_000,

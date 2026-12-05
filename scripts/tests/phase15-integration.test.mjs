@@ -155,7 +155,16 @@ test(
     );
 
     const port = await freePort();
+    const moduleStatePort = await freePort();
     const origin = `http://127.0.0.1:${port}`;
+    const moduleStateStub = spawn(process.execPath, ['scripts/tests/fixtures/module-state-stub.mjs'], {
+      cwd: root,
+      env: {
+        ...process.env,
+        ORVYND_MODULE_STATE_STUB_PORT: String(moduleStatePort),
+      },
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
     const server = spawn(process.execPath, [path.join(fixtureDist, 'standalone', 'apps', 'web', 'server.js')], {
       cwd: root,
       env: {
@@ -165,6 +174,7 @@ test(
         PORT: String(port),
         ORVYND_SITE_INDEXING: 'allow',
         ORVYND_SEO_INDEXING_FIXTURE: 'allow',
+        ORVYND_PUBLIC_API_INTERNAL_ORIGIN: `http://127.0.0.1:${moduleStatePort}`,
       },
       stdio: ['ignore', 'pipe', 'pipe'],
     });
@@ -180,10 +190,15 @@ test(
         server.kill();
         await new Promise((resolve) => server.once('exit', resolve));
       }
+      if (moduleStateStub.exitCode === null) {
+        moduleStateStub.kill();
+        await new Promise((resolve) => moduleStateStub.once('exit', resolve));
+      }
       await rm(fixtureDist, { recursive: true, force: true });
     });
 
     try {
+      await waitForServer(`http://127.0.0.1:${moduleStatePort}/health`, moduleStateStub);
       await waitForServer(`${origin}/en`, server);
       for (const locale of ['en', 'tr']) {
         const response = await fetch(`${origin}/${locale}`);

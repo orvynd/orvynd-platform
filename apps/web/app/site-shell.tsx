@@ -5,11 +5,12 @@ import { ThemeToggle } from '@orvynd/ui';
 
 import { LocaleSwitcher } from './locale-switcher';
 import { webLocalePublication } from './locale-publication';
+import { readPublicSurfaceAvailability, type PublicSurfaceAvailability } from './module-state';
 
 const navigation = [
-  { hash: 'projects', key: 'navigation.projects' },
-  { hash: 'documentation', key: 'navigation.documentation' },
-  { hash: 'changelog', key: 'navigation.changelog' },
+  { hash: 'projects', key: 'navigation.projects', surface: 'projects' },
+  { hash: 'documentation', key: 'navigation.documentation', surface: 'docs' },
+  { hash: 'changelog', key: 'navigation.changelog', surface: 'changelog' },
 ] as const;
 
 function navigationSwitchLabels(locale: Locale): Readonly<Record<string, string>> {
@@ -41,25 +42,38 @@ function NavigationLinks({
   locale,
   mobile = false,
   t,
+  availability,
 }: {
   readonly locale: Locale;
   readonly mobile?: boolean;
   readonly t: Translator;
+  readonly availability: PublicSurfaceAvailability;
 }) {
   return (
     <ul className={mobile ? 'orvynd-mobile-nav__list' : 'orvynd-site-nav__list'}>
-      {navigation.map((item) => (
-        <li key={item.hash}>
-          <a className={mobile ? 'orvynd-mobile-nav__link' : 'orvynd-site-nav__link'} href={`/${locale}#${item.hash}`}>
-            {t.t(item.key)}
-          </a>
-        </li>
-      ))}
+      {navigation
+        .filter((item) => availability[item.surface])
+        .map((item) => (
+          <li key={item.hash}>
+            <a
+              className={mobile ? 'orvynd-mobile-nav__link' : 'orvynd-site-nav__link'}
+              href={`/${locale}#${item.hash}`}
+            >
+              {t.t(item.key)}
+            </a>
+          </li>
+        ))}
     </ul>
   );
 }
 
-export function SiteHeader({ locale }: { readonly locale: Locale }) {
+export function SiteHeader({
+  locale,
+  availability,
+}: {
+  readonly locale: Locale;
+  readonly availability: PublicSurfaceAvailability;
+}) {
   const t = createTranslator(locale);
   return (
     <header className="orvynd-site-header">
@@ -70,7 +84,7 @@ export function SiteHeader({ locale }: { readonly locale: Locale }) {
         </a>
 
         <nav className="orvynd-site-nav" aria-label={t.t('navigation.primary')}>
-          <NavigationLinks locale={locale} t={t} />
+          <NavigationLinks locale={locale} t={t} availability={availability} />
         </nav>
 
         <div className="orvynd-site-header__actions">
@@ -104,7 +118,7 @@ export function SiteHeader({ locale }: { readonly locale: Locale }) {
               <span>{t.t('navigation.menu')}</span>
             </summary>
             <nav className="orvynd-mobile-nav__panel" aria-label={t.t('navigation.mobile')}>
-              <NavigationLinks locale={locale} mobile t={t} />
+              <NavigationLinks locale={locale} mobile t={t} availability={availability} />
               <LocaleSwitcher
                 className="orvynd-locale-switcher--mobile"
                 currentLocale={locale}
@@ -120,7 +134,13 @@ export function SiteHeader({ locale }: { readonly locale: Locale }) {
   );
 }
 
-export function SiteFooter({ locale }: { readonly locale: Locale }) {
+export function SiteFooter({
+  locale,
+  availability,
+}: {
+  readonly locale: Locale;
+  readonly availability: PublicSurfaceAvailability;
+}) {
   const t = createTranslator(locale);
   return (
     <footer className="orvynd-site-footer">
@@ -133,7 +153,7 @@ export function SiteFooter({ locale }: { readonly locale: Locale }) {
           <p>{t.t('footer.description')}</p>
         </div>
         <nav aria-label={t.t('navigation.footer')}>
-          <NavigationLinks locale={locale} t={t} />
+          <NavigationLinks locale={locale} t={t} availability={availability} />
         </nav>
         <p className="orvynd-site-footer__meta">{t.t('footer.copyright', { year: 2026 })}</p>
       </div>
@@ -141,16 +161,56 @@ export function SiteFooter({ locale }: { readonly locale: Locale }) {
   );
 }
 
-export function SiteFrame({ children, locale }: { readonly children: ReactNode; readonly locale: Locale }) {
+const failClosedAvailability: PublicSurfaceAvailability = {
+  projects: false,
+  docs: false,
+  changelog: false,
+};
+
+type SiteFrameProps = {
+  readonly children: ReactNode;
+  readonly locale: Locale;
+};
+
+/**
+ * Presentational frame used by the global 404, where no public API state is
+ * available. It fails closed and never performs a runtime data read.
+ */
+export function SiteFrame({ children, locale }: SiteFrameProps) {
+  return (
+    <SiteFrameLayout locale={locale} availability={failClosedAvailability}>
+      {children}
+    </SiteFrameLayout>
+  );
+}
+
+export async function PublicSiteFrame({ children, locale }: SiteFrameProps) {
+  const availability = await readPublicSurfaceAvailability();
+  return (
+    <SiteFrameLayout locale={locale} availability={availability}>
+      {children}
+    </SiteFrameLayout>
+  );
+}
+
+function SiteFrameLayout({
+  children,
+  locale,
+  availability,
+}: {
+  readonly children: ReactNode;
+  readonly locale: Locale;
+  readonly availability: PublicSurfaceAvailability;
+}) {
   const t = createTranslator(locale);
   return (
     <div className="orvynd-site-frame">
       <a className="orvynd-skip-link" href="#main-content">
         {t.t('skipLink')}
       </a>
-      <SiteHeader locale={locale} />
+      <SiteHeader locale={locale} availability={availability} />
       <div className="orvynd-site-frame__content">{children}</div>
-      <SiteFooter locale={locale} />
+      <SiteFooter locale={locale} availability={availability} />
     </div>
   );
 }

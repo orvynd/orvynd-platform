@@ -1,0 +1,69 @@
+$ pnpm --filter @orvynd/core build && pnpm --filter @orvynd/ui build && pnpm --filter @orvynd/web build && node --test scripts/tests/phase12-integration.test.mjs
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json
+$ next build
+Ôû▓ Next.js 16.5.0 (Turbopack)
+Ô£ô Running next.config.ts took 58ms
+- Experiments (use with caution):
+  Ô£ô globalNotFound
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 476ms
+  Running TypeScript ...
+  Finished TypeScript in 1564ms ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/4) ...
+  Generating static pages using 7 workers (1/4)
+  Generating static pages using 7 workers (2/4)
+  Generating static pages using 7 workers (3/4)
+Ô£ô Generating static pages using 7 workers (4/4) in 151ms
+  Finalizing page optimization ...
+
+Route (app)
+Ôöî ãÆ /_not-found
+Ôö£ ãÆ /[locale]
+Ôö£ ãÆ /diagnostics/client-ip
+Ôö£ ãÆ /ui-preview
+Ôöö ãÆ /ui-preview/modules
+
+
+ãÆ Proxy (Middleware)
+
+ãÆ  (Dynamic)  server-rendered on demand
+
+
+
+
+
+
+Running 9 tests using 1 worker
+
+[1/9] [public-chromium] ÔÇ║ tests\ui\phase12-proxy.spec.mjs:91:1 ÔÇ║ Caddy derives the canonical client IP from trusted forwarding headers and overwrites spoofed values
+[2/9] [public-chromium] ÔÇ║ tests\ui\phase12-proxy.spec.mjs:112:1 ÔÇ║ direct untrusted proxy headers are ignored instead of becoming the client identity
+[3/9] [public-chromium] ÔÇ║ tests\ui\phase12.spec.mjs:33:1 ÔÇ║ home exposes the branded shell, primary navigation, footer and skip link
+[4/9] [public-chromium] ÔÇ║ tests\ui\phase12.spec.mjs:60:1 ÔÇ║ desktop navigation moves to public sections without full-page reloads
+[5/9] [public-chromium] ÔÇ║ tests\ui\phase12.spec.mjs:75:1 ÔÇ║ mobile navigation is a keyboard-operable disclosure and preserves the theme control
+[6/9] [public-chromium] ÔÇ║ tests\ui\phase12.spec.mjs:97:1 ÔÇ║ the real public header persists the strict theme preference
+[7/9] [public-chromium] ÔÇ║ tests\ui\phase12.spec.mjs:110:1 ÔÇ║ an unknown route returns the branded noindex 404 page
+[8/9] [public-chromium] ÔÇ║ tests\ui\phase12.spec.mjs:126:1 ÔÇ║ axe reports no WCAG A/AA violations in both public shell themes
+[9/9] [public-chromium] ÔÇ║ tests\ui\phase12.spec.mjs:135:1 ÔÇ║ visual baselines cover the shell, mobile disclosure and not-found states
+  9 passed (17.8s)
+[WebServer] $ next start -p 3000
+[WebServer] ÔÜá "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+[WebServer] $ next start -p 3010
+[WebServer] ÔÜá "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+visual snapshots=6
+axe violations=0
+trusted proxy and direct-header spoof tests=2
+404/noindex and responsive keyboard checks=4
+Playwright tests=9
+phase12-integration: PASS
+Ô£ö real Chromium verifies public shell, 404, visual/axe and trusted proxy behavior (18444.4781ms)
+Ôä╣ tests 1
+Ôä╣ suites 0
+Ôä╣ pass 1
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 18536.8332

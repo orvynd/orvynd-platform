@@ -1,0 +1,63 @@
+$ pnpm --filter @orvynd/core build && pnpm --filter @orvynd/i18n build && pnpm --filter @orvynd/ui build && pnpm --filter @orvynd/web build && node --test scripts/tests/phase16-integration.test.mjs
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json && node scripts/copy-messages.mjs
+Emitted 2 i18n catalogs to dist/messages.
+$ tsc -p tsconfig.build.json
+$ next build
+Ôû▓ Next.js 16.5.0 (Turbopack)
+Ô£ô Running next.config.ts took 55ms
+- Experiments (use with caution):
+  Ô£ô globalNotFound
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 447ms
+  Running TypeScript ...
+  Finished TypeScript in 1598ms ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/4) ...
+  Generating static pages using 7 workers (1/4)
+  Generating static pages using 7 workers (2/4)
+  Generating static pages using 7 workers (3/4)
+Ô£ô Generating static pages using 7 workers (4/4) in 151ms
+  Finalizing page optimization ...
+
+Route (app)
+Ôöî ãÆ /_not-found
+Ôö£ ãÆ /[locale]
+Ôö£ ãÆ /diagnostics/client-ip
+Ôö£ ãÆ /ui-preview
+Ôöö ãÆ /ui-preview/modules
+
+
+ãÆ Proxy (Middleware)
+
+ãÆ  (Dynamic)  server-rendered on demand
+
+
+
+
+
+
+Running 2 tests using 1 worker
+
+[1/2] [public-chromium] ÔÇ║ tests\ui\phase16.spec.mjs:8:1 ÔÇ║ gated module fixture renders state, dependency and cache-key outcomes
+[2/2] [public-chromium] ÔÇ║ tests\ui\phase16.spec.mjs:39:1 ÔÇ║ module fixture is noindex and adds no axe violations in dark or light theme
+  2 passed (7.3s)
+[WebServer] $ next start -p 3000
+[WebServer] ÔÜá "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+[WebServer] $ next start -p 3010
+[WebServer] ÔÜá "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+Playwright tests=2
+axe violations=0
+standalone module fixture env=1: 200 PASS
+standalone module fixture env=unset: 404 PASS
+phase16-integration: PASS
+Ô£ö real Chromium and standalone gating verify the module kernel fixture (13424.1588ms)
+Ôä╣ tests 1
+Ôä╣ suites 0
+Ôä╣ pass 1
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 13514.5191

@@ -1,0 +1,78 @@
+{
+  "Status": "PASS",
+  "Phase": "20",
+  "Scope": "local/CI reviewed module catalog, revisioned module management, bounded public state, scheduling and public surface filtering",
+  "Branch": "faz-20-module-management",
+  "Base": "5dbc14e",
+  "DeliveryBase": "2dc4bf9",
+  "Catalog": {
+    "NonManageable": ["core"],
+    "Manageable": ["projects", "docs", "changelog"],
+    "DependenciesCodeReviewed": true,
+    "RuntimeDependenciesEditable": false
+  },
+  "Database": {
+    "Migration": "0005_module_management.sql",
+    "Additive": true,
+    "PublicColumnsReadOnly": true,
+    "AdminNarrowStateScheduleRevisionUpdates": true,
+    "WorkerWrites": false,
+    "DependencyIdentityTimestampWritesDenied": true,
+    "FreshAndUpgradeMigration": "PASS"
+  },
+  "AdminMutation": {
+    "Permission": "admin:modules:manage",
+    "ActiveMfaAndOriginCsrfRequired": true,
+    "ExpectedRevision": true,
+    "AdvisoryTransactionLock": 7272902005,
+    "RevisionConflictStatus": 409,
+    "FullRegistryValidation": true,
+    "TransactionalAuditAction": "admin.modules.updated",
+    "AuditFailureRollsBackMutation": true,
+    "PostCommitCacheInvalidationNonAuthoritative": true
+  },
+  "PublicState": {
+    "CacheKey": "orvynd:public:modules:state:v1",
+    "PostgreSqlAuthoritative": true,
+    "MaximumTtlMilliseconds": 30000,
+    "ScheduleBoundedTtl": true,
+    "FailClosedOnDatabaseCacheOrPayloadFailure": true,
+    "ServerResolved": true,
+    "BrowserDatabaseOrRedisAccess": false,
+    "PublicAdminImport": false
+  },
+  "PublicWeb": {
+    "DynamicRendering": true,
+    "UnavailableSurfacesHidden": ["projects", "docs", "changelog"],
+    "Global404RuntimeApiRead": false,
+    "UnpublishedLocaleBranded404": true,
+    "OriginalUrlPreserved": true
+  },
+  "CoreTests": 37,
+  "StaticTests": 8,
+  "IntegrationTests": 1,
+  "RealWebAuthnTotpAndSecondUserRbac": true,
+  "Phase09DockerRegression": "PASS",
+  "Phase10Regression": "PASS",
+  "Phase17Regression": "PASS",
+  "Phase18Regression": "PASS",
+  "Phase11Regression": "14/14 PASS",
+  "Phase12Regression": "9/9 PASS",
+  "Phase13Regression": "11/11 PASS",
+  "Phase14Regression": "6/6 PASS",
+  "Phase15Regression": "3/3 PASS",
+  "Phase16Regression": "2/2 PASS",
+  "AxeViolations": 0,
+  "VisualBaselineUpdated": [
+    "not-found-dark-desktop-public-chromium-win32.png",
+    "not-found-dark-desktop-public-chromium-linux.png"
+  ],
+  "PublicAdminExposure": false,
+  "WorkerHttpListener": false,
+  "ProductionDeployment": false,
+  "HumanScreenReaderTesting": "Deferred to Faz 59 WCAG launch gate",
+  "AuditHighCritical": 0,
+  "AuditLow": 1,
+  "AuditModerate": 1,
+  "Failures": []
+}

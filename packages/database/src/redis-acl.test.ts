@@ -43,6 +43,7 @@ describe('runtime role and Redis ACL contract', () => {
     expect(publicLine).not.toContain('~orvynd:queue:*');
     expect(publicLine).not.toContain('~orvynd:jobs:*');
     expect(adminLine).toContain('~orvynd:queue:*');
+    expect(adminLine).toContain('~orvynd:public:modules:*');
     expect(adminLine).not.toContain('~orvynd:public:*');
     expect(adminLine).not.toContain('~orvynd:download:*');
   });
@@ -58,6 +59,7 @@ describe('runtime role and Redis ACL contract', () => {
   it('uses the declared per-runtime key patterns', () => {
     expect(REDIS_RUNTIME_KEY_PATTERNS.api_public).toEqual(['orvynd:public:*', 'orvynd:download:*']);
     expect(REDIS_RUNTIME_KEY_PATTERNS.api_admin).not.toContain('orvynd:public:*');
+    expect(REDIS_RUNTIME_KEY_PATTERNS.api_admin).toContain('orvynd:public:modules:*');
     expect(REDIS_RUNTIME_KEY_PATTERNS.worker).toContain('orvynd:queue:*');
   });
 

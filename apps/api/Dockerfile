@@ -13,6 +13,8 @@ RUN pnpm install --frozen-lockfile
 FROM dependencies AS public-build
 COPY apps/api/runtime-package.public.json /tmp/runtime-package.json
 RUN pnpm --filter @orvynd/config build \
+  && pnpm --filter @orvynd/core build \
+  && pnpm --filter @orvynd/database build \
   && pnpm --filter @orvynd/api build:public \
   && pnpm --filter @orvynd/api deploy --prod --legacy /out/public \
   && rm -rf /out/public/src /out/public/dist /out/public/.turbo \

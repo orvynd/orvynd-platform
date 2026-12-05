@@ -2,14 +2,12 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 import { createTranslator, resolvePublishedLocale } from '@orvynd/i18n';
-import { notFound } from 'next/navigation';
 
 import '@orvynd/ui/styles.css';
 import '../site.css';
 
 import { metadataBase } from '../locale-metadata';
 import { publishedLocaleParams, webLocalePublication } from '../locale-publication';
-import { SiteFrame } from '../site-shell';
 
 export const dynamicParams = false;
 
@@ -43,18 +41,16 @@ export async function generateMetadata({ params }: Omit<LocaleLayoutProps, 'chil
 
 export default async function LocaleRootLayout({ children, params }: LocaleLayoutProps) {
   const { locale: rawLocale } = await params;
-  const locale = resolveLocale(rawLocale);
-  if (!locale) {
-    notFound();
-  }
+  // Invalid locale-shaped paths are rewritten by the proxy to the branded
+  // global 404. If an invalid param still reaches this layout, retain an
+  // English document shell so the not-found boundary stays complete.
+  const locale = resolveLocale(rawLocale) ?? 'en';
   return (
     <html lang={locale} data-theme="dark" suppressHydrationWarning>
       <head>
         <script src="/theme-bootstrap.js" />
       </head>
-      <body>
-        <SiteFrame locale={locale}>{children}</SiteFrame>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,0 +1,100 @@
+$ pnpm --filter @orvynd/core build && pnpm --filter @orvynd/i18n build && pnpm --filter @orvynd/ui build && pnpm --filter @orvynd/web build && node --test scripts/tests/phase15-integration.test.mjs
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json && node scripts/copy-messages.mjs
+Emitted 2 i18n catalogs to dist/messages.
+$ tsc -p tsconfig.build.json
+$ next build
+Ôû▓ Next.js 16.5.0 (Turbopack)
+Ô£ô Running next.config.ts took 51ms
+- Experiments (use with caution):
+  Ô£ô globalNotFound
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 504ms
+  Running TypeScript ...
+  Finished TypeScript in 2.1s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/4) ...
+  Generating static pages using 7 workers (1/4)
+  Generating static pages using 7 workers (2/4)
+  Generating static pages using 7 workers (3/4)
+Ô£ô Generating static pages using 7 workers (4/4) in 160ms
+  Finalizing page optimization ...
+
+Route (app)
+Ôöî ãÆ /_not-found
+Ôö£ ãÆ /[locale]
+Ôö£ ãÆ /diagnostics/client-ip
+Ôö£ ãÆ /ui-preview
+Ôöö ãÆ /ui-preview/modules
+
+
+ãÆ Proxy (Middleware)
+
+ãÆ  (Dynamic)  server-rendered on demand
+
+
+
+
+
+
+Running 3 tests using 1 worker
+
+[1/3] [public-chromium] ÔÇ║ tests\ui\phase15.spec.mjs:26:1 ÔÇ║ localized home composes canonical, published alternates, robots and social metadata
+[2/3] [public-chromium] ÔÇ║ tests\ui\phase15.spec.mjs:52:1 ÔÇ║ localized 404 remains noindex and emits no canonical or locale alternates
+[3/3] [public-chromium] ÔÇ║ tests\ui\phase15.spec.mjs:63:1 ÔÇ║ utility surfaces are noindex and technical SEO adds no axe violations
+  3 passed (6.8s)
+[WebServer] $ next start -p 3000
+[WebServer] ÔÜá "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+[WebServer] $ next start -p 3010
+[WebServer] ÔÜá "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+Playwright tests=3
+axe violations=0
+Ôû▓ Next.js 16.5.0 (Turbopack)
+Ô£ô Running next.config.ts took 70ms
+ÔÜá No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+- Experiments (use with caution):
+  Ô£ô globalNotFound
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 2.5s
+  Running TypeScript ...
+  Finished TypeScript in 2.3s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/4) ...
+  Generating static pages using 7 workers (1/4)
+  Generating static pages using 7 workers (2/4)
+  Generating static pages using 7 workers (3/4)
+Ô£ô Generating static pages using 7 workers (4/4) in 166ms
+  Finalizing page optimization ...
+
+Route (app)
+Ôöî ãÆ /_not-found
+Ôö£ ãÆ /[locale]
+Ôö£ ãÆ /diagnostics/client-ip
+Ôö£ ãÆ /ui-preview
+Ôöö ãÆ /ui-preview/modules
+
+
+ãÆ Proxy (Middleware)
+
+ãÆ  (Dynamic)  server-rendered on demand
+
+$ next build
+indexable fixture: robots=index, follow; self canonical and published alternates PASS
+social metadata: Open Graph and Twitter summary PASS
+phase15-integration: PASS
+Ô£ö real Chromium and standalone fixtures verify indexability, canonical and social metadata (21033.1461ms)
+Ôä╣ tests 1
+Ôä╣ suites 0
+Ôä╣ pass 1
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 21126.8601

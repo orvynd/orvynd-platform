@@ -525,8 +525,13 @@ test('fresh/upgrade migrations, least-privilege roles and runtime Redis ACLs hol
   }
 
   const redisAllowed = {
-    api_public: ['orvynd:public:phase10', 'orvynd:download:phase10'],
-    api_admin: ['orvynd:queue:phase10', 'orvynd:jobs:phase10', 'orvynd:cache:phase10'],
+    api_public: ['orvynd:public:phase10', 'orvynd:download:phase10', 'orvynd:public:modules:state:v1'],
+    api_admin: [
+      'orvynd:queue:phase10',
+      'orvynd:jobs:phase10',
+      'orvynd:cache:phase10',
+      'orvynd:public:modules:state:v1',
+    ],
     worker: ['orvynd:queue:phase10', 'orvynd:jobs:phase10', 'orvynd:cache:phase10', 'orvynd:download:phase10'],
   };
   const redisRoles = {
@@ -540,6 +545,7 @@ test('fresh/upgrade migrations, least-privilege roles and runtime Redis ACLs hol
     'orvynd:queue:phase10',
     'orvynd:jobs:phase10',
     'orvynd:cache:phase10',
+    'orvynd:public:modules:state:v1',
   ];
   for (const [role, password] of Object.entries(redisRoles)) {
     for (const key of allProbeKeys) {

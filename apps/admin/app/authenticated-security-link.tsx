@@ -40,6 +40,11 @@ export function AuthenticatedSecurityLink() {
           Access
         </a>
       ) : null}
+      {permissions.includes('admin:modules:read') ? (
+        <a className="orvynd-admin-nav__link" href="/modules">
+          Modules
+        </a>
+      ) : null}
     </>
   );
 }
