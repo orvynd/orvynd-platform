@@ -1,0 +1,17 @@
+phase09-integration: docker=29.6.1 skip=no
+phase09-integration: images=5 containers=5 networks=3 volumes=0
+runtime-composition: separate entrypoints, images, env, networks and resource limits PASS
+secrets: per-runtime mount sets, cross-mount absence and sentinel non-disclosure PASS
+runtime-composition: foreign module/entrypoint absence and read-only filesystems PASS
+network: intra-runtime health paths reachable; all cross-runtime probes blocked
+worker: no runtime-owned or non-loopback HTTP listener and no public/admin network
+phase09-integration: PASS
+✔ five runtime images enforce composition, env, filesystem, secret and network isolation (145392.7685ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 145802.8287

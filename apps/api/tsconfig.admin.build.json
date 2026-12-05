@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.build.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist/admin-runtime"
+  },
+  "include": ["src/admin-main.ts", "src/admin/**/*.ts", "src/runtime/**/*.ts"],
+  "exclude": ["src/**/*.test.ts"]
+}

@@ -11,6 +11,8 @@ const requiredQualityCommands = [
   'pnpm check:boundaries',
   'pnpm test:ci',
   'pnpm test:phase08:integration',
+  'pnpm test:phase09',
+  'pnpm test:phase09:integration',
   'pnpm check:secrets',
   'pnpm format:check',
   'pnpm lint',

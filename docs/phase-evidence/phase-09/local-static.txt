@@ -1,0 +1,18 @@
+✔ runtime Compose contains exactly the five isolated application services (1.6088ms)
+✔ only the private worker network has outbound access and every network is IPv4-only (0.1823ms)
+✔ secret distribution is least privilege and never inline (0.3443ms)
+✔ runtime env files contain only identity, listener and non-secret routing settings (4.7795ms)
+✔ API builds emit separate public and admin production filesystems (1.567ms)
+✔ each API composition owns only its own health surface (2.1526ms)
+✔ Docker targets are digest-pinned, non-root and copy only their runtime composition (0.6032ms)
+✔ Next standalone output is isolated to the owning application (0.9171ms)
+✔ ephemeral integration harness exercises build, mount, env, filesystem and network negatives (0.2756ms)
+✔ phase 09 runtime artifacts contain no high-confidence secret (5.5913ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 176.2201

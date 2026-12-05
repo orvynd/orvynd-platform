@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.build.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist/public-runtime"
+  },
+  "include": ["src/public-main.ts", "src/public/**/*.ts", "src/runtime/**/*.ts"],
+  "exclude": ["src/**/*.test.ts"]
+}

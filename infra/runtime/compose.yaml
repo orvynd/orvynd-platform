@@ -1,0 +1,201 @@
+name: orvynd-runtime
+
+services:
+  web:
+    image: orvynd-web:phase09
+    build:
+      context: ../..
+      dockerfile: apps/web/Dockerfile
+      target: runtime
+    restart: unless-stopped
+    read_only: true
+    user: '1000:1000'
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    init: true
+    mem_limit: 512m
+    pids_limit: 128
+    env_file:
+      - env/web.env
+    networks:
+      - public-app
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+      - /app/apps/web/.next/cache:rw,noexec,nosuid,size=32m
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+
+  api-public:
+    image: orvynd-api-public:phase09
+    build:
+      context: ../..
+      dockerfile: apps/api/Dockerfile
+      target: public
+    restart: unless-stopped
+    read_only: true
+    user: '1000:1000'
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    init: true
+    mem_limit: 384m
+    pids_limit: 128
+    env_file:
+      - env/api-public.env
+    networks:
+      - public-app
+    secrets:
+      - source: api_public_github_webhook_hmac
+        target: github_webhook_hmac
+        uid: '1000'
+        gid: '1000'
+        mode: 0400
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+
+  admin:
+    image: orvynd-admin-ui:phase09
+    build:
+      context: ../..
+      dockerfile: apps/admin/Dockerfile
+      target: runtime
+    restart: unless-stopped
+    read_only: true
+    user: '1000:1000'
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    init: true
+    mem_limit: 512m
+    pids_limit: 128
+    env_file:
+      - env/admin.env
+    networks:
+      - admin-app
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+      - /app/apps/admin/.next/cache:rw,noexec,nosuid,size=32m
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+
+  api-admin:
+    image: orvynd-api-admin:phase09
+    build:
+      context: ../..
+      dockerfile: apps/api/Dockerfile
+      target: admin
+    restart: unless-stopped
+    read_only: true
+    user: '1000:1000'
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    init: true
+    mem_limit: 384m
+    pids_limit: 128
+    env_file:
+      - env/api-admin.env
+    networks:
+      - admin-app
+    secrets:
+      - source: api_admin_admin_session
+        target: admin_session
+        uid: '1000'
+        gid: '1000'
+        mode: 0400
+      - source: api_admin_mfa_master_key
+        target: mfa_master_key
+        uid: '1000'
+        gid: '1000'
+        mode: 0400
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+
+  worker:
+    image: orvynd-worker:phase09
+    build:
+      context: ../..
+      dockerfile: apps/worker/Dockerfile
+      target: runtime
+    restart: unless-stopped
+    read_only: true
+    user: '1000:1000'
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    init: true
+    mem_limit: 256m
+    pids_limit: 128
+    env_file:
+      - env/worker.env
+    networks:
+      - worker-egress
+    secrets:
+      - source: worker_github_app_private_key
+        target: github_app_private_key
+        uid: '1000'
+        gid: '1000'
+        mode: 0400
+      - source: worker_mail_provider_key
+        target: mail_provider_key
+        uid: '1000'
+        gid: '1000'
+        mode: 0400
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+
+secrets:
+  api_public_github_webhook_hmac:
+    file: ${ORVYND_RUNTIME_SECRET_ROOT:-/etc/orvynd/runtime}/api-public/github-webhook-hmac
+  api_admin_admin_session:
+    file: ${ORVYND_RUNTIME_SECRET_ROOT:-/etc/orvynd/runtime}/api-admin/admin-session
+  api_admin_mfa_master_key:
+    file: ${ORVYND_RUNTIME_SECRET_ROOT:-/etc/orvynd/runtime}/api-admin/mfa-master-key
+  worker_github_app_private_key:
+    file: ${ORVYND_RUNTIME_SECRET_ROOT:-/etc/orvynd/runtime}/worker/github-app-private-key
+  worker_mail_provider_key:
+    file: ${ORVYND_RUNTIME_SECRET_ROOT:-/etc/orvynd/runtime}/worker/mail-provider-key
+
+networks:
+  public-app:
+    name: orvynd-runtime-public-app
+    driver: bridge
+    internal: true
+    enable_ipv6: false
+  admin-app:
+    name: orvynd-runtime-admin-app
+    driver: bridge
+    internal: true
+    enable_ipv6: false
+  worker-egress:
+    name: orvynd-runtime-worker-egress
+    driver: bridge
+    internal: false
+    enable_ipv6: false
