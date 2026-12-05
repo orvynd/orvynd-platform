@@ -143,12 +143,16 @@ test('DOCKER-USER is fail-closed for external traffic and keeps Docker isolation
 });
 
 test('Docker cannot start before the fail-closed pre-Docker firewall', () => {
-  assert.match(preFirewallUnit, /Before=docker\.service docker\.socket/);
+  assert.match(preFirewallUnit, /Before=docker\.service/);
+  assert.doesNotMatch(preFirewallUnit, /^Before=.*docker\.socket/m);
   assert.match(preFirewallUnit, /PartOf=docker\.service/);
   assert.match(preFirewallUnit, /orvynd-docker-firewall\.sh pre-docker/);
   assert.match(dockerDropIn, /Requires=orvynd-docker-firewall-pre\.service/);
   assert.match(dockerDropIn, /After=orvynd-docker-firewall-pre\.service/);
-  assert.match(installer, /systemctl enable orvynd-docker-firewall-pre\.service/);
+  assert.doesNotMatch(preFirewallUnit, /\[Install\]|WantedBy=multi-user\.target/);
+  assert.doesNotMatch(installer, /systemctl enable orvynd-docker-firewall-pre\.service/);
+  assert.match(installer, /systemctl disable orvynd-docker-firewall-pre\.service/);
+  assert.match(installer, /multi-user\.target\.wants\/orvynd-docker-firewall-pre\.service/);
 });
 
 test('Tailscale private listener starts only after tailscaled and firewall', () => {

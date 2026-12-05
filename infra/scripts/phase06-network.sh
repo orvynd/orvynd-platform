@@ -84,8 +84,13 @@ install_configuration() {
     /etc/systemd/system/docker.service.d/orvynd-pre-firewall.conf 0644
 
   systemctl daemon-reload
-  systemctl enable orvynd-docker-firewall-pre.service \
-    orvynd-docker-firewall.service orvynd-caddy-public.service \
+  # The pre-Docker unit is pulled in by docker.service's Requires= drop-in.
+  # Direct multi-user enablement would duplicate activation. Do not add a
+  # Before=docker.socket ordering either: basic.target pulls sockets.target,
+  # which creates a cycle with normal service default dependencies.
+  systemctl disable orvynd-docker-firewall-pre.service >/dev/null 2>&1 || true
+  rm -f -- /etc/systemd/system/multi-user.target.wants/orvynd-docker-firewall-pre.service
+  systemctl enable orvynd-docker-firewall.service orvynd-caddy-public.service \
     orvynd-private-infra.service >/dev/null
 }
 

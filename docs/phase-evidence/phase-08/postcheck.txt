@@ -1,0 +1,121 @@
+timestamp_utc=2026-12-05T11:02:47Z
+
+## exact-resource-sets
+compose_container_set=orvynd-data-postgres-1
+orvynd-data-redis-1
+compose_volume_set=orvynd-data-postgres
+orvynd-data-redis
+compose_network_set=orvynd-data-data
+volume_driver:orvynd-data-postgres=local
+volume_project:orvynd-data-postgres=orvynd-data
+volume_driver:orvynd-data-redis=local
+volume_project:orvynd-data-redis=orvynd-data
+
+## container-runtime
+orvynd-data-postgres-1:state=running
+orvynd-data-postgres-1:health=healthy
+orvynd-data-postgres-1:restart_policy=unless-stopped
+orvynd-data-postgres-1:read_only=true
+orvynd-data-postgres-1:cap_drop=["ALL"]
+orvynd-data-postgres-1:security_opt=["no-new-privileges:true"]
+orvynd-data-postgres-1:init=true
+orvynd-data-postgres-1:network_mode=orvynd-data-data
+orvynd-data-postgres-1:host_port_bindings=none
+orvynd-data-postgres-1:oom_killed=false
+orvynd-data-postgres-1:user=70:70
+orvynd-data-postgres-1:memory_limit=1073741824
+orvynd-data-postgres-1:pids_limit=256
+orvynd-data-postgres-1:image=postgres:18.7-alpine3.23@sha256:339a86bf416979bb4d3d2e30a1f9e096e7302564faff4151b804cf53463059d5
+orvynd-data-postgres-1:id=2251df5939ec70bfd84acd8712de3d60ee2b37817622f42511adfde1d39c4d8c
+orvynd-data-postgres-1:restart_count=0
+orvynd-data-postgres-1:log_driver=json-file
+orvynd-data-postgres-1:log_max_size=10m
+orvynd-data-postgres-1:log_max_file=3
+orvynd-data-postgres-1:log_driver_check=json-file
+orvynd-data-postgres-1:log_max_size_check=10m
+orvynd-data-postgres-1:log_max_file_check=3
+orvynd-data-postgres-1:mounts=exact
+orvynd-data-redis-1:state=running
+orvynd-data-redis-1:health=healthy
+orvynd-data-redis-1:restart_policy=unless-stopped
+orvynd-data-redis-1:read_only=true
+orvynd-data-redis-1:cap_drop=["ALL"]
+orvynd-data-redis-1:security_opt=["no-new-privileges:true"]
+orvynd-data-redis-1:init=true
+orvynd-data-redis-1:network_mode=orvynd-data-data
+orvynd-data-redis-1:host_port_bindings=none
+orvynd-data-redis-1:oom_killed=false
+orvynd-data-redis-1:user=999:1000
+orvynd-data-redis-1:memory_limit=268435456
+orvynd-data-redis-1:pids_limit=128
+orvynd-data-redis-1:image=redis:8.8.5-alpine3.23@sha256:83d8462d991ddfb50e6d9602c6b04392599574d3a7c29285b8e39736b1c59d75
+orvynd-data-redis-1:id=c48fe11f1b61829c4df31e9471e8e6ff2aaf49a27958920f963db59e55722d5f
+orvynd-data-redis-1:restart_count=0
+orvynd-data-redis-1:log_driver=json-file
+orvynd-data-redis-1:log_max_size=10m
+orvynd-data-redis-1:log_max_file=3
+orvynd-data-redis-1:log_driver_check=json-file
+orvynd-data-redis-1:log_max_size_check=10m
+orvynd-data-redis-1:log_max_file_check=3
+orvynd-data-redis-1:mounts=exact
+
+## network-isolation
+data_network:driver=bridge
+data_network:project=orvynd-data
+data_network:internal=true
+data_network:ipv6=false
+data_network:subnet=[172.24.0.0/24 172.24.0.1]
+data_network:container_set=orvynd-data-postgres-1|172.24.0.10/24
+orvynd-data-redis-1|172.24.0.20/24
+infra=orvynd-infra-caddy-public-1|state=running|health=healthy
+infra=orvynd-infra-caddy-admin-1|state=running|health=healthy
+infra=orvynd-infra-private-dns-1|state=running|health=healthy
+host_data_listeners=none
+blocked:orvynd-data-postgres-1:1.1.1.1:443
+blocked:orvynd-data-postgres-1:172.22.0.10:8080
+blocked:orvynd-data-postgres-1:172.23.0.10:8443
+blocked:orvynd-data-redis-1:1.1.1.1:443
+blocked:orvynd-data-redis-1:172.22.0.10:8080
+blocked:orvynd-data-redis-1:172.23.0.10:8443
+data_path:postgres_to_redis=reachable
+data_path:redis_to_postgres=reachable
+blocked:orvynd-infra-caddy-public-1:172.24.0.10:5432
+blocked:orvynd-infra-caddy-public-1:172.24.0.20:6379
+blocked:orvynd-infra-caddy-admin-1:172.24.0.10:5432
+blocked:orvynd-infra-caddy-admin-1:172.24.0.20:6379
+
+## runtime-settings
+postgres:runtime_settings=server_version=18.7,shared_buffers=256MB,max_connections=50,password_encryption=scram-sha-256
+postgres:trust_rules=0
+postgres:invalid_password=denied
+redis:maxmemory_bytes=201326592
+redis:maxmemory_policy=noeviction
+redis:appendonly=yes
+redis:save_points=900 1 300 10 60 10000
+redis:loaded_modules=[{"name":"vectorset","ver":1,"path":"","args":[]}]
+redis:protected_mode=yes
+redis:enable_debug_command=no
+redis:enable_module_command=no
+redis:enable_protected_configs=no
+redis:invalid_password=denied
+redis:unauthenticated_ping=denied
+
+## secret-boundary
+secret:postgres_password:mode=0:70:440
+secret:redis_password:mode=0:1000:440
+secret:redis.acl:mode=0:1000:440
+orvynd-data-postgres-1:secret_exposure=none
+orvynd-data-redis-1:secret_exposure=none
+
+## disk
+Filesystem     Type   1B-blocks        Used       Avail Use% Mounted on
+/dev/sda2      ext4 63289004032 28260278272 32274243584  47% /
+
+## docker-disk-usage
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          5         4         1.02GB    5.904kB (0%)
+Containers      5         5         86.02kB   0B (0%)
+Local Volumes   6         6         65.72MB   0B (0%)
+Build Cache     156       0         19.83GB   19.48GB
+
+phase08-postcheck: PASS
