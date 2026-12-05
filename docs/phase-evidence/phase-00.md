@@ -11,7 +11,7 @@
 ## Oluşturulan baseline
 
 - 11 plan dokümanı `docs/plan/` altına kaynak planla aynı SHA-256 değerleriyle kopyalandı.
-- `gemini.txt` ve `opus.txt` review kaynakları `docs/reviews/` altında tarihli, değiştirilmemiş kopyalarla korundu.
+- `gemini.txt` ve `opus.txt` review kaynakları Faz 00 aktarımında `docs/reviews/` altında tarihli, değiştirilmemiş kopyalarla korundu; geçici kök dosyalar baseline sonrası kaldırıldı.
 - Kaynak plan ve review hash kayıtları `phase-00-plan-sha256.txt` ve `phase-00-review-sha256.txt` dosyalarına yazıldı.
 - Tekrarlanabilir kontrol için `scripts/validate-plan-baseline.ps1` eklendi.
 - Ana `README.md`, review açıklaması ve faz kanıt dizini oluşturuldu.

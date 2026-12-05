@@ -81,24 +81,11 @@ if ($reviewHashMismatches.Count -gt 0) {
     $failures += "Review baseline hash mismatches: $($reviewHashMismatches -join ', ')"
 }
 
-$originalReviewPairs = @(
-    @{ Original = 'gemini.txt'; Copy = 'gemini-2026-12-05.txt' },
-    @{ Original = 'opus.txt'; Copy = 'opus-2026-12-05.txt' }
-)
-$originalReviewMismatches = @()
-foreach ($pair in $originalReviewPairs) {
-    $originalPath = Join-Path $workspacePath $pair.Original
-    $copyPath = Join-Path $docsReviews $pair.Copy
-    if (-not (Test-Path -LiteralPath $originalPath) -or -not (Test-Path -LiteralPath $copyPath)) {
-        $originalReviewMismatches += $pair.Original
-        continue
-    }
-    $originalHash = (Get-FileHash -LiteralPath $originalPath -Algorithm SHA256).Hash
-    $copyHash = (Get-FileHash -LiteralPath $copyPath -Algorithm SHA256).Hash
-    if ($originalHash -ne $copyHash) { $originalReviewMismatches += $pair.Original }
+$legacyReviewIntakes = @('gemini.txt', 'opus.txt') | Where-Object {
+    Test-Path -LiteralPath (Join-Path $workspacePath $_)
 }
-if ($originalReviewMismatches.Count -gt 0) {
-    $failures += "Original review copies differ: $($originalReviewMismatches -join ', ')"
+if ($legacyReviewIntakes.Count -gt 0) {
+    $failures += "Temporary review intake files must be removed: $($legacyReviewIntakes -join ', ')"
 }
 
 $excludedDirectories = '\\node_modules\\|\\.git\\|\\.next\\|\\.turbo\\|\\dist\\|\\coverage\\'
@@ -179,7 +166,7 @@ $result = [pscustomobject]@{
     PlanFiles = $requiredPlanFiles.Count
     PlanHashMismatches = if ($planHashMismatches.Count) { $planHashMismatches } else { @('none') }
     ReviewHashMismatches = if ($reviewHashMismatches.Count) { $reviewHashMismatches } else { @('none') }
-    OriginalReviewMismatches = if ($originalReviewMismatches.Count) { $originalReviewMismatches } else { @('none') }
+    LegacyReviewIntakeFiles = if ($legacyReviewIntakes.Count) { $legacyReviewIntakes } else { @('none') }
     MarkdownFilesChecked = $markdownFiles.Count
     BrokenInternalLinks = if ($brokenLinks.Count) { $brokenLinks } else { @('none') }
     OddCodeFences = if ($fenceErrors.Count) { $fenceErrors } else { @('none') }
