@@ -3,7 +3,7 @@
   "Phase": "19",
   "Scope": "local/CI append-only audit integrity, correlated events, redaction, transactional writes and permissioned keyset reads",
   "Branch": "faz-19-audit-integrity",
-  "Base": "34fe103",
+  "Base": "9f4c82b",
   "AuditWriter": {
     "ReviewedActionCatalog": true,
     "SharedByAuthRbacWorker": true,
