@@ -8,7 +8,7 @@ runtime assets: standalone public theme bootstrap is served by both web runtimes
 network: intra-runtime health paths reachable; all cross-runtime probes blocked
 worker: no runtime-owned or non-loopback HTTP listener and no public/admin network
 phase09-integration: PASS
-Ô£ö five runtime images enforce composition, env, filesystem, secret and network isolation (210970.8633ms)
+Ô£ö five runtime images enforce composition, env, filesystem, secret and network isolation (215743.1474ms)
 Ôä╣ tests 1
 Ôä╣ suites 0
 Ôä╣ pass 1
@@ -16,4 +16,4 @@ phase09-integration: PASS
 Ôä╣ cancelled 0
 Ôä╣ skipped 0
 Ôä╣ todo 0
-Ôä╣ duration_ms 211416.7758
+Ôä╣ duration_ms 216913.7062

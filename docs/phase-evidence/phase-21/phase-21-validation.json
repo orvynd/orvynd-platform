@@ -65,6 +65,13 @@
   "DatabaseTests": 6,
   "StaticTests": 9,
   "IntegrationTests": 1,
+  "FoundationSmoke": {
+    "Status": "PASS",
+    "WorkerMode": "data-services-unavailable",
+    "WorkerRunning": true,
+    "WorkerReadyClaimed": false,
+    "SyntheticCredentialDisclosure": false
+  },
   "RealWebAuthnTotpAndSecondUserRbac": true,
   "Phase08Regression": "PASS",
   "Phase09Regression": "PASS",

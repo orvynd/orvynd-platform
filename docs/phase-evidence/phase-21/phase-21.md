@@ -73,3 +73,13 @@ veya güvenlik testi bypass'ı yoktur.
 İnsan screen-reader testi bu fazın yerine geçmez; Faz 59 WCAG launch gate'i
 olarak kalır. Repository privacy değerlendirmesi de bütün fazlar ve
 CI/security-feature etkileri tamamlanana kadar ertelenir.
+
+## Foundation smoke
+
+`pnpm smoke:foundation` PASS. Web, admin, public API ve private admin API
+endpointleri doğrulanır. Smoke ortamı bilinçli olarak erişilemeyen synthetic
+PostgreSQL/Redis adresleri kullandığı için worker `data-services-unavailable`
+modunda kaydedilir: process isolation kontrolleri için ayakta kalır, readiness
+ilan etmez ve bootstrap hata kaydı synthetic credential içermez. Gerçek worker
+readiness ve job execution yalnız gerçek ephemeral altyapılı Faz 21
+entegrasyonunda doğrulanır.

@@ -5,18 +5,18 @@ $ tsc -p tsconfig.build.json
 $ tsc -p tsconfig.build.json
 $ next build
 Ôû▓ Next.js 16.5.0 (Turbopack)
-Ô£ô Running next.config.ts took 50ms
+Ô£ô Running next.config.ts took 122ms
 
   Creating an optimized production build ...
-Ô£ô Compiled successfully in 420ms
+Ô£ô Compiled successfully in 527ms
   Running TypeScript ...
-  Finished TypeScript in 2.3s ...
+  Finished TypeScript in 2.5s ...
   Collecting page data using 11 workers ...
   Generating static pages using 11 workers (0/10) ...
   Generating static pages using 11 workers (2/10) 
   Generating static pages using 11 workers (4/10) 
   Generating static pages using 11 workers (7/10) 
-Ô£ô Generating static pages using 11 workers (10/10) in 436ms
+Ô£ô Generating static pages using 11 workers (10/10) in 344ms
   Finalizing page optimization ...
 
 Route (app)
@@ -37,7 +37,7 @@ Route (app)
 
 $ tsc -p tsconfig.admin.build.json
 $ tsc -p tsconfig.build.json
-phase21: ephemeral PostgreSQL=127.0.0.1:59101 Redis=127.0.0.1:59102
+phase21: ephemeral PostgreSQL=127.0.0.1:62013 Redis=127.0.0.1:62014
 migration: additive 5-to-head upgrade creates all job-control tables without touching Faz 20 state
 migration: a brand-new database also reaches the complete 0006 head
 auth: Owner completed real WebAuthn/TOTP enrollment and has reviewed jobs permissions
@@ -54,7 +54,7 @@ replay execution: the corrected payload hash produces a new job that succeeds no
 retention: allowlisted bounded batches preserve audit, active jobs and 90-day dead letters
 database: api_admin, api_public and worker cannot exceed their Faz 21 least-privilege grants
 PASS: durable jobs, outbox, fencing, retry, replay, TOTP/RBAC, scheduler and retention integration
-Ô£ö durable jobs, outbox, fencing, replay, scheduler and retention use real ephemeral infrastructure (83509.1061ms)
+Ô£ö durable jobs, outbox, fencing, replay, scheduler and retention use real ephemeral infrastructure (79319.7294ms)
 Ôä╣ tests 1
 Ôä╣ suites 0
 Ôä╣ pass 1
@@ -62,4 +62,4 @@ PASS: durable jobs, outbox, fencing, retry, replay, TOTP/RBAC, scheduler and ret
 Ôä╣ cancelled 0
 Ôä╣ skipped 0
 Ôä╣ todo 0
-Ôä╣ duration_ms 96235.5656
+Ôä╣ duration_ms 90944.0092

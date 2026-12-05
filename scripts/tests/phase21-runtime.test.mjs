@@ -170,6 +170,7 @@ test('admin jobs UI is permission-aware, uses fresh CSRF and stores no credentia
 test('worker runtime packaging and Redis ACL include durable job dependencies only', async () => {
   const runtimePackage = JSON.parse(await read('apps/worker/runtime-package.json'));
   const dockerfile = await read('apps/worker/Dockerfile');
+  const smoke = await read('scripts/smoke-foundation.ps1');
   const roles = await read('packages/database/src/roles.ts');
   const acl = await read('packages/database/src/redis-acl.ts');
   for (const dependency of [
@@ -202,6 +203,8 @@ test('worker runtime packaging and Redis ACL include durable job dependencies on
   assert.match(acl, /BullMQ performs a one-time server capability check with INFO/);
   assert.match(acl, /\['\+info'\]/);
   assert.doesNotMatch(roles, /worker:[^\n]*orvynd:admin:/);
+  assert.match(smoke, /data-services-unavailable/);
+  assert.match(smoke, /synthetic-database-password\|synthetic-redis-password/);
 });
 
 test('phase 21 commands and CI gates are registered in order', async () => {
