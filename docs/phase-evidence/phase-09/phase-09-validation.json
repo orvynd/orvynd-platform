@@ -1,0 +1,18 @@
+{
+  "Status": "PASS",
+  "Phase": "09",
+  "Scope": "local/CI ephemeral runtime isolation; no production deployment",
+  "Runtimes": [
+    "web",
+    "api-public",
+    "admin",
+    "api-admin",
+    "worker"
+  ],
+  "StaticTests": 10,
+  "IntegrationContainers": 5,
+  "IntegrationNetworks": 3,
+  "HostPorts": 0,
+  "RuntimeSecrets": 5,
+  "Failures": []
+}

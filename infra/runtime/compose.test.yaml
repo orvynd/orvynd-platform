@@ -1,0 +1,26 @@
+name: orvynd-runtime-test
+
+services:
+  web:
+    image: orvynd-runtime-test-web:phase09
+    restart: 'no'
+  api-public:
+    image: orvynd-runtime-test-api-public:phase09
+    restart: 'no'
+  admin:
+    image: orvynd-runtime-test-admin-ui:phase09
+    restart: 'no'
+  api-admin:
+    image: orvynd-runtime-test-api-admin:phase09
+    restart: 'no'
+  worker:
+    image: orvynd-runtime-test-worker:phase09
+    restart: 'no'
+
+networks:
+  public-app:
+    name: orvynd-runtime-test-public-app
+  admin-app:
+    name: orvynd-runtime-test-admin-app
+  worker-egress:
+    name: orvynd-runtime-test-worker-egress
