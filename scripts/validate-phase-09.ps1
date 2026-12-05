@@ -100,8 +100,11 @@ Require-Match $text.adminBuild '"outDir": "dist/admin-runtime"'
 if ($text.publicBuild -match 'src/admin' -or $text.adminBuild -match 'src/public') {
     $failures += 'Per-entry TypeScript build includes the other runtime composition'
 }
-if ($envText -match '(?i)PASSWORD|SECRET|TOKEN|PRIVATE|MFA|HMAC|DATABASE_URL|REDIS_URL|BEGIN .*PRIVATE KEY') {
-    $failures += 'Runtime env file contains a secret-like setting'
+$envSecretCheck = ($envText -split "`r?`n" | Where-Object {
+    $_ -notmatch '^ORVYND_(?:DATABASE|REDIS)_URL_FILE=/run/secrets/(?:database_url|redis_url)$'
+}) -join "`n"
+if ($envSecretCheck -match '(?i)PASSWORD|SECRET|TOKEN|PRIVATE|MFA|HMAC|DATABASE_URL|REDIS_URL|BEGIN .*PRIVATE KEY') {
+    $failures += 'Runtime env file contains a secret-like setting outside approved file references'
 }
 
 Require-Match $text.packageJson '"test:phase09": "node --test scripts/tests/phase09-runtime\.test\.mjs"'
@@ -146,13 +149,14 @@ foreach ($file in $scanFiles) {
 $result = [pscustomobject]@{
     Status = if ($failures.Count -eq 0) { 'PASS' } else { 'FAIL' }
     Phase = '09'
-    Scope = 'local/CI ephemeral runtime isolation; no production deployment'
+    Scope = 'local/CI ephemeral runtime isolation; Faz 10 backend data-network extension'
     Runtimes = @('web', 'api-public', 'admin', 'api-admin', 'worker')
     StaticTests = 10
     IntegrationContainers = 5
     IntegrationNetworks = 3
     HostPorts = 0
     RuntimeSecrets = 5
+    TotalRuntimeSecretMounts = 11
     Failures = $failures
 }
 $json = $result | ConvertTo-Json -Depth 5

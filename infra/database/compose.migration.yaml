@@ -1,0 +1,117 @@
+name: orvynd-migration
+
+services:
+  provision-roles:
+    image: orvynd-database-provision:phase10
+    build:
+      context: ../..
+      dockerfile: infra/database/Dockerfile
+      target: runtime
+    profiles:
+      - bootstrap
+    restart: 'no'
+    read_only: true
+    user: '1000:1000'
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    init: true
+    mem_limit: 256m
+    pids_limit: 64
+    environment:
+      ORVYND_BOOTSTRAP_DATABASE_URL_FILE: /run/secrets/bootstrap_database_url
+      ORVYND_MIGRATION_ROLE_PASSWORD_FILE: /run/secrets/migration_password
+      ORVYND_PUBLIC_ROLE_PASSWORD_FILE: /run/secrets/api_public_password
+      ORVYND_ADMIN_ROLE_PASSWORD_FILE: /run/secrets/api_admin_password
+      ORVYND_WORKER_ROLE_PASSWORD_FILE: /run/secrets/worker_password
+    secrets:
+      - source: bootstrap_database_url
+        target: bootstrap_database_url
+        uid: '1000'
+        gid: '1000'
+        mode: 0400
+      - source: migration_password
+        target: migration_password
+        uid: '1000'
+        gid: '1000'
+        mode: 0400
+      - source: api_public_password
+        target: api_public_password
+        uid: '1000'
+        gid: '1000'
+        mode: 0400
+      - source: api_admin_password
+        target: api_admin_password
+        uid: '1000'
+        gid: '1000'
+        mode: 0400
+      - source: worker_password
+        target: worker_password
+        uid: '1000'
+        gid: '1000'
+        mode: 0400
+    networks:
+      - data
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=8m
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+    command: ['provision-roles']
+
+  migrate:
+    image: orvynd-database-migration:phase10
+    build:
+      context: ../..
+      dockerfile: infra/database/Dockerfile
+      target: runtime
+    restart: 'no'
+    read_only: true
+    user: '1000:1000'
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    init: true
+    mem_limit: 256m
+    pids_limit: 64
+    environment:
+      ORVYND_MIGRATION_DATABASE_URL_FILE: /run/secrets/migration_database_url
+    secrets:
+      - source: migration_database_url
+        target: migration_database_url
+        uid: '1000'
+        gid: '1000'
+        mode: 0400
+    networks:
+      - data
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=8m
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+    command: ['migrate']
+
+secrets:
+  bootstrap_database_url:
+    file: ${ORVYND_MIGRATION_SECRET_ROOT:-/etc/orvynd/migration}/bootstrap-database-url
+  migration_password:
+    file: ${ORVYND_MIGRATION_SECRET_ROOT:-/etc/orvynd/migration}/migration-password
+  api_public_password:
+    file: ${ORVYND_MIGRATION_SECRET_ROOT:-/etc/orvynd/migration}/api-public-password
+  api_admin_password:
+    file: ${ORVYND_MIGRATION_SECRET_ROOT:-/etc/orvynd/migration}/api-admin-password
+  worker_password:
+    file: ${ORVYND_MIGRATION_SECRET_ROOT:-/etc/orvynd/migration}/worker-password
+  migration_database_url:
+    file: ${ORVYND_MIGRATION_SECRET_ROOT:-/etc/orvynd/migration}/migration-database-url
+
+networks:
+  data:
+    name: orvynd-data-data
+    external: true

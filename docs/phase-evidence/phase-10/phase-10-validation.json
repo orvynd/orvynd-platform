@@ -1,0 +1,26 @@
+{
+  "Status": "PASS",
+  "Phase": "10",
+  "Scope": "local/CI ephemeral config, migrations and DB/Redis role foundation; no production deployment",
+  "Runtimes": [
+    "api-public",
+    "api-admin",
+    "worker"
+  ],
+  "StaticTests": 8,
+  "IntegrationDataContainers": 2,
+  "DatabaseRoles": [
+    "orvynd_migration",
+    "api_public",
+    "api_admin",
+    "worker",
+    "orvynd_backup"
+  ],
+  "Migrations": [
+    "0000_baseline",
+    "0001_audit_foundation"
+  ],
+  "HostPorts": 0,
+  "ProductionDeployment": false,
+  "Failures": []
+}
