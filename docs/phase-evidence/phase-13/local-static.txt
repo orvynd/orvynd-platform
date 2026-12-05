@@ -1,0 +1,18 @@
+$ node --test scripts/tests/phase13-runtime.test.mjs
+✔ private admin shell exposes semantic navigation, skip link, theme and mobile disclosure (1.0429ms)
+✔ admin pages describe private boundaries without fake authentication or telemetry (0.2305ms)
+✔ admin not-found keeps the private shell and noindex metadata (0.1392ms)
+✔ private Caddy routes UI and admin API only through the Tailscale-bound listener (0.211ms)
+✔ public Caddy and public application have no admin hostname, route or emergency fallback (0.1754ms)
+✔ runtime and infrastructure compose files expose no public admin port or network (0.7883ms)
+✔ private proxy replaces every caller-supplied forwarding identity header (0.1168ms)
+✔ browser and proxy suites cover the private shell, 404, axe, responsive and public-negative checks (0.1392ms)
+✔ phase 13 commands and CI quality gates are registered (0.19ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 177.5036

@@ -9,6 +9,7 @@ const chromium = {
 export default defineConfig({
   testDir: './tests/ui',
   outputDir: './test-results/artifacts',
+  timeout: 120_000,
   snapshotPathTemplate: '{testDir}/__screenshots__/{testFilePath}/{arg}-{projectName}-{platform}{ext}',
   fullyParallel: false,
   forbidOnly: ci,

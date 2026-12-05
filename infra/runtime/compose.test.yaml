@@ -22,6 +22,12 @@ networks:
     name: orvynd-runtime-test-public-app
   admin-app:
     name: orvynd-runtime-test-admin-app
+  admin-ingress:
+    name: orvynd-runtime-test-admin-ingress
+    driver: bridge
+    external: false
+    internal: true
+    enable_ipv6: false
   worker-egress:
     name: orvynd-runtime-test-worker-egress
   data:
