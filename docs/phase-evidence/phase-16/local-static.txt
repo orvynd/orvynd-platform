@@ -1,0 +1,27 @@
+$ vitest run
+
+ RUN  v5.1.2 C:/Users/omurk/Downloads/OrvyndWEB/packages/core
+
+
+ Test Files  4 passed (4)
+      Tests  26 passed (26)
+   Start at  20:38:34
+   Duration  287ms (import 45%, transform 21%, tests 18%, worker 15%)
+
+$ pnpm --filter @orvynd/core build && pnpm --filter @orvynd/i18n build && node --test scripts/tests/phase16-runtime.test.mjs
+$ tsc -p tsconfig.build.json
+$ tsc -p tsconfig.build.json && node scripts/copy-messages.mjs
+Emitted 2 i18n catalogs to dist/messages.
+Ô£ö module kernel is framework independent and exports states, dependencies, schedules and cache keys (0.9326ms)
+Ô£ö module fixture covers all states, schedule activation, dependencies and deterministic cache keys (0.6375ms)
+Ô£ö browser and standalone fixtures verify env gating, noindex and axe coverage (0.2189ms)
+Ô£ö phase 16 commands and CI quality gates are registered in order (0.1907ms)
+Ôä╣ tests 4
+Ôä╣ suites 0
+Ôä╣ pass 4
+Ôä╣ fail 0
+Ôä╣ cancelled 0
+Ôä╣ skipped 0
+Ôä╣ todo 0
+Ôä╣ duration_ms 174.8907
+

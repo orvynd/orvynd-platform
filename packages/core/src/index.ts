@@ -24,3 +24,27 @@ export {
   type RobotsPolicy,
   type SeoSurface,
 } from './seo.js';
+
+export {
+  buildModuleCacheKey,
+  createModuleRegistry,
+  isModuleAvailable,
+  isSchedulableModuleState,
+  isModuleState,
+  isValidModuleId,
+  listModuleAvailability,
+  moduleCachePrefix,
+  moduleStates,
+  resolveModuleAvailability,
+  resolveModuleState,
+  schedulableModuleStates,
+  type ModuleAvailability,
+  type ModuleCacheKeyInput,
+  type ModuleDefinition,
+  type ModuleInstant,
+  type ModuleRegistry,
+  type ModuleSchedule,
+  type ModuleState,
+  type ModuleUnavailableReason,
+  type SchedulableModuleState,
+} from './modules.js';

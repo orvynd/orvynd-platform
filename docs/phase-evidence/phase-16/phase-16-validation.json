@@ -1,0 +1,48 @@
+{
+  "Status": "PASS",
+  "Phase": "16",
+  "Scope": "local/CI module state, inclusive scheduling, dependency availability and locale-aware cache keys",
+  "CoreUnitTests": 26,
+  "ModuleKernelTests": 14,
+  "StaticTests": 4,
+  "BrowserTests": 2,
+  "AxeViolations": 0,
+  "States": ["enabled", "disabled", "maintenance", "scheduled"],
+  "Schedule": {
+    "InclusiveAt": true,
+    "DefaultBefore": "disabled",
+    "CallerSuppliedNow": true,
+    "InvalidCalendarDateRejected": true
+  },
+  "Dependencies": {
+    "UnknownRejected": true,
+    "CycleRejected": true,
+    "SelfRejected": true,
+    "DirectBlockedByEvidence": true
+  },
+  "CacheKey": {
+    "Pattern": "orvynd:module:<id>:<locale>:<resource>:<n|s><revision>",
+    "InvalidationPrefix": "orvynd:module:<id>:",
+    "UnsafeMaterialRejected": true
+  },
+  "Fixture": {
+    "ExactEnvironmentGate": "ORVYND_MODULE_FIXTURE=1",
+    "EnabledStatus": 200,
+    "UnsetStatus": 404,
+    "Noindex": true,
+    "ProductionConsumer": false
+  },
+  "PersistentModuleSchema": false,
+  "SitemapConsumer": false,
+  "RobotsTxtConsumer": false,
+  "RuntimeRegression": "PASS",
+  "Phase10Regression": "PASS",
+  "Phase11Regression": "14/14 PASS",
+  "Phase12Regression": "9/9 PASS",
+  "Phase13Regression": "11/11 PASS",
+  "Phase14Regression": "6/6 PASS",
+  "Phase15Regression": "3/3 PASS",
+  "HumanScreenReaderTesting": "Deferred to Faz 59 WCAG launch gate",
+  "ProductionDeployment": false,
+  "Failures": []
+}

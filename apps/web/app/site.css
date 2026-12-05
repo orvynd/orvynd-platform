@@ -525,3 +525,20 @@
     width: 100%;
   }
 }
+
+.orvynd-module-fixture__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.orvynd-module-fixture__table th,
+.orvynd-module-fixture__table td {
+  border-block-end: 1px solid var(--orvynd-color-border);
+  padding: var(--orvynd-space-xs) var(--orvynd-space-sm);
+  text-align: start;
+  vertical-align: top;
+}
+
+.orvynd-module-fixture__table code {
+  overflow-wrap: anywhere;
+}
